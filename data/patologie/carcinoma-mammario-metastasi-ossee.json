@@ -631,7 +631,7 @@
   {
    "tradizione": "Trattato antico (Ippocrate)",
    "rimedio": "Aforismi, Sez. VI: cancro occulto (non trattare)",
-   "uso": "Riferimento storico da verificare: Aforismi, Sezione VI (cancro occulto), nella traduzione di Adams. Il contenuto non è stato verificato sul testo, quindi non lo riporto qui. Va letto alla fonte prima di citarlo.",
+   "uso": "Riferimento storico da verificare: Aforismi, Sezione VI (cancro occulto), traduzione di Adams. Contenuto non verificato sul testo originale: da consultare alla fonte prima della citazione.",
    "fonti": [
     {
      "tipo": "Trattato",
@@ -646,7 +646,7 @@
   {
    "tradizione": "Trattato antico (Celso)",
    "rimedio": "De Medicina, libri V e VII (cancro e chirurgia)",
-   "uso": "Riferimento storico da verificare: De Medicina, libri V e VII (traduzione Spencer, Loeb). Il contenuto sul cancro e sulla mammella non è stato verificato sul testo, quindi non lo riporto qui. Va letto alla fonte prima di citarlo.",
+   "uso": "Riferimento storico da verificare: De Medicina, libri V e VII (traduzione Spencer, Loeb). Contenuto sul cancro e sulla mammella non verificato sul testo originale: da consultare alla fonte prima della citazione.",
    "fonti": [
     {
      "tipo": "Trattato",
@@ -659,7 +659,7 @@
    "livello": "D"
   }
  ],
- "lacune": "Seconda e terza ricerca. (1) EMBASE: non accessibile (richiede abbonamento Elsevier); non consultata. Le revisioni Cochrane citate hanno comunque cercato anche in Embase. (2) COCHRANE (via PubMed): revisioni su bisfosfonati/agenti ossei nel tumore mammario, radioisotopi per il dolore osseo e cannabinoidi per il dolore oncologico. Nessuna revisione Cochrane su fitoterapia per il tumore mammario con metastasi ossee. (3) TRATTATI STORICI: testi di Ippocrate e Celso non letti alla fonte (siti non raggiungibili dalla sessione): voci da verificare. Avicenna: nessun passo sul cancro individuato. (4) HER2+: solo studio osservazionale, mancano linee guida aggiornate. (5) Radiofarmaci: nessun trial specifico sulla mammella. (6) Esercizio: dati sulla prostata. (7) Omeopatia: evidenza generale contesa, nessuna revisione sul cancro mammario metastatico. (8) Trial in corso (clinicaltrials.gov, 4 dicembre 2026): letti i primi 15 risultati di 2 ricerche; nessun trial su curcumina, erbe o medicina cinese per le metastasi ossee da cancro mammario.",
+ "lacune": "(1) EMBASE: non consultata (richiede abbonamento); le revisioni Cochrane citate hanno comunque cercato anche in Embase. (2) Cochrane: revisioni su bisfosfonati e agenti ossei nel tumore mammario, radioisotopi per il dolore osseo e cannabinoidi per il dolore oncologico; nessuna revisione Cochrane su fitoterapia per le metastasi ossee da tumore mammario. (3) Trattati storici (Ippocrate, Celso): testo originale non consultato, voci da verificare; Avicenna: nessun passo sul cancro individuato. (4) HER2+: solo studio osservazionale, mancano linee guida aggiornate. (5) Radiofarmaci: nessun trial specifico sulla mammella. (6) Esercizio: dati solo sulla prostata. (7) Omeopatia: evidenza generale contesa, nessuna revisione sul tumore mammario metastatico. (8) Trial in corso (clinicaltrials.gov, 4 dicembre 2026): ricerca non esaustiva; nessun trial registrato su curcumina, erbe o medicina cinese per le metastasi ossee da tumore mammario.",
  "avvisi": "Strumento di studio, non prescrizione. Le terapie sopra vanno decise dall'oncologo. Integratori e piante possono interagire con le terapie oncologiche.",
  "trial": [
   {
