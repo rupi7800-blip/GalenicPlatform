@@ -213,6 +213,97 @@
      "anno": "2023"
     }
    ]
+  },
+  {
+   "nome": "Sacituzumab govitecan (sottotipo triplo negativo)",
+   "classe": "Anticorpo coniugato a farmaco (anti-Trop-2)",
+   "livello": "A",
+   "meccanismo": "Anticorpo anti-Trop-2 che porta all'interno della cellula un inibitore della topoisomerasi I (SN-38).",
+   "sintesi": "ASCENT (già trattate): sopravvivenza libera da progressione 5,6 vs 1,7 mesi, sopravvivenza globale 12,1 vs 6,7 mesi (HR 0,48). ASCENT-03 (non candidabili a immunoterapia, prima linea): PFS 9,7 vs 6,9 mesi. Studi sul sottotipo, non specifici delle metastasi ossee.",
+   "sicurezza": "Neutropenia grado ≥3 nel 51% (ASCENT) e diarrea.",
+   "interazioni": "Terapia ospedaliera specialistica.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "33882206",
+     "titolo": "Sacituzumab govitecan in metastatic triple-negative breast cancer, ASCENT (N Engl J Med)",
+     "anno": "2021"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "41124233",
+     "titolo": "Sacituzumab govitecan in untreated advanced triple-negative breast cancer, ASCENT-03 (N Engl J Med)",
+     "anno": "2025"
+    }
+   ]
+  },
+  {
+   "nome": "Terapie anti-HER2 (sottotipo HER2+)",
+   "classe": "Anticorpi/farmaci mirati",
+   "livello": "B",
+   "meccanismo": "Bloccano il recettore HER2.",
+   "sintesi": "Nello studio osservazionale greco (122 pazienti) l'osso era la sede metastatica più frequente (56,6%); l'uso di anti-HER2 è alto nelle linee successive, ma gli esiti restano modesti (OS mediana 25 mesi). Lo studio è precedente alle linee guida con trastuzumab deruxtecan e tucatinib: non l'ho usato per raccomandare farmaci. Servono le linee guida aggiornate.",
+   "sicurezza": "—",
+   "interazioni": "—",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "41034771",
+     "titolo": "Real-world management of metastatic HER2-positive breast cancer in Greece, togetHER study (BMC Cancer)",
+     "anno": "2025"
+    }
+   ]
+  },
+  {
+   "nome": "Curcumina endovena + paclitaxel",
+   "classe": "Polifenolo + chemioterapico",
+   "livello": "B",
+   "meccanismo": "Sinergia con paclitaxel suggerita da dati preclinici.",
+   "sintesi": "RCT in doppio cieco su 150 donne con tumore mammario avanzato/metastatico: risposta obiettiva 51% vs 33% (p<0,01) e migliore performance fisica. È una formulazione endovenosa sperimentale (CUC-1), non un integratore orale; singolo studio, non verificato su metastasi ossee in particolare.",
+   "sicurezza": "Nessun problema maggiore di sicurezza nel trial; la curcumina orale ha bassa biodisponibilità.",
+   "interazioni": "Da valutare con il chemioterapico: non assumere per conto proprio.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "32335356",
+     "titolo": "Curcumin IV + paclitaxel in advanced/metastatic breast cancer, RCT (Phytomedicine)",
+     "anno": "2020"
+    }
+   ]
+  },
+  {
+   "nome": "Curcumina orale (6 g/die) per la dermatite da radioterapia",
+   "classe": "Polifenolo",
+   "livello": "B",
+   "meccanismo": "Effetto antinfiammatorio cutaneo.",
+   "sintesi": "RCT di 30 pazienti: riduce la gravità della dermatite da radioterapia (RDS 2,6 vs 3,4) e la desquamazione umida (28,6% vs 87,5%). Effetto sulla pelle, non sulle metastasi.",
+   "sicurezza": "Dose alta (6 g/die); studio piccolo.",
+   "interazioni": "Da concordare con la radioterapia.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "23745991",
+     "titolo": "Curcumin for radiation dermatitis, RCT in 30 breast cancer patients (Radiat Res)",
+     "anno": "2013"
+    }
+   ]
+  },
+  {
+   "nome": "Ashwagandha (Withania somnifera)",
+   "classe": "Pianta ayurvedica",
+   "livello": "C",
+   "meccanismo": "In modelli sperimentali: effetti anti-apoptotici, anti-metastatici, antinfiammatori.",
+   "sintesi": "Revisione di studi in vitro e in vivo; cita un trial clinico passato sulla qualità di vita. Nessuna prova di efficacia sulle metastasi ossee nell'uomo.",
+   "sicurezza": "Non analizzata nella revisione.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "33359916",
+     "titolo": "Keeping abreast about ashwagandha in breast cancer (J Ethnopharmacol)",
+     "anno": "2021"
+    }
+   ]
   }
  ],
  "associazioni": [
@@ -274,6 +365,23 @@
      "anno": "2023"
     }
    ]
+  },
+  {
+   "composti": [
+    "Integratori o erbe",
+    "Terapia oncologica in corso"
+   ],
+   "razionale": "Revisione sistematica: le interazioni erbe/integratori–farmaci nei pazienti oncologici sono perlopiù teoriche e non supportate da dati clinici, ma 53,7% dei pazienti intervistati li assumeva insieme alle terapie. Non è un via libera: va deciso caso per caso.",
+   "livello": "B",
+   "avvertenze": "Comunicare sempre all'oncologo ogni integratore assunto.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "25158128",
+     "titolo": "Cancer patients at risk of herb/food supplement-drug interactions: systematic review (Phytother Res)",
+     "anno": "2014"
+    }
+   ]
   }
  ],
  "tradizione": [
@@ -302,8 +410,34 @@
      "anno": "2005"
     }
    ]
+  },
+  {
+   "tradizione": "Ayurveda",
+   "rimedio": "Ashwagandha (Rasayana)",
+   "uso": "Usata in India da millenni come tonico; la revisione riporta solo studi sperimentali e un trial passato sulla qualità di vita. Nessuna prova sulle metastasi ossee.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "33359916",
+     "titolo": "Keeping abreast about ashwagandha in breast cancer (J Ethnopharmacol)",
+     "anno": "2021"
+    }
+   ]
+  },
+  {
+   "tradizione": "Medicina tradizionale cinese (dolore osseo)",
+   "rimedio": "Decotti/preparati per dolore da metastasi ossee",
+   "uso": "Trovato solo un protocollo di revisione sistematica sul dolore da tumore alla prostata e un protocollo di trial per il polmone: nessun risultato valido per il cancro mammario.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "31689770",
+     "titolo": "TCM for pain caused by prostate cancer: systematic review protocol (Medicine)",
+     "anno": "2019"
+    }
+   ]
   }
  ],
- "lacune": "Non ho trovato in PubMed RCT di fitoterapia o medicine tradizionali su metastasi ossee da cancro mammario. Da approfondire in una seconda ricerca: trattati storici, Ayurveda, Embase/Cochrane, trial in corso, terapie per i sottotipi HER2+ e triplo negativo, radiofarmaci. I dati sull'esercizio sono indiretti (prostata). Alcune fonti sono solo titolo/abstract.",
+ "lacune": "Riscontri della seconda ricerca: (1) HER2+ e triplo negativo: per il triplo negativo ci sono trial solidi (sacituzumab); per l'HER2+ ho trovato solo uno studio osservazionale, mancano le linee guida aggiornate. (2) Radiofarmaci (radio-223, stronzio-89, samario-153): i risultati sono tutti su tumore alla prostata; nessun trial su mammella trovato. (3) Fitoterapia/TCM per metastasi ossee: nessun RCT valido sul cancro mammario; solo protocolli o studi su prostata/polmone. (4) Omeopatia: nessuna revisione specifica trovata su cancro mammario metastatico oltre al trial del 2005. (5) Trattati storici (Ippocrate, Galeno, Avicenna): PubMed non ha dato fonti primarie utilizzabili; servono fonti storiche dirette (biblioteche, edizioni critiche). (6) Esercizio: solo dati sulla prostata. Non ancora cercato: Embase, Cochrane in profondità, registri dei trial in corso.",
  "avvisi": "Strumento di studio, non prescrizione. Le terapie sopra vanno decise dall'oncologo. Integratori e piante possono interagire con le terapie oncologiche."
 }
