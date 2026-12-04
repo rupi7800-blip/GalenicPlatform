@@ -1,4 +1,4 @@
-const LIV={A:'Evidenza clinica solida (RCT/meta-analisi/linee guida)',B:'Evidenza clinica limitata',C:'PRECLINICO – in vitro/animale: efficacia nell\'uomo non dimostrata',D:'Uso tradizionale – fonte storica, non prova di efficacia',E:'Omeopatia – le revisioni sistematiche non mostrano efficacia oltre il placebo'};
+const LIV={A:'Evidenza clinica solida (RCT/meta-analisi/linee guida)',B:'Evidenza clinica limitata',C:'PRECLINICO – in vitro/animale: efficacia nell\'uomo non dimostrata',D:'Uso tradizionale – fonte storica, non prova di efficacia',E:'Omeopatia – evidenza contesa: revisioni diverse concludono in modo opposto (vedi fonti); nessuna prova per le metastasi ossee'};
 const $=s=>document.querySelector(s),app=$('#app');let tutte=[];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pill=l=>`<span class="pill ${esc(l)}" title="${esc(LIV[l]||'')}">Livello ${esc(l)}</span>`;

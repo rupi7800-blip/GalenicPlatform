@@ -72,7 +72,7 @@
    "meccanismo": "Inibisce gli osteoclasti riducendo il riassorbimento osseo.",
    "sintesi": "Opzione raccomandata dalla linea guida ASCO-CCO (anche ogni 12 settimane). L'effetto analgesico è modesto: non va usato da solo per il dolore. Revisione Cochrane (2017): nelle donne con metastasi ossee i bisfosfonati riducono il rischio di eventi scheletrici del 14% (RR 0,86; 9 studi, 2.810 donne) e sembrano ridurre il dolore osseo.",
    "sicurezza": "Eventi renali e reazione di fase acuta più frequenti rispetto al denosumab; ONJ rara; necessario controllo della funzione renale.",
-   "interazioni": "Prudenza con farmaci nefrotossici (es. FANS): valutare con il medico.",
+   "interazioni": "Nel trial gli eventi renali erano più frequenti con zoledronato; evitare di associare farmaci nefrotossici senza parere medico (principio di cautela).",
    "fonti": [
     {
      "tipo": "PMID",
@@ -106,8 +106,8 @@
    "livello": "A",
    "meccanismo": "Come l'acido zoledronico.",
    "sintesi": "Citato come opzione dalla linea guida ASCO-CCO.",
-   "sicurezza": "Vedi bisfosfonati.",
-   "interazioni": "Vedi bisfosfonati.",
+   "sicurezza": "Come per gli altri bisfosfonati (vedi acido zoledronico); dettagli non riportati nell'estratto della linea guida.",
+   "interazioni": "Vedi acido zoledronico.",
    "fonti": [
     {
      "tipo": "PMID",
@@ -123,8 +123,8 @@
    "livello": "A",
    "meccanismo": "Blocca il ciclo cellulare (CDK4/6) potenziando la terapia ormonale.",
    "sintesi": "MONALEESA-2: sopravvivenza globale mediana 63,9 vs 51,4 mesi (HR 0,76) in malattia avanzata HR+/HER2-. Circa il 50–60% di questi casi ha malattia 'solo ossea'. Scelta e sequenza spettano all'oncologo (vedi linee guida ESO-ESMO ABC).",
-   "sicurezza": "Effetti avversi ematologici e di altro tipo: monitoraggio specialistico.",
-   "interazioni": "Interazioni farmacocinetiche (CYP3A4): non associare erbe o integratori senza parere dell'oncologo.",
+   "sicurezza": "Non riportata nell'estratto della fonte citata. Non documentata nelle fonti citate qui: da verificare con scheda tecnica e oncologo.",
+   "interazioni": "Interazioni con erbe e integratori non studiate qui: non associare nulla senza parere dell'oncologo (principio di cautela, non da fonte).",
    "fonti": [
     {
      "tipo": "PMID",
@@ -175,7 +175,7 @@
    "livello": "B",
    "meccanismo": "Mantenimento della funzione fisica.",
    "sintesi": "Studi randomizzati su pazienti con tumore alla prostata e metastasi ossee: esercizio sicuro e utile a preservare la funzione fisica. Non sono dati sul cancro mammario: da usare solo come indicazione indiretta e con programma personalizzato.",
-   "sicurezza": "Rischio di frattura nelle lesioni portanti: carichi decisi dal medico; è il tuo campo, ma qui serve nulla osta oncologico/ortopedico.",
+   "sicurezza": "Il rischio di frattura nelle lesioni portanti non è quantificato nelle fonti citate: carichi e tipo di esercizio vanno decisi da oncologo e ortopedico (principio di cautela).",
    "interazioni": "—",
    "fonti": [
     {
@@ -192,8 +192,8 @@
    "livello": "C",
    "meccanismo": "Modulazione del metabolismo osseo e delle vie degli osteoclasti.",
    "sintesi": "Una revisione sistematica (36 lavori, anni 2012–2022) riporta effetti positivi sul metabolismo osseo e come possibili adiuvanti; sono dati prevalentemente preclinici/di laboratorio. Nessuna prova di efficacia nelle metastasi ossee da carcinoma mammario nell'uomo.",
-   "sicurezza": "Biodisponibilità bassa; possibili interazioni con terapie oncologiche non esaminate qui.",
-   "interazioni": "NON dimostrate né escluse: chiedere all'oncologo prima di assumerli.",
+   "sicurezza": "Non valutata nella revisione citata. Non documentata nelle fonti citate qui: da verificare con scheda tecnica e oncologo.",
+   "interazioni": "Non dimostrate né escluse: chiedere all'oncologo prima di assumerli.",
    "fonti": [
     {
      "tipo": "PMID",
@@ -357,7 +357,7 @@
    "livello": "C",
    "meccanismo": "Riduce RANKL e COX-2 negli osteoblasti e inibisce l'osteoclastogenesi indotta da RANKL.",
    "sintesi": "Per via orale nel topo ha bloccato crescita tumorale e distruzione ossea da cellule mammarie inoculate nella tibia; i componenti attivi sono aumentati dalla tostatura. Nessun dato umano.",
-   "sicurezza": "Non valutata qui. La liquirizia può avere effetti su pressione e potassio: da verificare.",
+   "sicurezza": "Non valutata nella fonte. Non documentata nelle fonti citate qui: da verificare con scheda tecnica e oncologo.",
    "interazioni": "Non studiate.",
    "fonti": [
     {
@@ -573,13 +573,34 @@
   {
    "tradizione": "Omeopatia",
    "rimedio": "Rimedi omeopatici individualizzati o combinati",
-   "uso": "Unico RCT trovato (piccolo, 2005, in sopravvissute al cancro mammario): nessuna differenza significativa sull'esito primario (vampate); nessun dato su metastasi ossee o sul controllo della malattia. Le revisioni sistematiche generali non mostrano efficacia oltre il placebo; non sostituisce nessuna terapia.",
+   "uso": "Unico RCT trovato per il cancro mammario (piccolo, 2005, vampate in sopravvissute): nessuna differenza significativa sull'esito primario; nessun dato su metastasi ossee o sul controllo della malattia. Evidenza generale CONTESA: la revisione Lancet 2005 (110 trial) trova solo prove deboli di un effetto specifico, compatibile con effetto placebo (OR 0,88; IC95% 0,65–1,19 nei trial grandi e di qualità); una revisione del 2023 di meta-analisi (autori afferenti a istituti di medicina integrativa/omeopatica) conclude per effetti oltre il placebo. Revisione Cochrane 2009 sugli effetti avversi dei trattamenti oncologici (8 trial, 664 partecipanti): dati preliminari per calendula topica contro la dermatite da radioterapia e per un collutorio (Traumeel S) contro la stomatite da chemioterapia; nessuna prova convincente per altro; nessun evento avverso grave attribuito. Non agisce sulle metastasi ossee e non sostituisce nessuna terapia.",
    "fonti": [
     {
      "tipo": "PMID",
      "rif": "15750360",
      "titolo": "Homeopathy for menopausal symptoms in breast cancer survivors: preliminary RCT (J Altern Complement Med)",
      "anno": "2005"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "16125589",
+     "titolo": "Shang et al.: Are the clinical effects of homoeopathy placebo effects? (Lancet) – DOI 10.1016/S0140-6736(05)67177-2",
+     "anno": "2005",
+     "url": "https://doi.org/10.1016/S0140-6736(05)67177-2"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "37805577",
+     "titolo": "Hamre et al.: Efficacy of homoeopathic treatment, systematic review of meta-analyses (Syst Rev) – DOI 10.1186/s13643-023-02313-2",
+     "anno": "2023",
+     "url": "https://doi.org/10.1186/s13643-023-02313-2"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "19370613",
+     "titolo": "Cochrane: Homeopathic medicines for adverse effects of cancer treatments – DOI 10.1002/14651858.CD004845.pub2",
+     "anno": "2009",
+     "url": "https://doi.org/10.1002/14651858.CD004845.pub2"
     }
    ]
   },
