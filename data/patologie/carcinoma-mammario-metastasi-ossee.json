@@ -547,5 +547,119 @@
    "intervento": "Zoledronato, vitamina D, calcio ± Sr-89 o Sm-153. Risultati non verificati qui.",
    "url": "https://clinicaltrials.gov/study/NCT00365105"
   }
- ]
+ ],
+ "conclusione": {
+  "stato": "IPOTESI DI RICERCA NON VALIDATA – non è una terapia, non è per uso umano né per allestimento individuale.",
+  "nome": "GAL-BM1 (nome provvisorio)",
+  "idea": "Un candidato a doppio meccanismo che agisca contemporaneamente sul circolo vizioso osso–tumore (osteoclasti/RANKL) e sul metabolismo lipidico della cellula tumorale ossea-tropica, da testare in combinazione con la terapia standard, non al suo posto.",
+  "formula_concettuale": "[ANCORA OSSEA: gruppo gem-bisfosfonato P–C–P] — [LINKER scindibile in ambiente acido/enzimatico dell'osso riassorbito] — [CARICO FARMACOLOGICO: modulatore del metabolismo lipidico tumorale, da identificare tra i principi attivi del preparato studiato nel 2025]. In pratica: un bisfosfonato che porta il farmaco dove serve.",
+  "avviso_formula": "È uno schema progettuale, non una struttura chimica definita. Il carico, il linker e i rapporti non sono determinati: devono essere scelti con chimica medicinale e saggi di titolazione. Non è un'indicazione tratta da una fonte: è una proposta costruita sui meccanismi verificati.",
+  "componenti": [
+   {
+    "ruolo": "Ancora ossea",
+    "scelta": "Gruppo bisfosfonato (classe già approvata)",
+    "razionale": "I bisfosfonati si legano all'osso e inibiscono gli osteoclasti; la Cochrane mostra riduzione del 14% degli eventi scheletrici nelle metastasi ossee. Sfruttarlo come 'vettore' è un'idea progettuale.",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "29082518",
+      "titolo": "Cochrane: bisphosphonates and other bone agents for breast cancer",
+      "anno": "2017"
+     },
+     {
+      "tipo": "PMID",
+      "rif": "29035643",
+      "titolo": "ASCO-CCO: agenti osteo-modificanti nel cancro mammario metastatico",
+      "anno": "2017"
+     }
+    ]
+   },
+   {
+    "ruolo": "Blocco del circolo vizioso",
+    "scelta": "Effetto anti-osteoclasto (via RANKL/RANK)",
+    "razionale": "RANKL e RANK sono centrali nel dialogo osso–tumore; il denosumab batte lo zoledronato sugli eventi scheletrici. Il candidato va confrontato con denosumab e zoledronato come riferimenti.",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "24147253",
+      "titolo": "Role of RANKL/RANK in primary and secondary breast cancer",
+      "anno": "2013"
+     },
+     {
+      "tipo": "PMID",
+      "rif": "14600591",
+      "titolo": "Breast cancer metastasis to bone: it is not all about PTHrP",
+      "anno": "2003"
+     },
+     {
+      "tipo": "PMID",
+      "rif": "21060033",
+      "titolo": "Denosumab vs zoledronic acid, RCT",
+      "anno": "2010"
+     }
+    ]
+   },
+   {
+    "ruolo": "Carico antitumorale (da identificare)",
+    "scelta": "Modulatore di lipogenesi/ossidazione degli acidi grassi (asse HIF-1α/SREBP1, PPARα)",
+    "razionale": "Nel 2025 il Compound Kushen Injection ha ridotto le metastasi ossee in topi con questo meccanismo. Dato preclinico: i principi attivi responsabili non sono noti da questa fonte e vanno isolati.",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "41045621",
+      "titolo": "Compound Kushen Injection, metastasi ossee da cancro mammario (cellule e topi)",
+      "anno": "2025"
+     }
+    ]
+   },
+   {
+    "ruolo": "Terapia di fondo (non sostituita)",
+    "scelta": "Terapia endocrina + inibitore CDK4/6 nei tumori HR+/HER2-",
+    "razionale": "Il candidato è pensato come aggiunta: il beneficio di sopravvivenza della terapia sistemica è dimostrato (MONALEESA-2).",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "35263519",
+      "titolo": "MONALEESA-2, ribociclib + letrozolo",
+      "anno": "2022"
+     }
+    ]
+   }
+  ],
+  "piano_test": [
+   {
+    "fase": "1. Progettazione e sintesi",
+    "attivita": "Scelta in silico (docking, ADME previsto) dei carichi candidati; sintesi di 3–5 coniugati con linker diversi; controllo di purezza e stabilità.",
+    "criterio": "Stabilità nel plasma, rilascio in ambiente acido (pH ~5) e affinità per l'idrossiapatite."
+   },
+   {
+    "fase": "2. In vitro",
+    "attivita": "Cellule MDA-MB-231 e MDA-BoM-1833 (le stesse linee dello studio 2025); osteoclasti da monociti; saggi di vitalità, migrazione, TRAP, lipidomica; titolazione combinatoria (checkerboard, indice di combinazione) con ribociclib/fulvestrant o altra terapia di fondo.",
+    "criterio": "Selettività sul tumore osso-tropico rispetto a cellule sane e effetto sugli osteoclasti non inferiore a zoledronato."
+   },
+   {
+    "fase": "3. In vivo preclinico",
+    "attivita": "Modelli murini intratibiale e intracardiaco (come nello studio 2025): carico tumorale (imaging), micro-CT, istologia, sopravvivenza. Controlli: veicolo, zoledronato, denosumab-equivalente murino, carico libero senza ancora.",
+    "criterio": "Superiorità sul carico tumorale e sul volume osseo rispetto ai controlli, senza tossicità renale o epatica."
+   },
+   {
+    "fase": "4. Sicurezza e farmacologia",
+    "attivita": "Farmacocinetica, biodistribuzione nell'osso, tossicità acuta e ripetuta, interazioni (CYP3A4 con CDK4/6), ipocalcemia, osteonecrosi della mandibola in modello.",
+    "criterio": "Finestra terapeutica adeguata; nessun segnale di osteonecrosi superiore ai bisfosfonati."
+   },
+   {
+    "fase": "5. Verso la clinica (solo se 1–4 superati)",
+    "attivita": "Studi regolatori GLP, poi sperimentazione di fase 1 in centro autorizzato, approvata dal comitato etico.",
+    "criterio": "Autorizzazione dell'autorità regolatoria (AIFA/EMA)."
+   }
+  ],
+  "criteri_stop": "Si ferma il progetto se: il coniugato non è stabile nel plasma, il carico non è selettivo, non supera denosumab/zoledronato nei modelli, oppure compare tossicità renale/epatica o osteonecrosi.",
+  "rischi": [
+   "Tutti i collegamenti tra componenti sono ipotesi: nessuno studio ha testato questo candidato.",
+   "Il dato sul preparato di medicina cinese è solo su cellule e topi.",
+   "Interazioni con la terapia oncologica non studiate.",
+   "La sintesi e ogni prova su animali o persone richiedono laboratori e autorizzazioni: nessun allestimento fuori da una struttura autorizzata."
+  ],
+  "prossimi_passi": "Revisione di chimica medicinale e farmacologia; ricerca di brevetti sui coniugati bisfosfonato–farmaco (prima di investire); collaborazione con un laboratorio universitario o un'azienda farmaceutica."
+ }
 }
