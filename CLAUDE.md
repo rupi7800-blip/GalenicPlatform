@@ -18,3 +18,5 @@ Rispondi sempre in italiano.
 
 # Regole del progetto Galenica
 Vedi `REGOLE.md` (livelli di evidenza A–E, fonti obbligatorie, sicurezza).
+
+Ogni scheda patologia deve avere la sezione `conclusione` (composto ipotetico + piano di test) e includere prodotti naturali; vedi `REGOLE.md` punti 8 e 9.

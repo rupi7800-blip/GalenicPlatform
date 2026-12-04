@@ -9,3 +9,8 @@
  "lacune":"", "avvisi":""
 }
 F = {"tipo":"PMID|DOI|Trattato|Altro","rif":"","titolo":"","anno":"","url":""}
+
+ "trial":[{"nct","titolo","stato","fase","intervento","url"}],
+ "conclusione":{"stato","nome","idea","formula_concettuale","avviso_formula","componenti":[{"ruolo","scelta","razionale","fonti"}],
+   "prodotti_naturali":[{"nome","ruolo","perche","fonti"}],"piano_test":[{"fase","attivita","criterio"}],"criteri_stop","rischi":[""],"prossimi_passi"}
+ (conclusione OBBLIGATORIA in ogni scheda; prodotti_naturali OBBLIGATORI)

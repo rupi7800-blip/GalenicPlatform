@@ -350,6 +350,132 @@
      "anno": "2023"
     }
    ]
+  },
+  {
+   "nome": "Estratto di liquirizia tostata (licocalcone A, isoliquiritigenina)",
+   "classe": "Estratto vegetale",
+   "livello": "C",
+   "meccanismo": "Riduce RANKL e COX-2 negli osteoblasti e inibisce l'osteoclastogenesi indotta da RANKL.",
+   "sintesi": "Per via orale nel topo ha bloccato crescita tumorale e distruzione ossea da cellule mammarie inoculate nella tibia; i componenti attivi sono aumentati dalla tostatura. Nessun dato umano.",
+   "sicurezza": "Non valutata qui. La liquirizia può avere effetti su pressione e potassio: da verificare.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "23401151",
+     "titolo": "Roasted licorice extract inhibits breast cancer-induced bone destruction (Phytother Res) – DOI 10.1002/ptr.4930",
+     "anno": "2013",
+     "url": "https://doi.org/10.1002/ptr.4930"
+    }
+   ]
+  },
+  {
+   "nome": "Wedelolactone",
+   "classe": "Cumarina naturale",
+   "livello": "C",
+   "meccanismo": "Inibisce la via Akt/mTOR e l'osteoclastogenesi indotta dalle cellule MDA-MB-231.",
+   "sintesi": "Studio in vitro su osteoclasti umani da monociti CD14+: soppressione dose-dipendente della differenziazione.",
+   "sicurezza": "Non valutata.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "25421824",
+     "titolo": "Wedelolactone inhibits breast cancer-induced osteoclastogenesis via Akt/mTOR (Int J Oncol) – DOI 10.3892/ijo.2014.2769",
+     "anno": "2015",
+     "url": "https://doi.org/10.3892/ijo.2014.2769"
+    }
+   ]
+  },
+  {
+   "nome": "Ugonin P (da Helminthostachys zeylanica)",
+   "classe": "Flavonoide naturale",
+   "livello": "C",
+   "meccanismo": "Aumenta miR-223-3p e sopprime il fattore MDK, riducendo l'osteoclastogenesi.",
+   "sintesi": "Nel topo blocca la metastasi ossea osteolitica da cellule di mammella e polmone.",
+   "sicurezza": "Non valutata.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "40520001",
+     "titolo": "Ugonin P mitigates osteolytic bone metastasis by suppressing MDK via miR-223-3p (Int J Biol Sci) – DOI 10.7150/ijbs.111356",
+     "anno": "2025",
+     "url": "https://doi.org/10.7150/ijbs.111356"
+    }
+   ]
+  },
+  {
+   "nome": "Estratto di buccia di uva muscadine",
+   "classe": "Estratto con antociani",
+   "livello": "C",
+   "meccanismo": "Riduce Snail, pSTAT3 e catepsina L; inibisce osteoclastogenesi in cellule di prostata e mammella.",
+   "sintesi": "Dati su cellule e topi nudi; paragonabile a un antagonista di RANKL in vitro.",
+   "sicurezza": "Non valutata.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "26069256",
+     "titolo": "Muscadine grape skin extract antagonizes Snail-cathepsin L-mediated invasion and osteoclastogenesis (Carcinogenesis) – DOI 10.1093/carcin/bgv084",
+     "anno": "2015",
+     "url": "https://doi.org/10.1093/carcin/bgv084"
+    }
+   ]
+  },
+  {
+   "nome": "Ibrido artemisinina–daumone (ARTD)",
+   "classe": "Ibrido di due prodotti naturali",
+   "livello": "C",
+   "meccanismo": "Colpisce cellule tumorali e osteoclasti: induce ATF3, riduce E2F1, MMP-9 e catepsina K.",
+   "sintesi": "Ha bloccato l'osteolisi da cellule di mammella o polmone nel topo più dell'artemisinina da sola. È il precedente diretto della strategia a ibrido usata nella conclusione.",
+   "sicurezza": "Non valutata.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "30205376",
+     "titolo": "Artemisinin-daumone hybrid inhibits cancer cell-mediated osteolysis (Cell Physiol Biochem) – DOI 10.1159/000493449",
+     "anno": "2018",
+     "url": "https://doi.org/10.1159/000493449"
+    }
+   ]
+  },
+  {
+   "nome": "Sulforafano (broccoli e crucifere)",
+   "classe": "Isotiocianato",
+   "livello": "C",
+   "meccanismo": "In modelli, modula Akt/mTOR, NF-κB, Wnt/β-catenina.",
+   "sintesi": "La revisione lo descrive come possibile sensibilizzante alla chemioterapia in vari tumori; dati prevalentemente preclinici.",
+   "sicurezza": "Non valutata qui.",
+   "interazioni": "Possibili con chemioterapici: non studiate in questa scheda.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "38254735",
+     "titolo": "Sulforaphane as chemosensitizing agent: review (Cancers) – DOI 10.3390/cancers16020244",
+     "anno": "2024",
+     "url": "https://doi.org/10.3390/cancers16020244"
+    }
+   ]
+  },
+  {
+   "nome": "Withaferina A (Ashwagandha)",
+   "classe": "Lattone steroideo vegetale",
+   "livello": "C",
+   "meccanismo": "Arresto del ciclo cellulare G2/M e apoptosi in cellule di mammella.",
+   "sintesi": "Revisione 2026: effetto preventivo nei roditori; gli autori ipotizzano un uso per prevenire la metastasi ossea, ma è una proposta.",
+   "sicurezza": "Non analizzata.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "42801725",
+     "titolo": "Prevention of early onset of breast cancer with Ashwagandha, review (Mol Carcinog) – DOI 10.1002/mc.70186",
+     "anno": "2026",
+     "url": "https://doi.org/10.1002/mc.70186"
+    }
+   ]
   }
  ],
  "associazioni": [
@@ -551,8 +677,8 @@
  "conclusione": {
   "stato": "IPOTESI DI RICERCA NON VALIDATA – non è una terapia, non è per uso umano né per allestimento individuale.",
   "nome": "GAL-BM1 (nome provvisorio)",
-  "idea": "Un candidato a doppio meccanismo che agisca contemporaneamente sul circolo vizioso osso–tumore (osteoclasti/RANKL) e sul metabolismo lipidico della cellula tumorale ossea-tropica, da testare in combinazione con la terapia standard, non al suo posto.",
-  "formula_concettuale": "[ANCORA OSSEA: gruppo gem-bisfosfonato P–C–P] — [LINKER scindibile in ambiente acido/enzimatico dell'osso riassorbito] — [CARICO FARMACOLOGICO: modulatore del metabolismo lipidico tumorale, da identificare tra i principi attivi del preparato studiato nel 2025]. In pratica: un bisfosfonato che porta il farmaco dove serve.",
+  "idea": "Un candidato a doppio meccanismo che agisca contemporaneamente sul circolo vizioso osso–tumore (osteoclasti/RANKL) e sul metabolismo lipidico della cellula tumorale ossea-tropica, da testare in combinazione con la terapia standard, non al suo posto. Il carico viene scelto per screening tra i prodotti naturali con prove precliniche sull'osso; la combinazione con ancora ossea segue il precedente degli ibridi di due prodotti naturali (artemisinina–daumone).",
+  "formula_concettuale": "[ANCORA OSSEA: gruppo gem-bisfosfonato P–C–P] — [LINKER scindibile in ambiente acido/enzimatico dell'osso riassorbito] — [CARICO FARMACOLOGICO: un prodotto naturale ad azione anti-osteoclasto e antitumorale scelto per screening (es. licocalcone A, isoliquiritigenina, wedelolactone, ugonin P) oppure un principio attivo isolato dal Compound Kushen]. In pratica: un bisfosfonato che porta il farmaco dove serve.",
   "avviso_formula": "È uno schema progettuale, non una struttura chimica definita. Il carico, il linker e i rapporti non sono determinati: devono essere scelti con chimica medicinale e saggi di titolazione. Non è un'indicazione tratta da una fonte: è una proposta costruita sui meccanismi verificati.",
   "componenti": [
    {
@@ -629,7 +755,7 @@
   "piano_test": [
    {
     "fase": "1. Progettazione e sintesi",
-    "attivita": "Scelta in silico (docking, ADME previsto) dei carichi candidati; sintesi di 3–5 coniugati con linker diversi; controllo di purezza e stabilità.",
+    "attivita": "Scelta in silico (docking, ADME previsto) dei carichi candidati; sintesi di 3–5 coniugati con linker diversi; controllo di purezza e stabilità. Fase 1b: screening di una piccola libreria di prodotti naturali (liquirizia tostata, wedelolactone, ugonin P, principi attivi di Kushen) per scegliere il carico, con confronto a un ibrido naturale come ARTD.",
     "criterio": "Stabilità nel plasma, rilascio in ambiente acido (pH ~5) e affinità per l'idrossiapatite."
    },
    {
@@ -660,6 +786,73 @@
    "Interazioni con la terapia oncologica non studiate.",
    "La sintesi e ogni prova su animali o persone richiedono laboratori e autorizzazioni: nessun allestimento fuori da una struttura autorizzata."
   ],
-  "prossimi_passi": "Revisione di chimica medicinale e farmacologia; ricerca di brevetti sui coniugati bisfosfonato–farmaco (prima di investire); collaborazione con un laboratorio universitario o un'azienda farmaceutica."
+  "prossimi_passi": "Revisione di chimica medicinale e farmacologia; ricerca di brevetti sui coniugati bisfosfonato–farmaco (prima di investire); collaborazione con un laboratorio universitario o un'azienda farmaceutica.",
+  "prodotti_naturali": [
+   {
+    "nome": "Licocalcone A / isoliquiritigenina",
+    "ruolo": "Candidati come carico dell'ibrido o come braccio di confronto",
+    "perche": "Colpiscono due bersagli del circolo osso–tumore: RANKL/COX-2 e osteoclasti. Sono i componenti attivi di un estratto efficace nel topo.",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "23401151",
+      "titolo": "Roasted licorice extract inhibits breast cancer-induced bone destruction (Phytother Res) – DOI 10.1002/ptr.4930",
+      "anno": "2013",
+      "url": "https://doi.org/10.1002/ptr.4930"
+     }
+    ]
+   },
+   {
+    "nome": "Wedelolactone",
+    "ruolo": "Candidato per la via Akt/mTOR sugli osteoclasti",
+    "perche": "Già testato su osteoclasti umani e su MDA-MB-231.",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "25421824",
+      "titolo": "Wedelolactone inhibits breast cancer-induced osteoclastogenesis via Akt/mTOR (Int J Oncol) – DOI 10.3892/ijo.2014.2769",
+      "anno": "2015",
+      "url": "https://doi.org/10.3892/ijo.2014.2769"
+     }
+    ]
+   },
+   {
+    "nome": "Ugonin P",
+    "ruolo": "Candidato su asse MDK/miR-223-3p",
+    "perche": "Efficace nel blocco dell'osteolisi nel topo, bersaglio nuovo rispetto a RANKL.",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "40520001",
+      "titolo": "Ugonin P mitigates osteolytic bone metastasis by suppressing MDK via miR-223-3p (Int J Biol Sci) – DOI 10.7150/ijbs.111356",
+      "anno": "2025",
+      "url": "https://doi.org/10.7150/ijbs.111356"
+     }
+    ]
+   },
+   {
+    "nome": "Principi attivi del Compound Kushen",
+    "ruolo": "Candidati per il metabolismo lipidico",
+    "perche": "Fonte del carico antitumorale originario; vanno isolati e identificati.",
+    "fonti": [
+     {
+      "tipo": "PMID",
+      "rif": "41045621",
+      "titolo": "Compound Kushen Injection e metastasi ossee da cancro mammario (Phytomedicine)",
+      "anno": "2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41045621/"
+     }
+    ]
+   }
+  ],
+  "fonti_ibrido": [
+   {
+    "tipo": "PMID",
+    "rif": "30205376",
+    "titolo": "Artemisinin-daumone hybrid inhibits cancer cell-mediated osteolysis (Cell Physiol Biochem) – DOI 10.1159/000493449",
+    "anno": "2018",
+    "url": "https://doi.org/10.1159/000493449"
+   }
+  ]
  }
 }

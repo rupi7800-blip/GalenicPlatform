@@ -12,3 +12,6 @@
 5. **Onestà sui limiti**: dove le evidenze mancano o sono contrastanti, lo si scrive.
 6. **Ricerca**: i dati nascono da ricerca reale (PubMed e altre fonti) fatta in sessione a ogni patologia inserita; nulla scritto "a memoria" senza verifica.
 7. Lingua: italiano, termini italiani dove possibile.
+
+8. **Conclusione obbligatoria per ogni patologia**: ogni scheda termina con un composto ipotetico da creare e testare per la ricerca di nuovi farmaci (formula concettuale, componenti, piano di test, criteri di arresto, rischi). È sempre dichiarato IPOTESI NON VALIDATA, mai per uso umano; nessuna dose.
+9. **Prodotti naturali sempre inclusi**: composti, estratti, ibridi e principi attivi naturali (livello C/D) entrano sia nei composti sia nella conclusione, con fonte e con l'avviso preclinico.
