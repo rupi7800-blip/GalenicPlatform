@@ -1,0 +1,551 @@
+{
+ "id": "carcinoma-mammario-metastasi-ossee",
+ "nome": "Carcinoma mammario con metastasi ossee",
+ "data_ricerca": "2026-12-04",
+ "sintesi": "Le metastasi ossee del carcinoma mammario sono osteolitiche o miste e causano dolore, fratture, compressione midollare e ipercalcemia (eventi scheletrici, SRE). La cura di base è la terapia sistemica della malattia (ormonale + inibitori di CDK4/6 nei tumori HR+/HER2-, altre terapie per gli altri sottotipi), più agenti che proteggono l'osso, radioterapia palliativa e controllo del dolore. Tutto il resto (fitoterapia, medicine tradizionali, omeopatia) NON sostituisce queste terapie.",
+ "meccanismi": [
+  {
+   "nome": "Circolo vizioso osso–tumore (RANKL/RANK)",
+   "descrizione": "La cellula tumorale produce citochine osteotrope; gli osteoblasti aumentano RANKL, che si lega a RANK sui precursori degli osteoclasti e ne attiva la formazione. Gli osteoclasti distruggono l'osso e liberano fattori di crescita, che a loro volta alimentano il tumore.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "24147253",
+     "titolo": "Role of RANKL/RANK in primary and secondary breast cancer (World J Orthop)",
+     "anno": "2013"
+    }
+   ]
+  },
+  {
+   "nome": "Citochine osteolitiche oltre il PTHrP (es. IL-8)",
+   "descrizione": "L'interleuchina-8 stimola l'espressione di RANKL e la formazione di osteoclasti, anche per vie indipendenti da RANKL; il ruolo del PTHrP è stato messo in discussione da un trial clinico.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "14600591",
+     "titolo": "Breast cancer metastasis to bone: it is not all about PTHrP (Clin Orthop Relat Res)",
+     "anno": "2003"
+    }
+   ]
+  }
+ ],
+ "composti": [
+  {
+   "nome": "Denosumab (120 mg sottocute ogni 4 settimane)",
+   "classe": "Anticorpo monoclonale anti-RANKL",
+   "livello": "A",
+   "meccanismo": "Blocca RANKL e quindi la formazione e l'attività degli osteoclasti.",
+   "sintesi": "Nel trial in cancro mammario con metastasi ossee ha ritardato il primo SRE più dello zoledronato (HR 0,82; IC95% 0,71–0,95). Sopravvivenza globale e progressione simili. Confermato in analisi combinata di 3 trial. La linea guida ASCO-CCO raccomanda un agente osteo-protettivo in tutte le pazienti con metastasi ossee e non indica la superiorità di uno sull'altro.",
+   "sicurezza": "Ipocalcemia più frequente; osteonecrosi della mandibola/mascella (ONJ) rara, 2,0% nel trial; richiede visita odontoiatrica preventiva e calcio/vitamina D.",
+   "interazioni": "Nessuna richiesta di adattamento renale; vedi sezione sicurezza. Verificare con l'oncologo le terapie concomitanti.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "21060033",
+     "titolo": "Denosumab vs zoledronic acid in bone metastases from advanced breast cancer, RCT (J Clin Oncol)",
+     "anno": "2010"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "22975218",
+     "titolo": "Denosumab vs zoledronic acid: combined analysis of 3 phase 3 trials (Eur J Cancer)",
+     "anno": "2012"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "29035643",
+     "titolo": "ASCO-CCO focused guideline update: bone-modifying agents in metastatic breast cancer (J Clin Oncol)",
+     "anno": "2017"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "31329513",
+     "titolo": "MASCC/ISOO/ASCO guideline: medication-related osteonecrosis of the jaw (J Clin Oncol)",
+     "anno": "2019"
+    }
+   ]
+  },
+  {
+   "nome": "Acido zoledronico (4 mg e.v. ogni 3–4 o ogni 12 settimane)",
+   "classe": "Bisfosfonato",
+   "livello": "A",
+   "meccanismo": "Inibisce gli osteoclasti riducendo il riassorbimento osseo.",
+   "sintesi": "Opzione raccomandata dalla linea guida ASCO-CCO (anche ogni 12 settimane). L'effetto analgesico è modesto: non va usato da solo per il dolore. Revisione Cochrane (2017): nelle donne con metastasi ossee i bisfosfonati riducono il rischio di eventi scheletrici del 14% (RR 0,86; 9 studi, 2.810 donne) e sembrano ridurre il dolore osseo.",
+   "sicurezza": "Eventi renali e reazione di fase acuta più frequenti rispetto al denosumab; ONJ rara; necessario controllo della funzione renale.",
+   "interazioni": "Prudenza con farmaci nefrotossici (es. FANS): valutare con il medico.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "29035643",
+     "titolo": "ASCO-CCO focused guideline update: bone-modifying agents in metastatic breast cancer (J Clin Oncol)",
+     "anno": "2017"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "21060033",
+     "titolo": "Denosumab vs zoledronic acid in bone metastases from advanced breast cancer, RCT (J Clin Oncol)",
+     "anno": "2010"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "31329513",
+     "titolo": "MASCC/ISOO/ASCO guideline: medication-related osteonecrosis of the jaw (J Clin Oncol)",
+     "anno": "2019"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "29082518",
+     "titolo": "Cochrane: Bisphosphonates and other bone agents for breast cancer (44 RCT, 37.302 donne) – DOI 10.1002/14651858.CD003474.pub4",
+     "anno": "2017"
+    }
+   ]
+  },
+  {
+   "nome": "Pamidronato (90 mg e.v. ogni 3–4 settimane)",
+   "classe": "Bisfosfonato",
+   "livello": "A",
+   "meccanismo": "Come l'acido zoledronico.",
+   "sintesi": "Citato come opzione dalla linea guida ASCO-CCO.",
+   "sicurezza": "Vedi bisfosfonati.",
+   "interazioni": "Vedi bisfosfonati.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "29035643",
+     "titolo": "ASCO-CCO focused guideline update: bone-modifying agents in metastatic breast cancer (J Clin Oncol)",
+     "anno": "2017"
+    }
+   ]
+  },
+  {
+   "nome": "Ribociclib + letrozolo (tumori HR+/HER2-)",
+   "classe": "Inibitore CDK4/6 + inibitore dell'aromatasi",
+   "livello": "A",
+   "meccanismo": "Blocca il ciclo cellulare (CDK4/6) potenziando la terapia ormonale.",
+   "sintesi": "MONALEESA-2: sopravvivenza globale mediana 63,9 vs 51,4 mesi (HR 0,76) in malattia avanzata HR+/HER2-. Circa il 50–60% di questi casi ha malattia 'solo ossea'. Scelta e sequenza spettano all'oncologo (vedi linee guida ESO-ESMO ABC).",
+   "sicurezza": "Effetti avversi ematologici e di altro tipo: monitoraggio specialistico.",
+   "interazioni": "Interazioni farmacocinetiche (CYP3A4): non associare erbe o integratori senza parere dell'oncologo.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "35263519",
+     "titolo": "Overall survival with ribociclib plus letrozole in advanced breast cancer, MONALEESA-2 (N Engl J Med)",
+     "anno": "2022"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "32979513",
+     "titolo": "5th ESO-ESMO international consensus guidelines for advanced breast cancer, ABC 5 (Ann Oncol)",
+     "anno": "2020"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "37886029",
+     "titolo": "Timing of radiotherapy during CDK4/6 inhibitor therapy in 'bone-only' metastatic breast cancer (Pathol Oncol Res)",
+     "anno": "2023"
+    }
+   ]
+  },
+  {
+   "nome": "Radioterapia palliativa (anche frazione singola)",
+   "classe": "Terapia locale",
+   "livello": "A",
+   "meccanismo": "Riduce il carico tumorale locale e il dolore.",
+   "sintesi": "Linea guida ASTRO: la radioterapia dà ottima palliazione del dolore; frazione singola e frazioni multiple equivalenti per il sollievo; il ritrattamento è sicuro; chirurgia, radionuclidi e bisfosfonati non eliminano la necessità della radioterapia. Esiste una revisione sul momento ottimale rispetto agli inibitori CDK4/6.",
+   "sicurezza": "Tossicità dipendente da sede e dose.",
+   "interazioni": "Tempi rispetto agli inibitori CDK4/6 da definire con oncologo e radioterapista.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "27663933",
+     "titolo": "ASTRO evidence-based guideline update: palliative radiation therapy for bone metastases (Pract Radiat Oncol)",
+     "anno": "2017"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "37886029",
+     "titolo": "Timing of radiotherapy during CDK4/6 inhibitor therapy in 'bone-only' metastatic breast cancer (Pathol Oncol Res)",
+     "anno": "2023"
+    }
+   ]
+  },
+  {
+   "nome": "Esercizio fisico guidato (indiretto: dati su prostata)",
+   "classe": "Non farmacologico",
+   "livello": "B",
+   "meccanismo": "Mantenimento della funzione fisica.",
+   "sintesi": "Studi randomizzati su pazienti con tumore alla prostata e metastasi ossee: esercizio sicuro e utile a preservare la funzione fisica. Non sono dati sul cancro mammario: da usare solo come indicazione indiretta e con programma personalizzato.",
+   "sicurezza": "Rischio di frattura nelle lesioni portanti: carichi decisi dal medico; è il tuo campo, ma qui serve nulla osta oncologico/ortopedico.",
+   "interazioni": "—",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "29036016",
+     "titolo": "Exercise preserves physical function in prostate cancer patients with bone metastases (Med Sci Sports Exerc)",
+     "anno": "2018"
+    }
+   ]
+  },
+  {
+   "nome": "Resveratrolo, curcumina, quercetina",
+   "classe": "Polifenoli naturali",
+   "livello": "C",
+   "meccanismo": "Modulazione del metabolismo osseo e delle vie degli osteoclasti.",
+   "sintesi": "Una revisione sistematica (36 lavori, anni 2012–2022) riporta effetti positivi sul metabolismo osseo e come possibili adiuvanti; sono dati prevalentemente preclinici/di laboratorio. Nessuna prova di efficacia nelle metastasi ossee da carcinoma mammario nell'uomo.",
+   "sicurezza": "Biodisponibilità bassa; possibili interazioni con terapie oncologiche non esaminate qui.",
+   "interazioni": "NON dimostrate né escluse: chiedere all'oncologo prima di assumerli.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "36079777",
+     "titolo": "Effects of resveratrol, curcumin and quercetin on bone metabolism – systematic review (Nutrients)",
+     "anno": "2022"
+    }
+   ]
+  },
+  {
+   "nome": "Celastrolo (da Tripterygium wilfordii)",
+   "classe": "Triterpenoide vegetale",
+   "livello": "C",
+   "meccanismo": "Inibizione di vie PI3K/Akt/mTOR, NF-κB, STAT3 e altre, in modelli cellulari.",
+   "sintesi": "Revisione di attività antitumorale preclinica. Gli stessi autori segnalano effetti avversi, bassa biodisponibilità orale e finestra terapeutica stretta.",
+   "sicurezza": "Tossicità e finestra terapeutica stretta (da revisione).",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "37196541",
+     "titolo": "Celastrol as an emerging anticancer agent: status, challenges (Biomed Pharmacother)",
+     "anno": "2023"
+    }
+   ]
+  },
+  {
+   "nome": "Sacituzumab govitecan (sottotipo triplo negativo)",
+   "classe": "Anticorpo coniugato a farmaco (anti-Trop-2)",
+   "livello": "A",
+   "meccanismo": "Anticorpo anti-Trop-2 che porta all'interno della cellula un inibitore della topoisomerasi I (SN-38).",
+   "sintesi": "ASCENT (già trattate): sopravvivenza libera da progressione 5,6 vs 1,7 mesi, sopravvivenza globale 12,1 vs 6,7 mesi (HR 0,48). ASCENT-03 (non candidabili a immunoterapia, prima linea): PFS 9,7 vs 6,9 mesi. Studi sul sottotipo, non specifici delle metastasi ossee.",
+   "sicurezza": "Neutropenia grado ≥3 nel 51% (ASCENT) e diarrea.",
+   "interazioni": "Terapia ospedaliera specialistica.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "33882206",
+     "titolo": "Sacituzumab govitecan in metastatic triple-negative breast cancer, ASCENT (N Engl J Med)",
+     "anno": "2021"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "41124233",
+     "titolo": "Sacituzumab govitecan in untreated advanced triple-negative breast cancer, ASCENT-03 (N Engl J Med)",
+     "anno": "2025"
+    }
+   ]
+  },
+  {
+   "nome": "Terapie anti-HER2 (sottotipo HER2+)",
+   "classe": "Anticorpi/farmaci mirati",
+   "livello": "B",
+   "meccanismo": "Bloccano il recettore HER2.",
+   "sintesi": "Nello studio osservazionale greco (122 pazienti) l'osso era la sede metastatica più frequente (56,6%); l'uso di anti-HER2 è alto nelle linee successive, ma gli esiti restano modesti (OS mediana 25 mesi). Lo studio è precedente alle linee guida con trastuzumab deruxtecan e tucatinib: non l'ho usato per raccomandare farmaci. Servono le linee guida aggiornate.",
+   "sicurezza": "—",
+   "interazioni": "—",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "41034771",
+     "titolo": "Real-world management of metastatic HER2-positive breast cancer in Greece, togetHER study (BMC Cancer)",
+     "anno": "2025"
+    }
+   ]
+  },
+  {
+   "nome": "Curcumina endovena + paclitaxel",
+   "classe": "Polifenolo + chemioterapico",
+   "livello": "B",
+   "meccanismo": "Sinergia con paclitaxel suggerita da dati preclinici.",
+   "sintesi": "RCT in doppio cieco su 150 donne con tumore mammario avanzato/metastatico: risposta obiettiva 51% vs 33% (p<0,01) e migliore performance fisica. È una formulazione endovenosa sperimentale (CUC-1), non un integratore orale; singolo studio, non verificato su metastasi ossee in particolare.",
+   "sicurezza": "Nessun problema maggiore di sicurezza nel trial; la curcumina orale ha bassa biodisponibilità.",
+   "interazioni": "Da valutare con il chemioterapico: non assumere per conto proprio.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "32335356",
+     "titolo": "Curcumin IV + paclitaxel in advanced/metastatic breast cancer, RCT (Phytomedicine)",
+     "anno": "2020"
+    }
+   ]
+  },
+  {
+   "nome": "Curcumina orale (6 g/die) per la dermatite da radioterapia",
+   "classe": "Polifenolo",
+   "livello": "B",
+   "meccanismo": "Effetto antinfiammatorio cutaneo.",
+   "sintesi": "RCT di 30 pazienti: riduce la gravità della dermatite da radioterapia (RDS 2,6 vs 3,4) e la desquamazione umida (28,6% vs 87,5%). Effetto sulla pelle, non sulle metastasi.",
+   "sicurezza": "Dose alta (6 g/die); studio piccolo.",
+   "interazioni": "Da concordare con la radioterapia.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "23745991",
+     "titolo": "Curcumin for radiation dermatitis, RCT in 30 breast cancer patients (Radiat Res)",
+     "anno": "2013"
+    }
+   ]
+  },
+  {
+   "nome": "Ashwagandha (Withania somnifera)",
+   "classe": "Pianta ayurvedica",
+   "livello": "C",
+   "meccanismo": "In modelli sperimentali: effetti anti-apoptotici, anti-metastatici, antinfiammatori.",
+   "sintesi": "Revisione di studi in vitro e in vivo; cita un trial clinico passato sulla qualità di vita. Nessuna prova di efficacia sulle metastasi ossee nell'uomo.",
+   "sicurezza": "Non analizzata nella revisione.",
+   "interazioni": "Non studiate.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "33359916",
+     "titolo": "Keeping abreast about ashwagandha in breast cancer (J Ethnopharmacol)",
+     "anno": "2021"
+    }
+   ]
+  },
+  {
+   "nome": "Radioisotopi (stronzio-89, samario-153, renio-186, fosforo-32)",
+   "classe": "Radiofarmaci per il dolore osseo",
+   "livello": "B",
+   "meccanismo": "Irraggiamento locale delle lesioni ossee.",
+   "sintesi": "Revisione Cochrane (2011) su 15 studi generici di metastasi ossee (non solo mammella): piccolo beneficio sul sollievo completo del dolore (RR 2,10; NNT 5) nel breve-medio termine, nessuna prova che riducano gli analgesici; solo 3 studi a basso rischio di bias. ATTENZIONE: la versione 2017 della revisione risulta ritirata (WITHDRAWN), quindi i dati sono da trattare con cautela.",
+   "sicurezza": "Leucopenia e trombocitopenia frequenti (RR 5,03; NNH 13).",
+   "interazioni": "Da valutare con il medico nucleare/oncologo.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "21735393",
+     "titolo": "Cochrane: Radioisotopes for metastatic bone pain (15 studi) – DOI 10.1002/14651858.CD003347.pub2",
+     "anno": "2011"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "28334435",
+     "titolo": "Stessa revisione, segnalata come WITHDRAWN (ritirata) nel 2017 – DOI 10.1002/14651858.CD003347.pub3",
+     "anno": "2017"
+    }
+   ]
+  },
+  {
+   "nome": "Cannabinoidi (nabiximols, THC) per il dolore oncologico",
+   "classe": "Cannabinoidi",
+   "livello": "A",
+   "meccanismo": "Modulazione del sistema endocannabinoide.",
+   "sintesi": "Revisione Cochrane 2023 (14 studi, 1.823 pazienti): evidenza moderata che nabiximols e THC NON alleviano il dolore oncologico refrattario agli oppioidi; CBD non aggiunge valore alle cure palliative. È un risultato negativo, utile per non farsi false aspettative.",
+   "sicurezza": "Effetti centrali; vedi revisione.",
+   "interazioni": "Non nello scopo di questa scheda.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "37283486",
+     "titolo": "Cochrane: Cannabis-based medicines for adults with cancer pain (14 studi) – DOI 10.1002/14651858.CD014915.pub2",
+     "anno": "2023"
+    }
+   ]
+  }
+ ],
+ "associazioni": [
+  {
+   "composti": [
+    "Denosumab o acido zoledronico",
+    "Terapia sistemica della malattia (es. ormonale + CDK4/6)"
+   ],
+   "razionale": "Meccanismi complementari: la terapia sistemica controlla il tumore, l'agente osteo-protettivo spezza il circolo vizioso osso–tumore e riduce gli SRE. È l'approccio della linea guida ASCO-CCO.",
+   "livello": "A",
+   "avvertenze": "Prevedere visita odontoiatrica prima, calcio e vitamina D, controllo di calcemia e funzione renale. Scelta da fare con l'oncologo.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "29035643",
+     "titolo": "ASCO-CCO focused guideline update: bone-modifying agents in metastatic breast cancer (J Clin Oncol)",
+     "anno": "2017"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "21060033",
+     "titolo": "Denosumab vs zoledronic acid in bone metastases from advanced breast cancer, RCT (J Clin Oncol)",
+     "anno": "2010"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "32979513",
+     "titolo": "5th ESO-ESMO international consensus guidelines for advanced breast cancer, ABC 5 (Ann Oncol)",
+     "anno": "2020"
+    }
+   ]
+  },
+  {
+   "composti": [
+    "Radioterapia palliativa",
+    "Agente osteo-protettivo",
+    "Analgesici"
+   ],
+   "razionale": "Per il dolore la linea guida ASCO-CCO indica che l'effetto analgesico degli agenti osteo-protettivi è modesto: servono radioterapia, analgesici e terapia sistemica.",
+   "livello": "A",
+   "avvertenze": "Tempi della radioterapia rispetto agli inibitori CDK4/6 da decidere con l'équipe.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "29035643",
+     "titolo": "ASCO-CCO focused guideline update: bone-modifying agents in metastatic breast cancer (J Clin Oncol)",
+     "anno": "2017"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "27663933",
+     "titolo": "ASTRO evidence-based guideline update: palliative radiation therapy for bone metastases (Pract Radiat Oncol)",
+     "anno": "2017"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "37886029",
+     "titolo": "Timing of radiotherapy during CDK4/6 inhibitor therapy in 'bone-only' metastatic breast cancer (Pathol Oncol Res)",
+     "anno": "2023"
+    }
+   ]
+  },
+  {
+   "composti": [
+    "Integratori o erbe",
+    "Terapia oncologica in corso"
+   ],
+   "razionale": "Revisione sistematica: le interazioni erbe/integratori–farmaci nei pazienti oncologici sono perlopiù teoriche e non supportate da dati clinici, ma 53,7% dei pazienti intervistati li assumeva insieme alle terapie. Non è un via libera: va deciso caso per caso.",
+   "livello": "B",
+   "avvertenze": "Comunicare sempre all'oncologo ogni integratore assunto.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "25158128",
+     "titolo": "Cancer patients at risk of herb/food supplement-drug interactions: systematic review (Phytother Res)",
+     "anno": "2014"
+    }
+   ]
+  }
+ ],
+ "tradizione": [
+  {
+   "tradizione": "Medicina tradizionale cinese (studio preclinico)",
+   "rimedio": "Compound Kushen Injection",
+   "uso": "Formulazione usata in Cina per dolore da cancro e metastasi ossee. Nello studio del 2025 (cellule e topi) riduce il carico tumorale delle metastasi ossee da cancro mammario con meccanismi metabolici. È un dato PRECLINICO; non è una terapia validata per l'uomo.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "41045621",
+     "titolo": "Compound kushen injection suppresses breast cancer bone metastasis in cell and mouse models (Phytomedicine)",
+     "anno": "2025"
+    }
+   ]
+  },
+  {
+   "tradizione": "Omeopatia",
+   "rimedio": "Rimedi omeopatici individualizzati o combinati",
+   "uso": "Unico RCT trovato (piccolo, 2005, in sopravvissute al cancro mammario): nessuna differenza significativa sull'esito primario (vampate); nessun dato su metastasi ossee o sul controllo della malattia. Le revisioni sistematiche generali non mostrano efficacia oltre il placebo; non sostituisce nessuna terapia.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "15750360",
+     "titolo": "Homeopathy for menopausal symptoms in breast cancer survivors: preliminary RCT (J Altern Complement Med)",
+     "anno": "2005"
+    }
+   ]
+  },
+  {
+   "tradizione": "Ayurveda",
+   "rimedio": "Ashwagandha (Rasayana)",
+   "uso": "Usata in India da millenni come tonico; la revisione riporta solo studi sperimentali e un trial passato sulla qualità di vita. Nessuna prova sulle metastasi ossee.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "33359916",
+     "titolo": "Keeping abreast about ashwagandha in breast cancer (J Ethnopharmacol)",
+     "anno": "2021"
+    }
+   ]
+  },
+  {
+   "tradizione": "Medicina tradizionale cinese (dolore osseo)",
+   "rimedio": "Decotti/preparati per dolore da metastasi ossee",
+   "uso": "Trovato solo un protocollo di revisione sistematica sul dolore da tumore alla prostata e un protocollo di trial per il polmone: nessun risultato valido per il cancro mammario.",
+   "fonti": [
+    {
+     "tipo": "PMID",
+     "rif": "31689770",
+     "titolo": "TCM for pain caused by prostate cancer: systematic review protocol (Medicine)",
+     "anno": "2019"
+    }
+   ]
+  },
+  {
+   "tradizione": "Trattato antico (Ippocrate)",
+   "rimedio": "Aforismi, Sez. VI: cancro occulto (non trattare)",
+   "uso": "Secondo un risultato di ricerca web su un testo in traduzione Adams (Internet Classics Archive, aforisma VI.38), Ippocrate sconsigliava di trattare i cancri occulti: i trattati muoiono presto, i non trattati sopravvivono più a lungo. ATTENZIONE: ho visto solo l'estratto della ricerca, non ho aperto la pagina: numero e testo vanno VERIFICATI. È un precetto storico, non una raccomandazione attuale.",
+   "fonti": [
+    {
+     "tipo": "Trattato",
+     "rif": "Aforismi VI, 38",
+     "titolo": "Hippocrates, Aphorisms, trad. F. Adams (da verificare sulla pagina)",
+     "anno": "trad. XIX sec.",
+     "url": "https://classics.mit.edu/Hippocrates/aphorisms.6.vi.html"
+    }
+   ]
+  },
+  {
+   "tradizione": "Trattato antico (Celso)",
+   "rimedio": "De Medicina, libri V e VII (cancro e chirurgia)",
+   "uso": "Secondo l'appendice di LacusCurtius, Celso cita il cancro anche alla mammella e prescrizioni in V.20.4–5. NON ho letto il testo: sezioni da individuare e verificare prima di citarle. Il testo è disponibile in latino e nella traduzione inglese di Spencer (Loeb).",
+   "fonti": [
+    {
+     "tipo": "Trattato",
+     "rif": "V; VII",
+     "titolo": "Celsus, De Medicina, trad. W. G. Spencer (Loeb) – da consultare",
+     "anno": "I sec. d.C.",
+     "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Celsus/Home.html"
+    }
+   ]
+  }
+ ],
+ "lacune": "Seconda e terza ricerca. (1) EMBASE: non accessibile: richiede abbonamento Elsevier o licenza (accesso API gratuito escluso); non l'ho potuta consultare. Le revisioni Cochrane citate hanno comunque cercato anche in Embase. (2) COCHRANE (via PubMed): trovate revisioni su bisfosfonati/agenti ossei nel tumore mammario, radioisotopi per il dolore osseo (versione 2017 ritirata) e cannabinoidi per il dolore oncologico. Nessuna revisione Cochrane su omeopatia o fitoterapia per il tumore mammario con metastasi ossee: solo erbe cinesi per il cancro dell'esofago, non pertinente. (3) TRATTATI STORICI: le pagine di Ippocrate e Celso non sono state aperte (rete bloccata; il tentativo di lettura è stato negato). Le voci sono segnalate come DA VERIFICARE. Avicenna (Canon, Gruner I libro): nessun passo sul cancro individuato. (4) HER2+: solo studio osservazionale. (5) Radiofarmaci: nessun trial specifico sulla mammella. (6) Esercizio: dati sulla prostata. Non ancora cercato: registri dei trial in corso (clinicaltrials.gov è consentito nell'ambiente). TRIAL IN CORSO (clinicaltrials.gov, 4 dicembre 2026; letti solo i primi 15 risultati di 2 ricerche, tramite agente): nessun trial su curcumina, erbe o medicina tradizionale cinese per le metastasi ossee da cancro mammario. Gli stati 'sconosciuto' riportano l'ultimo stato noto.  TESTI STORICI: anche dopo la tua autorizzazione l'agente di lettura non risolve i domini (errore DNS) mentre clinicaltrials.gov funziona; probabilmente la lettura web usa un elenco di domini diverso da quello che ho modificato. Ippocrate e Celso restano 'da verificare'.",
+ "avvisi": "Strumento di studio, non prescrizione. Le terapie sopra vanno decise dall'oncologo. Integratori e piante possono interagire con le terapie oncologiche.",
+ "trial": [
+  {
+   "nct": "NCT06135714",
+   "titolo": "Metastasis-directed Therapy for Oligometastases of Breast Cancer",
+   "stato": "In reclutamento",
+   "fase": "Fase 3",
+   "intervento": "Terapia sistemica + radioterapia (SBRT/convenzionale) e/o chirurgia sulle metastasi",
+   "url": "https://clinicaltrials.gov/study/NCT06135714"
+  },
+  {
+   "nct": "NCT06392217",
+   "titolo": "Clinical Efficacy and Safety of Incadronate in Breast Cancer With Bone Metastases",
+   "stato": "In reclutamento",
+   "fase": "Osservazionale",
+   "intervento": "Incadronato (bisfosfonato)",
+   "url": "https://clinicaltrials.gov/study/NCT06392217"
+  },
+  {
+   "nct": "NCT06590857",
+   "titolo": "Trial of 225Ac-DOTATATE (RYZ101) in ER+, HER2-negative Unresectable or Metastatic Breast Cancer Expressing SSTRs",
+   "stato": "In reclutamento",
+   "fase": "Fase 1/2",
+   "intervento": "Radioligando RYZ101 + terapia endocrina standard",
+   "url": "https://clinicaltrials.gov/study/NCT06590857"
+  },
+  {
+   "nct": "NCT00365105",
+   "titolo": "Zoledronate, Vitamin D, and Calcium With or Without Strontium 89 or Samarium 153 in Bone Metastases From Prostate, Lung or Breast Cancer",
+   "stato": "Concluso",
+   "fase": "Fase 3",
+   "intervento": "Zoledronato, vitamina D, calcio ± Sr-89 o Sm-153. Risultati non verificati qui.",
+   "url": "https://clinicaltrials.gov/study/NCT00365105"
+  }
+ ]
+}
