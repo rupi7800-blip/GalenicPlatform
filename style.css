@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0f1b2d;color:#e6edf6}
+header{padding:12px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}h1{font-size:1.2rem;margin:0}
+input{flex:1;min-width:200px;padding:10px;border-radius:8px;border:0;font-size:1rem}
+.avviso{background:#3b2f0b;color:#fde68a;padding:8px 16px;font-size:.85rem}
+nav{padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}
+main{padding:16px;max-width:900px;margin:auto}.card{background:#172640;border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2,.card h3{margin:.2em 0}.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700;color:#0f1b2d}
+.A{background:#4ade80}.B{background:#a3e635}.C{background:#fb923c}.D{background:#fbbf24}.E{background:#c4b5fd}
+.pre{border-left:4px solid #fb923c;padding-left:8px;color:#fed7aa;font-size:.85rem}.fonti{font-size:.8rem;color:#9fb3cc}
+a{color:#5eead4}button{background:#5eead4;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
