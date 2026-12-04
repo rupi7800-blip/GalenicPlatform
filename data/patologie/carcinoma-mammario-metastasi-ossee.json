@@ -37,7 +37,7 @@
    "meccanismo": "Blocca RANKL e quindi la formazione e l'attività degli osteoclasti.",
    "sintesi": "Nel trial in cancro mammario con metastasi ossee ha ritardato il primo SRE più dello zoledronato (HR 0,82; IC95% 0,71–0,95). Sopravvivenza globale e progressione simili. Confermato in analisi combinata di 3 trial. La linea guida ASCO-CCO raccomanda un agente osteo-protettivo in tutte le pazienti con metastasi ossee e non indica la superiorità di uno sull'altro.",
    "sicurezza": "Ipocalcemia più frequente; osteonecrosi della mandibola/mascella (ONJ) rara, 2,0% nel trial; richiede visita odontoiatrica preventiva e calcio/vitamina D.",
-   "interazioni": "Nessuna richiesta di adattamento renale; vedi sezione sicurezza. Verificare con l'oncologo le terapie concomitanti.",
+   "interazioni": "Nel trial combinato non erano richiesti monitoraggio né adattamenti in base alla funzione renale (PMID 22975218); verificare comunque con l'oncologo le terapie concomitanti.",
    "fonti": [
     {
      "tipo": "PMID",
@@ -70,7 +70,7 @@
    "classe": "Bisfosfonato",
    "livello": "A",
    "meccanismo": "Inibisce gli osteoclasti riducendo il riassorbimento osseo.",
-   "sintesi": "Opzione raccomandata dalla linea guida ASCO-CCO (anche ogni 12 settimane). L'effetto analgesico è modesto: non va usato da solo per il dolore. Revisione Cochrane (2017): nelle donne con metastasi ossee i bisfosfonati riducono il rischio di eventi scheletrici del 14% (RR 0,86; 9 studi, 2.810 donne) e sembrano ridurre il dolore osseo.",
+   "sintesi": "Opzione raccomandata dalla linea guida ASCO-CCO (anche ogni 12 settimane). L'effetto analgesico è modesto: non va usato da solo per il dolore. Revisione Cochrane (2017): nelle donne con metastasi ossee i bisfosfonati riducono il rischio di eventi scheletrici del 14% (RR 0,86; analisi dei 9 studi, 2.810 donne, con metastasi ossee, sottogruppo della revisione totale di 44 studi) e sembrano ridurre il dolore osseo.",
    "sicurezza": "Eventi renali e reazione di fase acuta più frequenti rispetto al denosumab; ONJ rara; necessario controllo della funzione renale.",
    "interazioni": "Nel trial gli eventi renali erano più frequenti con zoledronato; evitare di associare farmaci nefrotossici senza parere medico (principio di cautela).",
    "fonti": [
@@ -248,7 +248,7 @@
    "classe": "Anticorpi/farmaci mirati",
    "livello": "B",
    "meccanismo": "Bloccano il recettore HER2.",
-   "sintesi": "Nello studio osservazionale greco (122 pazienti) l'osso era la sede metastatica più frequente (56,6%); l'uso di anti-HER2 è alto nelle linee successive, ma gli esiti restano modesti (OS mediana 25 mesi). Lo studio è precedente alle linee guida con trastuzumab deruxtecan e tucatinib: non l'ho usato per raccomandare farmaci. Servono le linee guida aggiornate.",
+   "sintesi": "Nello studio osservazionale greco (122 pazienti) l'osso era la sede metastatica più frequente (56,6%); l'uso di anti-HER2 è alto nelle linee successive, ma gli esiti restano modesti (OS mediana 25 mesi). Lo studio è precedente alle linee guida con trastuzumab deruxtecan e tucatinib e non basta per raccomandare farmaci. Servono le linee guida aggiornate.",
    "sicurezza": "—",
    "interazioni": "—",
    "fonti": [
@@ -325,12 +325,6 @@
      "rif": "21735393",
      "titolo": "Cochrane: Radioisotopes for metastatic bone pain (15 studi) – DOI 10.1002/14651858.CD003347.pub2",
      "anno": "2011"
-    },
-    {
-     "tipo": "PMID",
-     "rif": "28334435",
-     "titolo": "Stessa revisione, segnalata come WITHDRAWN (ritirata) nel 2017 – DOI 10.1002/14651858.CD003347.pub3",
-     "anno": "2017"
     }
    ]
   },
@@ -340,7 +334,7 @@
    "livello": "A",
    "meccanismo": "Modulazione del sistema endocannabinoide.",
    "sintesi": "Revisione Cochrane 2023 (14 studi, 1.823 pazienti): evidenza moderata che nabiximols e THC NON alleviano il dolore oncologico refrattario agli oppioidi; CBD non aggiunge valore alle cure palliative. È un risultato negativo, utile per non farsi false aspettative.",
-   "sicurezza": "Effetti centrali; vedi revisione.",
+   "sicurezza": "Consultare la sezione sicurezza della revisione Cochrane.",
    "interazioni": "Non nello scopo di questa scheda.",
    "fonti": [
     {
@@ -568,7 +562,8 @@
      "titolo": "Compound kushen injection suppresses breast cancer bone metastasis in cell and mouse models (Phytomedicine)",
      "anno": "2025"
     }
-   ]
+   ],
+   "livello": "C"
   },
   {
    "tradizione": "Omeopatia",
@@ -602,12 +597,13 @@
      "anno": "2009",
      "url": "https://doi.org/10.1002/14651858.CD004845.pub2"
     }
-   ]
+   ],
+   "livello": "E"
   },
   {
    "tradizione": "Ayurveda",
    "rimedio": "Ashwagandha (Rasayana)",
-   "uso": "Usata in India da millenni come tonico; la revisione riporta solo studi sperimentali e un trial passato sulla qualità di vita. Nessuna prova sulle metastasi ossee.",
+   "uso": "La revisione dichiara che l'ashwagandha è usata in India come tonico (Rasayana) da tempi antichi e riporta solo studi sperimentali e un trial passato sulla qualità di vita. Nessuna prova sulle metastasi ossee.",
    "fonti": [
     {
      "tipo": "PMID",
@@ -615,7 +611,8 @@
      "titolo": "Keeping abreast about ashwagandha in breast cancer (J Ethnopharmacol)",
      "anno": "2021"
     }
-   ]
+   ],
+   "livello": "D"
   },
   {
    "tradizione": "Medicina tradizionale cinese (dolore osseo)",
@@ -628,12 +625,13 @@
      "titolo": "TCM for pain caused by prostate cancer: systematic review protocol (Medicine)",
      "anno": "2019"
     }
-   ]
+   ],
+   "livello": "D"
   },
   {
    "tradizione": "Trattato antico (Ippocrate)",
    "rimedio": "Aforismi, Sez. VI: cancro occulto (non trattare)",
-   "uso": "Secondo un risultato di ricerca web su un testo in traduzione Adams (Internet Classics Archive, aforisma VI.38), Ippocrate sconsigliava di trattare i cancri occulti: i trattati muoiono presto, i non trattati sopravvivono più a lungo. ATTENZIONE: ho visto solo l'estratto della ricerca, non ho aperto la pagina: numero e testo vanno VERIFICATI. È un precetto storico, non una raccomandazione attuale.",
+   "uso": "Riferimento storico da verificare: Aforismi, Sezione VI (cancro occulto), nella traduzione di Adams. Il contenuto non è stato verificato sul testo, quindi non lo riporto qui. Va letto alla fonte prima di citarlo.",
    "fonti": [
     {
      "tipo": "Trattato",
@@ -642,12 +640,13 @@
      "anno": "trad. XIX sec.",
      "url": "https://classics.mit.edu/Hippocrates/aphorisms.6.vi.html"
     }
-   ]
+   ],
+   "livello": "D"
   },
   {
    "tradizione": "Trattato antico (Celso)",
    "rimedio": "De Medicina, libri V e VII (cancro e chirurgia)",
-   "uso": "Secondo l'appendice di LacusCurtius, Celso cita il cancro anche alla mammella e prescrizioni in V.20.4–5. NON ho letto il testo: sezioni da individuare e verificare prima di citarle. Il testo è disponibile in latino e nella traduzione inglese di Spencer (Loeb).",
+   "uso": "Riferimento storico da verificare: De Medicina, libri V e VII (traduzione Spencer, Loeb). Il contenuto sul cancro e sulla mammella non è stato verificato sul testo, quindi non lo riporto qui. Va letto alla fonte prima di citarlo.",
    "fonti": [
     {
      "tipo": "Trattato",
@@ -656,10 +655,11 @@
      "anno": "I sec. d.C.",
      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Celsus/Home.html"
     }
-   ]
+   ],
+   "livello": "D"
   }
  ],
- "lacune": "Seconda e terza ricerca. (1) EMBASE: non accessibile: richiede abbonamento Elsevier o licenza (accesso API gratuito escluso); non l'ho potuta consultare. Le revisioni Cochrane citate hanno comunque cercato anche in Embase. (2) COCHRANE (via PubMed): trovate revisioni su bisfosfonati/agenti ossei nel tumore mammario, radioisotopi per il dolore osseo (versione 2017 ritirata) e cannabinoidi per il dolore oncologico. Nessuna revisione Cochrane su omeopatia o fitoterapia per il tumore mammario con metastasi ossee: solo erbe cinesi per il cancro dell'esofago, non pertinente. (3) TRATTATI STORICI: le pagine di Ippocrate e Celso non sono state aperte (rete bloccata; il tentativo di lettura è stato negato). Le voci sono segnalate come DA VERIFICARE. Avicenna (Canon, Gruner I libro): nessun passo sul cancro individuato. (4) HER2+: solo studio osservazionale. (5) Radiofarmaci: nessun trial specifico sulla mammella. (6) Esercizio: dati sulla prostata. Non ancora cercato: registri dei trial in corso (clinicaltrials.gov è consentito nell'ambiente). TRIAL IN CORSO (clinicaltrials.gov, 4 dicembre 2026; letti solo i primi 15 risultati di 2 ricerche, tramite agente): nessun trial su curcumina, erbe o medicina tradizionale cinese per le metastasi ossee da cancro mammario. Gli stati 'sconosciuto' riportano l'ultimo stato noto.  TESTI STORICI: anche dopo la tua autorizzazione l'agente di lettura non risolve i domini (errore DNS) mentre clinicaltrials.gov funziona; probabilmente la lettura web usa un elenco di domini diverso da quello che ho modificato. Ippocrate e Celso restano 'da verificare'.",
+ "lacune": "Seconda e terza ricerca. (1) EMBASE: non accessibile (richiede abbonamento Elsevier); non consultata. Le revisioni Cochrane citate hanno comunque cercato anche in Embase. (2) COCHRANE (via PubMed): revisioni su bisfosfonati/agenti ossei nel tumore mammario, radioisotopi per il dolore osseo e cannabinoidi per il dolore oncologico. Nessuna revisione Cochrane su fitoterapia per il tumore mammario con metastasi ossee. (3) TRATTATI STORICI: testi di Ippocrate e Celso non letti alla fonte (siti non raggiungibili dalla sessione): voci da verificare. Avicenna: nessun passo sul cancro individuato. (4) HER2+: solo studio osservazionale, mancano linee guida aggiornate. (5) Radiofarmaci: nessun trial specifico sulla mammella. (6) Esercizio: dati sulla prostata. (7) Omeopatia: evidenza generale contesa, nessuna revisione sul cancro mammario metastatico. (8) Trial in corso (clinicaltrials.gov, 4 dicembre 2026): letti i primi 15 risultati di 2 ricerche; nessun trial su curcumina, erbe o medicina cinese per le metastasi ossee da cancro mammario.",
  "avvisi": "Strumento di studio, non prescrizione. Le terapie sopra vanno decise dall'oncologo. Integratori e piante possono interagire con le terapie oncologiche.",
  "trial": [
   {
