@@ -6,7 +6,7 @@
    - **B** – studi clinici minori, osservazionali, case series
    - **C** – PRECLINICO (in vitro / animale): segnalato in evidenza, non dimostra efficacia nell'uomo
    - **D** – uso tradizionale (fitoterapia, medicine tradizionali, trattati storici): fonte storica, non prova di efficacia
-   - **E** – omeopatia: riportata con fonte; le revisioni sistematiche non mostrano efficacia oltre il placebo (la piattaforma lo scrive)
+   - **E** – omeopatia: riportata con fonte; l'evidenza generale è contesa (alcune revisioni trovano solo effetto placebo, altre concludono diversamente): la piattaforma riporta entrambe con le fonti e segnala l'assenza di prove sul singolo disturbo
 3. **Le associazioni di molecole sono ipotesi** da valutare con medico/farmacista: mostrano sempre razionale, interazioni note, controindicazioni, lacune di conoscenza.
 4. **Sicurezza prima di tutto**: interazioni, gravidanza, insufficienza epatica/renale, tossicità, dosi solo se riportate da una fonte citata.
 5. **Onestà sui limiti**: dove le evidenze mancano o sono contrastanti, lo si scrive.
