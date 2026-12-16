@@ -50,7 +50,7 @@ Regole di importazione (applicate dal codice, non dalla fiducia):
 ## Test
 
 ```bash
-node tests/test-collegamenti.js        # logica (21 test)
+node tests/test-collegamenti.js        # logica (22 test)
 python3 -m http.server 8777 &          # poi:
 node tests/e2e.js 8777                 # browser (18 controlli, richiede Playwright)
 ```

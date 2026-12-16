@@ -106,7 +106,7 @@
           .concat(arr(v.meccanismi).filter((m) => m && typeof m === 'object').slice(0, 1).map((m) => 'meccanismo: ' + txt(m.testo).slice(0, 160))),
         dosi: dosiDocumentate(v).map((d) => descriviDose(v, d)),
         sicurezza: txt(v.sicurezza && v.sicurezza.sintesi) || 'non indicata: principio di precauzione',
-        avviso_tossicita: /tossic|finestra terapeutica stretta|epatotossic|neurotossic/i.test(txt(v.sicurezza && v.sicurezza.sintesi)),
+        avviso_tossicita: /tossic|finestra terapeutica stretta|epatotossic|neurotossic|neutropenia|leucopenia|trombocitopenia/i.test(txt(v.sicurezza && v.sicurezza.sintesi)),
         interazioni: arr(v.sicurezza && v.sicurezza.interazioni).map((x) => txt(x && x.testo)).filter(Boolean)
       });
     });

@@ -111,7 +111,7 @@
       meccanismi: [{ testo: c.meccanismo, fonti: ks }], evidenze: [{ area: p.nome, livello: c.livello, livello_originale: c.livello, sintesi: c.sintesi, fonti: ks }], tradizioni: [],
       sicurezza: { sintesi: c.sicurezza || '', controindicazioni: [], interazioni: [{ tipo: 'teorica', testo: c.interazioni || '', fonti: [] }], effetti_avversi: [], note: '' },
       lacune: [], limiti: [], fonti_citate: chiavi, origine_url: '', solo_sicurezza: false, verificato_da_galenica: false,
-      dosi_documentate: (c.dosi_documentate || []).map((d) => ({ testo: d.testo, popolazione: d.popolazione, indicazione: d.indicazione || '', fonti: (d.fonti || []).map((pm) => ks.find((k) => chiavi[k].pmid === pm || chiavi[k].doi === pm)).filter(Boolean) })),
+      dosi_documentate: (c.dosi_documentate || []).map((d) => ({ testo: d.testo, popolazione: d.popolazione, indicazione: d.indicazione || '', fonti: (d.fonti || []).map((pm) => ks.find((k) => chiavi[k].pmid === pm || chiavi[k].doi === pm)) })).filter((d) => d.fonti.length && d.fonti.every(Boolean)),
       gruppo_alternative: c.gruppo_alternative || '', escludi_proposte: c.escludi_proposte || '' };
   }
   function assicuraProgetto() {

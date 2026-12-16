@@ -311,7 +311,8 @@
           "titolo": "Curcumin IV + paclitaxel in advanced/metastatic breast cancer, RCT (Phytomedicine)",
           "anno": "2020"
         }
-      ]
+      ],
+      "escludi_proposte": "formulazione endovenosa sperimentale associata a chemioterapia (singolo RCT): non è un componente proponibile"
     },
     {
       "nome": "Curcumina orale (6 g/die) per la dermatite da radioterapia",

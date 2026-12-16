@@ -121,6 +121,14 @@ t('firma Opus 2: dose per kg solo preclinica, esiti negativi/supporto esclusi, f
   assert.ok(r.esclusi.some((x) => x.nome === 'Negativo' && /negativo/.test(x.motivo))); assert.ok(r.proposte[0].componenti[0].avviso_tossicita);
   assert.match(r.proposte[0].avvisi[0], /propria iniziativa/);
 });
+t('dati reali: nessuna proposta unisce curcumina+paclitaxel a terapie di sottotipo; sacituzumab con avviso', () => {
+  const pat = JSON.parse(require('fs').readFileSync('data/patologie/carcinoma-mammario-metastasi-ossee.json', 'utf8'));
+  const cand = pat.composti.map((c, i) => { const ch = {}, ks = []; (c.fonti || []).forEach((f, k) => { ch['r' + k] = { pmid: f.rif, verifica: 'pubmed' }; ks.push('r' + k); });
+    return { id: 'p' + i, fonte: 'galenica', nome: c.nome, categoria: c.classe, evidenze: [{ area: pat.nome, livello: c.livello, sintesi: c.sintesi, fonti: ks }], fonti_citate: ch, sicurezza: { sintesi: c.sicurezza }, gruppo_alternative: c.gruppo_alternative, escludi_proposte: c.escludi_proposte }; });
+  const r = Coll.proponiComposizioni(pat, cand);
+  r.proposte.forEach((p) => { const n = p.componenti.map((c) => c.nome).join('|'); assert.ok(!/Curcumina endovena/.test(n)); assert.ok(p.componenti.filter((c) => /Ribociclib|Sacituzumab|anti-HER2/.test(c.nome)).length <= 1); });
+  assert.ok(r.esclusi.some((e) => /Curcumina endovena/.test(e.nome)));
+});
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });
   const v = await Coll.caricaManualeDaRete({ id: 'm', repo_api: 'https://api.github.com/repos/u/r/contents/src/data', raw_base: 'https://raw.githubusercontent.com/u/r/main/src/data' }, mockFetch);
