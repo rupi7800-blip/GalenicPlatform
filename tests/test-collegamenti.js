@@ -70,6 +70,13 @@ t('omettiDosi: nel dossier le dosi copiate dagli studi sono omesse', () => {
   const md = Coll.costruisciDossier({ nome: 'P', tipo: 'farmaco', controlli: {}, note: 'prova 200 mg' }, [v], 'X');
   assert.ok(!/3 g\/die|200 mg/.test(md)); assert.match(md, /dose omessa/);
 });
+t('audit 2: generi/principi attivi vietati, dosi in forme non numeriche, titoli senza dosi', () => {
+  ['Amanita', 'Galerina', 'Muscimolo', 'Acido ibotenico', 'Psilocibina'].forEach((n) => assert.strictEqual(Coll.soloSicurezza({ nome: n }), true, n));
+  assert.strictEqual(Coll.soloSicurezza({ nome: 'Hericium erinaceus' }), false);
+  assert.ok(!/3 capsule|100 %|2 gocce/.test(Coll.omettiDosi('3 capsule, 100 % e 2 gocce')));
+  const md = Coll.costruisciDossier({ nome: 'P 10 mg', tipo: 'farmaco', controlli: {} }, [{ nome: 'Curcumina 500 mg', fonte: 'x', evidenze: [], fonti_citate: {}, lacune: ['3 capsule al giorno'] }], 'Obiettivo 10 mg');
+  assert.ok(!/500 mg|10 mg|3 capsule/.test(md));
+});
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });
   const v = await Coll.caricaManualeDaRete({ id: 'm', repo_api: 'https://api.github.com/repos/u/r/contents/src/data', raw_base: 'https://raw.githubusercontent.com/u/r/main/src/data' }, mockFetch);

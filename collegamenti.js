@@ -16,7 +16,7 @@
   const SOLO_SICUREZZA_NOTI = ['amanita-muscaria', 'psilocybe-cubensis'];
 
   // Elenco prudenziale (non esaustivo) di generi/specie tossici o psicoattivi: valgono anche per i dati importati.
-  const PATTERN_SOLO_SICUREZZA = /amanita\s+(muscaria|phalloides|pantherina|virosa|verna|regalis)|psilocybe|panaeolus|conocybe|galerina\s+marginata|cortinarius\s+(orellanus|rubellus|speciosissimus)|gyromitra|inocybe|clitocybe\s+(rivulosa|dealbata)|lepiota\s+(brunneoincarnata|helveola)/i;
+  const PATTERN_SOLO_SICUREZZA = /amanita\s+(muscaria|phalloides|pantherina|virosa|verna|regalis)|psilocybe|panaeolus|conocybe|galerina\s+marginata|cortinarius\s+(orellanus|rubellus|speciosissimus)|gyromitra|inocybe|clitocybe\s+(rivulosa|dealbata)|lepiota\s+(brunneoincarnata|helveola)|\bamanita\b|\bgalerina\b|\bcortinarius\b|muscimol|ibotenic|ibotenico|psilocib|psilocin|amatossin|amanitin|orellanin|giromitrin|gyromitrin/i;
 
   const arr = (x) => (Array.isArray(x) ? x : []);
   const txt = (x) => (typeof x === 'string' ? x : '');
@@ -31,7 +31,7 @@
 
   /** Sostituisce dosi e quantità (mg, µg, g, ml, /kg, /die) con un segnaposto: il dossier non riporta dosi. */
   function omettiDosi(s) {
-    return txt(s).replace(/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:mg|µg|ug|mcg|g|kg|ml|mL|l|IU|UI)(?:\s?\/\s?(?:kg|die|giorno|day|d|ml|mL|l|g))*\b/g, '[dose omessa]');
+    return txt(s).replace(/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:mg|µg|ug|mcg|g|kg|ml|mL|l|IU|UI|%|gocce|goccia|capsule|capsula|compresse|compressa|cucchiai|cucchiaini|cucchiaio|cucchiaino|bustine|bustina)(?:\s?\/\s?(?:kg|die|giorno|day|d|ml|mL|l|g))*(?![\wàèéìòù])/gi, '[dose omessa]');
   }
 
   /** Accetta solo indirizzi https (niente javascript:, data:, http:). */
@@ -177,19 +177,19 @@
   function costruisciDossier(progetto, voci, patologia, opzioniDossier) {
     const L = [];
     const data = new Date().toISOString().slice(0, 10);
-    L.push('# Dossier di ricerca: ' + progetto.nome);
+    L.push('# Dossier di ricerca: ' + omettiDosi(progetto.nome));
     L.push('');
     L.push('> **IPOTESI DI RICERCA NON VALIDATA.** Non è una terapia né una ricetta: nessuna dose, nessun rapporto, nessun metodo di preparazione. Ogni uso su animali o persone richiede laboratori, comitati etici e autorizzazioni.');
     L.push('');
     L.push('- Data: ' + data);
     L.push('- Tipo: ' + (progetto.tipo === 'integratore' ? 'studio per integratore' : 'ricerca per nuovo farmaco'));
-    if (patologia) L.push('- Obiettivo: ' + patologia);
+    if (patologia) L.push('- Obiettivo: ' + omettiDosi(patologia));
     L.push('');
     L.push('## Ingredienti candidati');
     arr(voci).forEach((v) => {
       const r = riepilogoVoce(v);
       L.push('');
-      L.push('### ' + v.nome + (v.nome_scientifico ? ' (' + v.nome_scientifico + ')' : ''));
+      L.push('### ' + omettiDosi(v.nome) + (v.nome_scientifico ? ' (' + omettiDosi(v.nome_scientifico) + ')' : ''));
       L.push('- Origine: ' + (opzioniDossier && opzioniDossier.nomiFonti && opzioniDossier.nomiFonti[v.fonte] || v.fonte) + (v.origine_url ? ' – ' + v.origine_url : ''));
       L.push('- Evidenze: ' + omettiDosi(r.aree.join('; ') || 'nessuna indicata'));
       L.push('- Sicurezza: ' + omettiDosi(v.sicurezza && v.sicurezza.sintesi || 'non indicata') + ' (controindicazioni: ' + r.controindicazioni + ', interazioni documentate: ' + r.interazioni_documentate + ', effetti avversi: ' + r.effetti_avversi + ')');

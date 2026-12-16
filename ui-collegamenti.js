@@ -43,7 +43,7 @@
   const dataN = (n) => (n ? '<span class="pill" style="background:#f87171">' + n + ' fonti da verificare</span>' : '');
 
   function fontiVoce(v, ids) {
-    const a = (ids || []).map((i) => (v.fonti_citate || {})[i]).filter(Boolean);
+    const a = (Array.isArray(ids) ? ids : []).map((i) => (v.fonti_citate || {})[i]).filter(Boolean);
     if (!a.length) return '<div class="fonti">⚠ Nessuna fonte</div>';
     return '<div class="fonti">Fonti: ' + a.map((f) => {
       const u = f.url || (f.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + f.pmid + '/' : f.doi ? 'https://doi.org/' + encodeURI(f.doi) : '');
@@ -61,7 +61,7 @@
     if ((v.meccanismi || []).length) h += '<h3>Meccanismi</h3>' + v.meccanismi.map((m) => '<div>' + esc(m.testo) + fontiVoce(v, m.fonti) + '</div>').join('');
     if ((v.tradizioni || []).length) h += '<h3>Tradizioni</h3>' + v.tradizioni.map((t) => '<div>' + pillL('D') + ' <b>' + esc(t.tradizione) + '</b> ' + esc(t.sintesi) + '</div>').join('');
     h += '<h3>Sicurezza</h3><div class="pre">' + esc(s.sintesi) + '<br>Controindicazioni: ' + r.controindicazioni + ' · Interazioni documentate: ' + r.interazioni_documentate + ' · Effetti avversi: ' + r.effetti_avversi + '</div>';
-    ['controindicazioni', 'interazioni', 'effetti_avversi'].forEach((k) => (s[k] || []).forEach((x) => { h += '<div>' + esc(k.replace('_', ' ')) + ': ' + esc(x.testo) + fontiVoce(v, x.fonti) + '</div>'; }));
+    ['controindicazioni', 'interazioni', 'effetti_avversi'].forEach((k) => (Array.isArray(s[k]) ? s[k] : []).forEach((x) => { if (x) h += '<div>' + esc(k.replace('_', ' ')) + ': ' + esc(x.testo) + fontiVoce(v, x.fonti) + '</div>'; }));
     if ((v.lacune || []).length) h += '<h3>Lacune</h3>' + v.lacune.map((l) => '<div>' + esc(l) + '</div>').join('');
     h += '<div class="fonti">Origine: ' + origineVoce(v) + ' · non verificata da Galenica</div>';
     if (v.origine_url && Coll.urlSicuro(v.origine_url)) h += '<div class="fonti">Origine: <a href="' + esc(v.origine_url) + '" target="_blank" rel="noopener">scheda originale</a></div>';
