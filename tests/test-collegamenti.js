@@ -77,6 +77,13 @@ t('audit 2: generi/principi attivi vietati, dosi in forme non numeriche, titoli 
   const md = Coll.costruisciDossier({ nome: 'P 10 mg', tipo: 'farmaco', controlli: {} }, [{ nome: 'Curcumina 500 mg', fonte: 'x', evidenze: [], fonti_citate: {}, lacune: ['3 capsule al giorno'] }], 'Obiettivo 10 mg');
   assert.ok(!/500 mg|10 mg|3 capsule/.test(md));
 });
+t('firma Opus: composti vietati, unità per esteso, voci senza fonti', () => {
+  assert.strictEqual(Coll.soloSicurezza({ nome: 'Blend X', composti: [{ nome: 'psilocibina' }], fonti_citate: { a: {} } }), true);
+  assert.ok(!/grammi/.test(Coll.omettiDosi('3 grammi al giorno e 20 milligrammi')));
+  assert.strictEqual(Coll.soloSicurezza({ nome: 'Y', fonte: 'manuale-micologia', fonti_citate: {} }), true);
+  const md = Coll.costruisciDossier({ nome: 'P', controlli: {} }, [{ nome: 'Amanita muscaria', fonte: 'x', fonti_citate: {} }], '');
+  assert.ok(!/Amanita/.test(md));
+});
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });
   const v = await Coll.caricaManualeDaRete({ id: 'm', repo_api: 'https://api.github.com/repos/u/r/contents/src/data', raw_base: 'https://raw.githubusercontent.com/u/r/main/src/data' }, mockFetch);

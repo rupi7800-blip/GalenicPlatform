@@ -50,7 +50,11 @@ Regole di importazione (applicate dal codice, non dalla fiducia):
 ## Test
 
 ```bash
-node tests/test-collegamenti.js        # logica (14 test)
+node tests/test-collegamenti.js        # logica (17 test)
 python3 -m http.server 8777 &          # poi:
-node tests/e2e.js 8777                 # browser (12 controlli, richiede Playwright)
+node tests/e2e.js 8777                 # browser (15 controlli, richiede Playwright)
 ```
+
+## Limiti del filtro delle dosi
+
+`omettiDosi` toglie le quantità con unità (mg, g, ml, capsule, gocce, %…) dal dossier, ma è un filtro «migliore possibile», non una garanzia: rapporti («2:1») e dosi senza unità («due capsule») non sono riconosciuti. Prima di usare un dossier, rileggerlo. L'elenco delle specie di sola sicurezza è prudenziale e non esaustivo (non include i nomi comuni).

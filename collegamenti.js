@@ -25,13 +25,14 @@
   function soloSicurezza(v) {
     if (!v || typeof v !== 'object') return true;
     if (v.solo_sicurezza === true) return true;
+    if (v.fonti_citate && typeof v.fonti_citate === 'object' && Object.keys(v.fonti_citate).length === 0 && v.fonte !== 'galenica') return true;
     if (SOLO_SICUREZZA_NOTI.indexOf(v.slug) >= 0) return true;
-    return PATTERN_SOLO_SICUREZZA.test([v.nome, v.nome_scientifico, v.slug].map(txt).join(' '));
+    return PATTERN_SOLO_SICUREZZA.test([v.nome, v.nome_scientifico, v.slug].concat(arr(v.composti).map((x) => x && x.nome)).map(txt).join(' '));
   }
 
   /** Sostituisce dosi e quantità (mg, µg, g, ml, /kg, /die) con un segnaposto: il dossier non riporta dosi. */
   function omettiDosi(s) {
-    return txt(s).replace(/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:mg|µg|ug|mcg|g|kg|ml|mL|l|IU|UI|%|gocce|goccia|capsule|capsula|compresse|compressa|cucchiai|cucchiaini|cucchiaio|cucchiaino|bustine|bustina)(?:\s?\/\s?(?:kg|die|giorno|day|d|ml|mL|l|g))*(?![\wàèéìòù])/gi, '[dose omessa]');
+    return txt(s).replace(/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:milligrammi|microgrammi|grammi|chilogrammi|millilitri|litri|mg|µg|ug|mcg|g|kg|ml|mL|l|IU|UI|%|gocce|goccia|capsule|capsula|compresse|compressa|cucchiai|cucchiaini|cucchiaio|cucchiaino|bustine|bustina)(?:\s?\/\s?(?:kg|die|giorno|day|d|ml|mL|l|g))*(?![\wàèéìòù])/gi, '[dose omessa]');
   }
 
   /** Accetta solo indirizzi https (niente javascript:, data:, http:). */
@@ -186,7 +187,7 @@
     if (patologia) L.push('- Obiettivo: ' + omettiDosi(patologia));
     L.push('');
     L.push('## Ingredienti candidati');
-    arr(voci).forEach((v) => {
+    arr(voci).filter((v) => !soloSicurezza(v)).forEach((v) => {
       const r = riepilogoVoce(v);
       L.push('');
       L.push('### ' + omettiDosi(v.nome) + (v.nome_scientifico ? ' (' + omettiDosi(v.nome_scientifico) + ')' : ''));
