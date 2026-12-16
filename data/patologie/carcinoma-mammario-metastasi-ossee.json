@@ -175,7 +175,8 @@
           "titolo": "Timing of radiotherapy during CDK4/6 inhibitor therapy in 'bone-only' metastatic breast cancer (Pathol Oncol Res)",
           "anno": "2023"
         }
-      ]
+      ],
+      "gruppo_alternative": "terapia sistemica per sottotipo (HR+, triplo negativo, HER2+): una sola, scelta dall'oncologo"
     },
     {
       "nome": "Radioterapia palliativa (anche frazione singola)",
@@ -198,7 +199,8 @@
           "titolo": "Timing of radiotherapy during CDK4/6 inhibitor therapy in 'bone-only' metastatic breast cancer (Pathol Oncol Res)",
           "anno": "2023"
         }
-      ]
+      ],
+      "escludi_proposte": "intervento non farmacologico (radioterapia): non è un composto"
     },
     {
       "nome": "Esercizio fisico guidato (indiretto: dati su prostata)",
@@ -215,7 +217,8 @@
           "titolo": "Exercise preserves physical function in prostate cancer patients with bone metastases (Med Sci Sports Exerc)",
           "anno": "2018"
         }
-      ]
+      ],
+      "escludi_proposte": "intervento non farmacologico (esercizio): non è un composto"
     },
     {
       "nome": "Resveratrolo, curcumina, quercetina",
@@ -272,7 +275,8 @@
           "titolo": "Sacituzumab govitecan in untreated advanced triple-negative breast cancer, ASCENT-03 (N Engl J Med)",
           "anno": "2025"
         }
-      ]
+      ],
+      "gruppo_alternative": "terapia sistemica per sottotipo (HR+, triplo negativo, HER2+): una sola, scelta dall'oncologo"
     },
     {
       "nome": "Terapie anti-HER2 (sottotipo HER2+)",
@@ -289,7 +293,8 @@
           "titolo": "Real-world management of metastatic HER2-positive breast cancer in Greece, togetHER study (BMC Cancer)",
           "anno": "2025"
         }
-      ]
+      ],
+      "gruppo_alternative": "terapia sistemica per sottotipo (HR+, triplo negativo, HER2+): una sola, scelta dall'oncologo"
     },
     {
       "nome": "Curcumina endovena + paclitaxel",
@@ -333,7 +338,8 @@
           ],
           "indicazione": "la dermatite da radioterapia (non per le metastasi ossee)"
         }
-      ]
+      ],
+      "escludi_proposte": "serve per un effetto collaterale della radioterapia, non è terapia della malattia"
     },
     {
       "nome": "Ashwagandha (Withania somnifera)",
@@ -367,7 +373,8 @@
           "titolo": "Cochrane: Radioisotopes for metastatic bone pain (15 studi) – DOI 10.1002/14651858.CD003347.pub2",
           "anno": "2011"
         }
-      ]
+      ],
+      "escludi_proposte": "palliativo del dolore, non terapia della malattia"
     },
     {
       "nome": "Cannabinoidi (nabiximols, THC) per il dolore oncologico",
@@ -384,7 +391,8 @@
           "titolo": "Cochrane: Cannabis-based medicines for adults with cancer pain (14 studi) – DOI 10.1002/14651858.CD014915.pub2",
           "anno": "2023"
         }
-      ]
+      ],
+      "escludi_proposte": "la revisione Cochrane 2023 conclude che non allevia il dolore oncologico (esito negativo)"
     },
     {
       "nome": "Estratto di liquirizia tostata (licocalcone A, isoliquiritigenina)",

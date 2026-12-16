@@ -112,7 +112,7 @@
       sicurezza: { sintesi: c.sicurezza || '', controindicazioni: [], interazioni: [{ tipo: 'teorica', testo: c.interazioni || '', fonti: [] }], effetti_avversi: [], note: '' },
       lacune: [], limiti: [], fonti_citate: chiavi, origine_url: '', solo_sicurezza: false, verificato_da_galenica: false,
       dosi_documentate: (c.dosi_documentate || []).map((d) => ({ testo: d.testo, popolazione: d.popolazione, indicazione: d.indicazione || '', fonti: (d.fonti || []).map((pm) => ks.find((k) => chiavi[k].pmid === pm || chiavi[k].doi === pm)).filter(Boolean) })),
-      gruppo_alternative: c.gruppo_alternative || '' };
+      gruppo_alternative: c.gruppo_alternative || '', escludi_proposte: c.escludi_proposte || '' };
   }
   function assicuraProgetto() {
     let P = progetti();
@@ -144,7 +144,7 @@
       h += proposte.r.proposte.length ? proposte.r.proposte.map((pr, i) => '<div class="card"><b>' + esc(pr.titolo) + '</b>' + pr.avvisi.map((a) => '<div class="pre">' + esc(a) + '</div>').join('') +
         pr.componenti.map((c) => '<div class="card"><b>' + esc(c.nome) + '</b> ' + pillL(c.livello) + ' <i>' + esc(c.ruolo) + '</i><div class="fonti">' + esc(c.origine) + '</div>' + (c.alternative && c.alternative.length ? '<div class="pre">Alternative equivalenti secondo le fonti (non associare): ' + esc(c.alternative.join(', ')) + '</div>' : '') + '<ul>' + c.motivi.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>' +
           (c.dosi.length ? c.dosi.map((d) => '<div class="fonti">' + esc(d) + '</div>').join('') : '<div class="fonti">Dose non documentata nelle fonti: nessuna dose indicata.</div>') +
-          '<div class="pre">Sicurezza: ' + esc(c.sicurezza) + '</div></div>').join('') +
+          (c.avviso_tossicita ? '<div class="pre" style="border-color:#f87171;color:#fecaca">⚠ La sicurezza dichiara tossicità o finestra terapeutica stretta: candidato solo per studi di laboratorio.</div>' : '') + '<div class="pre">Sicurezza: ' + esc(c.sicurezza) + '</div></div>').join('') +
         (pr.interazioni_segnalate.length ? '<div class="pre">Interazioni segnalate: ' + esc(pr.interazioni_segnalate.join(' · ')) + '</div>' : '') +
         '<button data-az="usaProp" data-i="' + i + '">Aggiungi i componenti al progetto</button></div>').join('') : '<div class="card">Nessuna proposta: nessuna voce pertinente con fonti per questo obiettivo.</div>';
       if (proposte.r.esclusi.length) h += '<div class="fonti">Esclusi: ' + esc(proposte.r.esclusi.map((x) => x.nome + ' (' + x.motivo + ')').join('; ')) + '</div>';

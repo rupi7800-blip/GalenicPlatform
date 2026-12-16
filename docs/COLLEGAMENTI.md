@@ -50,7 +50,7 @@ Regole di importazione (applicate dal codice, non dalla fiducia):
 ## Test
 
 ```bash
-node tests/test-collegamenti.js        # logica (19 test)
+node tests/test-collegamenti.js        # logica (21 test)
 python3 -m http.server 8777 &          # poi:
 node tests/e2e.js 8777                 # browser (18 controlli, richiede Playwright)
 ```
@@ -62,3 +62,5 @@ node tests/e2e.js 8777                 # browser (18 controlli, richiede Playwri
 ## Proposte automatiche del Laboratorio
 
 Il pulsante «Genera proposte per l'obiettivo» confronta le schede della patologia scelta e le voci delle fonti collegate (pertinenza per `termini_ricerca`, migliore livello di evidenza, numero e verifica delle fonti) e costruisce tre ipotesi: base clinica documentata (livelli A/B, classi distinte), base clinica più candidati preclinici, esplorazione per nuovi composti. Per ogni componente mostra motivi, sicurezza, interazioni citate e le **dosi solo se documentate** (campo `dosi_documentate` della scheda: `testo`, `popolazione`, `fonti` come PMID; oppure dose riportata nel testo di un'evidenza che cita fonti). Esclusi: sola sicurezza, voci senza fonti, omeopatia (E). Le proposte sono ipotesi di ricerca non validate; le interazioni tra componenti restano da verificare.
+
+Campi dati aggiuntivi: `gruppo_alternative` (opzioni equivalenti: una sola per proposta), `escludi_proposte` (motivo di esclusione: esito negativo, supporto, intervento non farmacologico). Le dosi da testo si leggono solo per studi preclinici (livello C) con una sola fonte.

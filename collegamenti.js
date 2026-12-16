@@ -47,17 +47,16 @@
       if (d && txt(d.testo) && arr(d.fonti).length) out.push({ testo: txt(d.testo), popolazione: txt(d.popolazione) || 'non specificata', indicazione: txt(d.indicazione), fonti: arr(d.fonti).map(txt) });
     });
     if (!out.length) {
+      // Solo studi preclinici (livello C) con una sola fonte: dato dichiarato non trasferibile all'uomo.
       arr(v.evidenze).forEach((e) => {
-        if (!e || arr(e.fonti).length !== 1) return; // con più fonti non si sa quale riporti la dose: nessuna attribuzione
+        if (!e || e.livello !== 'C' || arr(e.fonti).length !== 1) return;
         (txt(e.sintesi).match(RE_DOSE) || []).forEach((x) => out.push({
-          testo: x.trim(),
-          popolazione: e.livello === 'C' ? 'studio preclinico (animale o in vitro): non trasferibile all\'uomo' : 'riportata nel testo della fonte',
-          fonti: arr(e.fonti).map(txt)
+          testo: x.trim(), popolazione: 'studio preclinico (animale o in vitro): non trasferibile all\'uomo', indicazione: txt(e.area), fonti: arr(e.fonti).map(txt)
         }));
       });
     }
-    const viste = {};
-    return out.filter((d) => (viste[d.testo] ? false : (viste[d.testo] = true)));
+    const fc = v.fonti_citate || {}, viste = {};
+    return out.filter((d) => d.fonti.every((id) => fc[id])).filter((d) => (viste[d.testo] ? false : (viste[d.testo] = true)));
   }
 
   /** Testo leggibile di una dose con le fonti risolte (PMID/DOI/titolo). */
@@ -90,6 +89,7 @@
       if (!v || typeof v !== 'object') return;
       if (soloSicurezza(v)) { esclusi.push({ nome: txt(v.nome), motivo: 'scheda di sola sicurezza o senza fonti' }); return; }
       if (!txt(v.nome)) return;
+      if (txt(v.escludi_proposte)) { esclusi.push({ nome: txt(v.nome), motivo: txt(v.escludi_proposte) }); return; }
       if (/omeopat|homeopath/i.test([v.nome, v.categoria, v.slug].map(txt).join(' '))) { esclusi.push({ nome: txt(v.nome), motivo: 'omeopatia: evidenza contesa, non inserita nelle proposte' }); return; }
       if (!riepilogoVoce(v).fonti_totali) { esclusi.push({ nome: txt(v.nome), motivo: 'senza fonti citate' }); return; }
       const propria = v.fonte === 'galenica';
@@ -106,6 +106,7 @@
           .concat(arr(v.meccanismi).filter((m) => m && typeof m === 'object').slice(0, 1).map((m) => 'meccanismo: ' + txt(m.testo).slice(0, 160))),
         dosi: dosiDocumentate(v).map((d) => descriviDose(v, d)),
         sicurezza: txt(v.sicurezza && v.sicurezza.sintesi) || 'non indicata: principio di precauzione',
+        avviso_tossicita: /tossic|finestra terapeutica stretta|epatotossic|neurotossic/i.test(txt(v.sicurezza && v.sicurezza.sintesi)),
         interazioni: arr(v.sicurezza && v.sicurezza.interazioni).map((x) => txt(x && x.testo)).filter(Boolean)
       });
     });
@@ -123,7 +124,7 @@
       proposte.push({
         titolo, tipo, componenti: comp.map((c) => Object.assign({ ruolo: ruoli(c), alternative: alternativeDi(c) }, c)),
         interazioni_segnalate: interazioniSegnalate,
-        avvisi: ['IPOTESI DI RICERCA NON VALIDATA: costruita automaticamente confrontando le fonti disponibili, non è una terapia né una prescrizione.',
+        avvisi: ['Non assumere nessun componente di propria iniziativa: i farmaci elencati richiedono prescrizione e controllo specialistico.', 'IPOTESI DI RICERCA NON VALIDATA: costruita automaticamente confrontando le fonti disponibili, non è una terapia né una prescrizione.',
           'Le dosi, quando presenti, sono quelle studiate nelle fonti citate (con popolazione): non sono raccomandazioni e non vanno sommate o trasferite ad altre popolazioni.',
           'I componenti con «alternative» non vanno associati agli altri dello stesso gruppo: sono opzioni equivalenti secondo le fonti, ne serve una sola.',
           'Interazioni tra i componenti non valutate dalle fonti, salvo quelle segnalate: da verificare con medico o farmacista.']
