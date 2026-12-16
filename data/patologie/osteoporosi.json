@@ -167,6 +167,13 @@
           "fonti": [
             "17476007"
           ]
+        },
+        {
+          "testo": "5 mg in infusione endovenosa a inizio studio e a 5 anni (due dosi), oppure dose singola (follow-up 10 anni)",
+          "popolazione": "donne di 50-60 anni con DMO non osteoporotica (RCT)",
+          "fonti": [
+            "39813642"
+          ]
         }
       ]
     },
@@ -306,7 +313,7 @@
       "livello": "A",
       "meccanismo": "Attiva selettivamente il recettore di tipo 1 dell'ormone paratiroideo.",
       "sintesi": "Studio ACTIVE di fase 3 in doppio cieco su 2463 donne in postmenopausa con osteoporosi (età media 69 anni), 18 mesi: abaloparatide 80 µg al giorno vs placebo (e teriparatide 20 µg in aperto). Le nuove fratture vertebrali morfometriche sono state meno frequenti con i trattamenti attivi che con il placebo, le fratture non vertebrali meno frequenti con abaloparatide, e la DMO è aumentata di più (tutti P < 0,001). Ipercalcemia 3,4% con abaloparatide vs 6,4% con teriparatide (P = 0,006). L'estratto non riporta le percentuali di frattura per gruppo.",
-      "sicurezza": "Non riportata nelle fonti citate: da verificare con la scheda tecnica.",
+      "sicurezza": "Nello studio ACTIVE l'ipercalcemia è stata meno frequente con abaloparatide che con teriparatide (3,4% vs 6,4%; P = 0,006; 2463 donne). Altri rischi non riportati nelle fonti citate: da verificare con la scheda tecnica.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
         {
