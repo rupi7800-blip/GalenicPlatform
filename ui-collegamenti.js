@@ -151,7 +151,7 @@
   }
 
   function mostra(v) {
-    vista = v; msg = v === 'fonti' || v === 'lab' ? msg : ''; nav();
+    vista = v; document.body.dataset.vista = v; msg = v === 'fonti' || v === 'lab' ? msg : ''; nav();
     if (v === 'patologie') lista(); else if (v === 'fonti') vistaFonti(); else vistaLab();
   }
   window.mostra = mostra;
