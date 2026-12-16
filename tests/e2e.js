@@ -61,6 +61,13 @@ const porta = process.argv[2] || '8765';
   await pg.click('#vie button[data-vista=lab]'); await pg.waitForTimeout(200); assert.ok((await pg.innerText('#app')).includes('Laboratorio')); ok('laboratorio non si blocca con progetti e dati incompleti');
   await pg.evaluate(() => { localStorage.setItem('galenica.progetti', '{rotto'); }); await pg.reload(); await pg.waitForTimeout(800);
   await pg.click('#vie button[data-vista=lab]'); await pg.waitForTimeout(200); assert.ok((await pg.evaluate(() => localStorage.getItem('galenica.progetti.corrotto'))) !== null); ok('JSON corrotto: copia di salvaguardia e nessun arresto');
+  // proposte automatiche del laboratorio
+  await pg.evaluate(() => { localStorage.removeItem('galenica.progetti'); });
+  await pg.reload(); await pg.waitForTimeout(800); await pg.click('#vie button[data-vista=lab]'); await pg.waitForTimeout(200);
+  await pg.selectOption('#p-ob', { index: 1 }); await pg.click('button[data-az=genera]'); await pg.waitForTimeout(300);
+  t = await pg.innerText('#app'); assert.ok(t.includes('Base clinica documentata') && t.includes('Dose studiata: 120 mg') && t.includes('Non è una raccomandazione') && t.includes('IPOTESI DI RICERCA NON VALIDATA')); ok('proposte automatiche con dose solo da fonte citata');
+  assert.ok(!/Amanita|Psilocybe/.test(t.split('Proposte automatiche')[1].split('Esclusi:')[0])); ok('nessuna specie di sola sicurezza nelle proposte');
+  await pg.click('button[data-az=usaProp] >> nth=0'); await pg.waitForTimeout(200); assert.ok((await pg.innerText('#app')).includes('componenti aggiunti')); ok('componenti della proposta aggiunti al progetto');
   assert.deepStrictEqual(errs.filter((e) => !/Failed to load resource|ERR_/.test(e)), []); ok('nessun errore in console');
   await b.close(); console.log('\n' + n + ' controlli superati');
 })().catch((e) => { console.error('FALLITO:', e.message); process.exit(1); });

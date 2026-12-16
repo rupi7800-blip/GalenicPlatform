@@ -56,7 +56,7 @@ t('importazione senza dati di tossicità usa il principio di precauzione', () =>
 });
 t('dossier: avviso, nessun dosaggio, controlli non completati segnalati', () => {
   const md = Coll.costruisciDossier({ nome: 'P', tipo: 'farmaco', controlli: { fonti: true }, note: '' }, [snap.voci[0]], 'Patologia X');
-  assert.match(md, /IPOTESI DI RICERCA NON VALIDATA/); assert.match(md, /nessuna dose/); assert.match(md, /NON COMPLETATO/);
+  assert.match(md, /IPOTESI DI RICERCA NON VALIDATA/); assert.match(md, /dosi indicate sono solo quelle riportate/); assert.match(md, /NON COMPLETATO/);
   assert.match(md, /\[x\] Fonti "da verificare"/); assert.ok(!/\b\d+\s?(mg|g\/die|mg\/kg|ml)\b/i.test(md.split('## Ingredienti')[0]));
 });
 t('regola 11: voce importata con nome Amanita/Psilocybe è solo sicurezza anche se il flag è falso', () => {
@@ -83,6 +83,18 @@ t('firma Opus: composti vietati, unità per esteso, voci senza fonti', () => {
   assert.strictEqual(Coll.soloSicurezza({ nome: 'Y', fonte: 'manuale-micologia', fonti_citate: {} }), true);
   const md = Coll.costruisciDossier({ nome: 'P', controlli: {} }, [{ nome: 'Amanita muscaria', fonte: 'x', fonti_citate: {} }], '');
   assert.ok(!/Amanita/.test(md));
+});
+t('proposte automatiche: dosi solo se documentate, esclusi sicurezza ed E, nessuna dose inventata', () => {
+  const mk = (nome, liv, extra) => Object.assign({ id: nome, fonte: 'galenica', nome, categoria: nome, evidenze: [{ area: 'X', livello: liv, sintesi: 'ok', fonti: ['a'] }], fonti_citate: { a: { pmid: '1', verifica: 'pubmed' } }, sicurezza: { sintesi: 's' } }, extra || {});
+  const cand = [mk('Farmaco A', 'A', { dosi_documentate: [{ testo: '10 mg al giorno', popolazione: 'adulti RCT', fonti: ['a'] }] }), mk('Erba B', 'C'), mk('Omeo', 'E'), mk('Amanita muscaria', 'C'), mk('Senza fonti', 'B', { fonti_citate: {}, fonte: 'x' })];
+  const r = Coll.proponiComposizioni({ nome: 'X', termini_ricerca: [] }, cand);
+  const nomi = r.proposte.map((p) => p.componenti.map((c) => c.nome).join('|')).join('#');
+  assert.ok(/Farmaco A/.test(nomi) && /Erba B/.test(nomi)); assert.ok(!/Omeo|Amanita|Senza fonti/.test(nomi));
+  const a = r.proposte[0].componenti[0]; assert.match(a.dosi[0], /Dose studiata: 10 mg al giorno.*PMID 1.*Non è una raccomandazione/);
+  const b = r.proposte[1].componenti.find((c) => c.nome === 'Erba B'); assert.strictEqual(b.dosi.length, 0);
+  assert.ok(r.esclusi.some((e) => /Amanita/.test(e.nome)));
+  assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'Y', evidenze: [{ livello: 'B', sintesi: 'prende 5 mg', fonti: [] }] }), []);
+  assert.strictEqual(Coll.dosiDocumentate({ nome: 'Amanita muscaria', dosi_documentate: [{ testo: '1 mg', fonti: ['a'] }] }).length, 0);
 });
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });

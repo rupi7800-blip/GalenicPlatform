@@ -14,3 +14,8 @@ F = {"tipo":"PMID|DOI|Trattato|Altro","rif":"","titolo":"","anno":"","url":""}
  "conclusione":{"stato","nome","idea","formula_concettuale","avviso_formula","componenti":[{"ruolo","scelta","razionale","fonti"}],
    "prodotti_naturali":[{"nome","ruolo","perche","fonti"}],"piano_test":[{"fase","attivita","criterio"}],"criteri_stop","rischi":[""],"prossimi_passi"}
  (conclusione OBBLIGATORIA in ogni scheda; prodotti_naturali OBBLIGATORI)
+
+## Campi opzionali per le proposte del Laboratorio
+
+- `termini_ricerca` (patologia): prefissi in minuscolo per trovare voci pertinenti nelle fonti collegate.
+- `dosi_documentate` (composto): `[{ "testo": "…", "popolazione": "…", "fonti": ["PMID"] }]`. Solo dosi riportate da una fonte citata; mai calcolate.

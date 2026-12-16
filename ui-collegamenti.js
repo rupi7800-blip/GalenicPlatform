@@ -110,7 +110,8 @@
     return { id: 'patologia:' + p.id + ':' + i, fonte: 'galenica', nome: c.nome, nome_scientifico: '', categoria: c.classe, sintesi: c.sintesi, parti_usate: [], forme: [], composti: [],
       meccanismi: [{ testo: c.meccanismo, fonti: ks }], evidenze: [{ area: p.nome, livello: c.livello, livello_originale: c.livello, sintesi: c.sintesi, fonti: ks }], tradizioni: [],
       sicurezza: { sintesi: c.sicurezza || '', controindicazioni: [], interazioni: [{ tipo: 'teorica', testo: c.interazioni || '', fonti: [] }], effetti_avversi: [], note: '' },
-      lacune: [], limiti: [], fonti_citate: chiavi, origine_url: '', solo_sicurezza: false, verificato_da_galenica: false };
+      lacune: [], limiti: [], fonti_citate: chiavi, origine_url: '', solo_sicurezza: false, verificato_da_galenica: false,
+      dosi_documentate: (c.dosi_documentate || []).map((d) => ({ testo: d.testo, popolazione: d.popolazione, fonti: (d.fonti || []).map((pm) => ks.find((k) => chiavi[k].pmid === pm)).filter(Boolean) })) };
   }
   function assicuraProgetto() {
     let P = progetti();
@@ -124,6 +125,7 @@
     if (p.ingredienti.some((x) => x.id === ing.id)) { msg = ing.nome + ' è già nel progetto.'; return false; }
     p.ingredienti.push(ing); sv(K_PROG, P); msg = ing.nome + ' aggiunto a "' + p.nome + '".'; return true;
   }
+  let proposte = null;
   const Lab = {
     daComposto(pid, i) { const p = tutte.find((x) => x.id === pid); if (!p) return; aggiungiIngr(ingrDaComposto(p, i)); mostra('lab'); }
   };
@@ -131,11 +133,21 @@
 
   function vistaLab() {
     const P = assicuraProgetto(), p = P.find((x) => x.id === progSel);
-    let h = '<h2>Laboratorio</h2><div class="avviso" style="margin-bottom:8px">Spazio di ricerca per ideare farmaci o integratori partendo dalle banche dati collegate. Nessuna dose, nessuna formula di allestimento: è un dossier di studio, non una ricetta.</div>';
+    let h = '<h2>Laboratorio</h2><div class="avviso" style="margin-bottom:8px">Spazio di ricerca per ideare farmaci o integratori partendo dalle banche dati collegate. Le dosi, quando presenti, sono solo quelle riportate dalle fonti citate: è un dossier di studio, non una ricetta.</div>';
     if (msg) h += '<div class="card pre">' + esc(msg) + '</div>';
     h += '<div class="card"><select id="lab-sel" style="padding:8px">' + P.map((x) => '<option value="' + esc(x.id) + '"' + (x.id === progSel ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select> <button data-az="pnuovo">Nuovo progetto</button> <button data-az="pdel">Elimina progetto</button></div>';
     h += '<div class="card"><b>Nome</b> <input id="p-nome" value="' + esc(p.nome) + '" style="width:60%"> <select id="p-tipo" style="padding:8px"><option value="farmaco"' + (p.tipo === 'farmaco' ? ' selected' : '') + '>Ricerca per nuovo farmaco</option><option value="integratore"' + (p.tipo === 'integratore' ? ' selected' : '') + '>Studio per integratore</option></select><br>' +
       '<b>Obiettivo</b> <select id="p-ob" style="padding:8px;margin-top:4px"><option value="">(nessuno)</option>' + tutte.map((x) => '<option' + (x.nome === p.obiettivo ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select> <button data-az="psalva">Salva</button></div>';
+    h += '<h3>Proposte automatiche</h3><div class="card"><div>Il Laboratorio confronta le schede della piattaforma e le fonti collegate e propone composizioni per l\'obiettivo scelto. Livelli, fonti e sicurezza sono mostrati per ogni componente.</div><button data-az="genera">Genera proposte per l\'obiettivo</button></div>';
+    if (proposte && proposte.prog === progSel) {
+      h += proposte.r.proposte.length ? proposte.r.proposte.map((pr, i) => '<div class="card"><b>' + esc(pr.titolo) + '</b>' + pr.avvisi.map((a) => '<div class="pre">' + esc(a) + '</div>').join('') +
+        pr.componenti.map((c) => '<div class="card"><b>' + esc(c.nome) + '</b> ' + pillL(c.livello) + ' <i>' + esc(c.ruolo) + '</i><div class="fonti">' + esc(c.origine) + '</div><ul>' + c.motivi.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>' +
+          (c.dosi.length ? c.dosi.map((d) => '<div class="fonti">' + esc(d) + '</div>').join('') : '<div class="fonti">Dose non documentata nelle fonti: nessuna dose indicata.</div>') +
+          '<div class="pre">Sicurezza: ' + esc(c.sicurezza) + '</div></div>').join('') +
+        (pr.interazioni_segnalate.length ? '<div class="pre">Interazioni segnalate: ' + esc(pr.interazioni_segnalate.join(' · ')) + '</div>' : '') +
+        '<button data-az="usaProp" data-i="' + i + '">Aggiungi i componenti al progetto</button></div>').join('') : '<div class="card">Nessuna proposta: nessuna voce pertinente con fonti per questo obiettivo.</div>';
+      if (proposte.r.esclusi.length) h += '<div class="fonti">Esclusi: ' + esc(proposte.r.esclusi.map((x) => x.nome + ' (' + x.motivo + ')').join('; ')) + '</div>';
+    }
     h += '<h3>Ingredienti (' + p.ingredienti.length + ')</h3>' + (p.ingredienti.map((v) => {
       const r = Coll.riepilogoVoce(v), best = (v.evidenze || []).map((e) => e.livello).sort()[0];
       return '<div class="card"><b>' + esc(v.nome) + '</b> <i>' + esc(v.nome_scientifico || v.categoria) + '</i> ' + (best ? pillL(best) : '') + ' ' + dataN(r.fonti_da_verificare) + '<div class="pre">' + esc((v.sicurezza && v.sicurezza.sintesi) || 'Sicurezza non indicata: principio di precauzione.') + '</div><div class="fonti">Origine: ' + origineVoce(v) + ' · Aree: ' + esc(r.aree.join(', ')) + '</div><button data-az="ring" data-id="' + esc(v.id) + '">Rimuovi</button></div>';
@@ -158,6 +170,19 @@
   window.Ricerca = () => (vista === 'fonti' ? vistaFonti() : vista === 'lab' ? null : lista());
 
   const az = {
+    genera() {
+      const P = progetti(), p = P.find((x) => x.id === progSel); if (!p) return vistaLab();
+      const ob = $('#p-ob'); if (ob) { p.obiettivo = ob.value; sv(K_PROG, P); }
+      const pat = tutte.find((x) => x.nome === p.obiettivo);
+      if (!pat) { msg = 'Scegli prima un obiettivo (patologia) e premi Salva.'; proposte = null; return vistaLab(); }
+      const cand = (pat.composti || []).map((_, i) => ingrDaComposto(pat, i)).concat(voci);
+      proposte = { prog: progSel, r: Coll.proponiComposizioni(pat, cand) }; msg = ''; vistaLab();
+    },
+    usaProp(d) {
+      if (!proposte || proposte.prog !== progSel) return; const pr = proposte.r.proposte[Number(d.i)]; if (!pr) return;
+      let n = 0; pr.componenti.forEach((c) => { if (aggiungiIngr(c.voce)) n++; }); msg = n + ' componenti aggiunti al progetto.'; vistaLab();
+    },
+
     esplora(d) { fonteSel = fonteSel === d.id ? '' : d.id; vistaFonti(); },
     det(d) { aperta = aperta === d.id ? '' : d.id; vistaFonti(); },
     lab(d) { const v = voci.find((x) => x.id === d.id); if (aggiungiIngr(v)) { mostra('lab'); } else vistaFonti(); },

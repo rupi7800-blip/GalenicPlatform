@@ -50,11 +50,15 @@ Regole di importazione (applicate dal codice, non dalla fiducia):
 ## Test
 
 ```bash
-node tests/test-collegamenti.js        # logica (17 test)
+node tests/test-collegamenti.js        # logica (19 test)
 python3 -m http.server 8777 &          # poi:
-node tests/e2e.js 8777                 # browser (15 controlli, richiede Playwright)
+node tests/e2e.js 8777                 # browser (18 controlli, richiede Playwright)
 ```
 
 ## Limiti del filtro delle dosi
 
 `omettiDosi` toglie le quantità con unità (mg, g, ml, capsule, gocce, %…) dal dossier, ma è un filtro «migliore possibile», non una garanzia: rapporti («2:1») e dosi senza unità («due capsule») non sono riconosciuti. Prima di usare un dossier, rileggerlo. L'elenco delle specie di sola sicurezza è prudenziale e non esaustivo (non include i nomi comuni).
+
+## Proposte automatiche del Laboratorio
+
+Il pulsante «Genera proposte per l'obiettivo» confronta le schede della patologia scelta e le voci delle fonti collegate (pertinenza per `termini_ricerca`, migliore livello di evidenza, numero e verifica delle fonti) e costruisce tre ipotesi: base clinica documentata (livelli A/B, classi distinte), base clinica più candidati preclinici, esplorazione per nuovi composti. Per ogni componente mostra motivi, sicurezza, interazioni citate e le **dosi solo se documentate** (campo `dosi_documentate` della scheda: `testo`, `popolazione`, `fonti` come PMID; oppure dose riportata nel testo di un'evidenza che cita fonti). Esclusi: sola sicurezza, voci senza fonti, omeopatia (E). Le proposte sono ipotesi di ricerca non validate; le interazioni tra componenti restano da verificare.
