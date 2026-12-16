@@ -20,3 +20,5 @@ Rispondi sempre in italiano.
 Vedi `REGOLE.md` (livelli di evidenza A–E, fonti obbligatorie, sicurezza).
 
 Ogni scheda patologia deve avere la sezione `conclusione` (composto ipotetico + piano di test) e includere prodotti naturali; vedi `REGOLE.md` punti 8 e 9.
+
+Fonti collegate e Laboratorio: vedi `docs/COLLEGAMENTI.md` e `REGOLE.md` punti 10 e 11. Prima di concludere: `node tests/test-collegamenti.js` e `node tests/e2e.js <porta>` senza errori.
