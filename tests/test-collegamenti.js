@@ -59,6 +59,17 @@ t('dossier: avviso, nessun dosaggio, controlli non completati segnalati', () => 
   assert.match(md, /IPOTESI DI RICERCA NON VALIDATA/); assert.match(md, /nessuna dose/); assert.match(md, /NON COMPLETATO/);
   assert.match(md, /\[x\] Fonti "da verificare"/); assert.ok(!/\b\d+\s?(mg|g\/die|mg\/kg|ml)\b/i.test(md.split('## Ingredienti')[0]));
 });
+t('regola 11: voce importata con nome Amanita/Psilocybe è solo sicurezza anche se il flag è falso', () => {
+  const r = Coll.validaImport({ formato: 'galenica-import-v1', fonte: { id: 'x', nome: 'X' }, voci: [{ nome: 'Amanita muscaria', solo_sicurezza: false, fonti: [{ rif: '1' }] }, { nome: 'Psilocybe cubensis', fonti: [{ rif: '1' }] }, { nome: 'Hericium', fonti: [{ rif: '1' }] }] });
+  assert.strictEqual(r.voci[0].solo_sicurezza, true); assert.strictEqual(r.voci[1].solo_sicurezza, true); assert.strictEqual(r.voci[2].solo_sicurezza, false);
+  assert.strictEqual(Coll.soloSicurezza(null), true);
+});
+t('omettiDosi: nel dossier le dosi copiate dagli studi sono omesse', () => {
+  assert.ok(!/\d\s?mg/.test(Coll.omettiDosi('assunti 500 mg/die e 1,5 g per 8 settimane')));
+  const v = Object.assign({}, snap.voci[0], { sicurezza: { sintesi: 'tollerato a 3 g/die' } });
+  const md = Coll.costruisciDossier({ nome: 'P', tipo: 'farmaco', controlli: {}, note: 'prova 200 mg' }, [v], 'X');
+  assert.ok(!/3 g\/die|200 mg/.test(md)); assert.match(md, /dose omessa/);
+});
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });
   const v = await Coll.caricaManualeDaRete({ id: 'm', repo_api: 'https://api.github.com/repos/u/r/contents/src/data', raw_base: 'https://raw.githubusercontent.com/u/r/main/src/data' }, mockFetch);

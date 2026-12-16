@@ -48,6 +48,18 @@ const porta = process.argv[2] || '8765';
 
   // persistenza e offline: ricarica la pagina
   await pg.reload(); await pg.waitForTimeout(800); await pg.click('#vie button[data-vista=lab]'); assert.ok((await pg.innerText('#app')).includes('Ingredienti (2)')); ok('progetto salvato dopo il ricaricamento');
+  // robustezza: dati strani in localStorage e voce importata di sola sicurezza
+  await pg.evaluate(() => {
+    localStorage.setItem('galenica.collegamenti', JSON.stringify([null, 5, { id: 'zz', nome: 'Z', tipo: 'json' }]));
+    localStorage.setItem('galenica.import.zz', JSON.stringify([null, { id: 'a1', nome: 'Amanita muscaria', solo_sicurezza: false, fonte: 'zz', evidenze: [{ area: 'constructor', livello: 'B', sintesi: 's', fonti: [] }, { area: 'toString', livello: 'C', fonti: [] }] }]));
+    localStorage.setItem('galenica.progetti', JSON.stringify([{ id: 'p0', nome: 'Rotto' }, null]));
+  });
+  await pg.reload(); await pg.waitForTimeout(800);
+  await pg.click('#vie button[data-vista=fonti]'); await pg.fill('#q', 'amanita'); await pg.waitForTimeout(200);
+  assert.strictEqual(await pg.locator('button[data-az=lab]').count(), 0); ok('voce importata "Amanita" con flag falso: nessun pulsante laboratorio');
+  await pg.click('#vie button[data-vista=lab]'); await pg.waitForTimeout(200); assert.ok((await pg.innerText('#app')).includes('Laboratorio')); ok('laboratorio non si blocca con progetti e dati incompleti');
+  await pg.evaluate(() => { localStorage.setItem('galenica.progetti', '{rotto'); }); await pg.reload(); await pg.waitForTimeout(800);
+  await pg.click('#vie button[data-vista=lab]'); await pg.waitForTimeout(200); assert.ok((await pg.evaluate(() => localStorage.getItem('galenica.progetti.corrotto'))) !== null); ok('JSON corrotto: copia di salvaguardia e nessun arresto');
   assert.deepStrictEqual(errs.filter((e) => !/Failed to load resource|ERR_/.test(e)), []); ok('nessun errore in console');
   await b.close(); console.log('\n' + n + ' controlli superati');
 })().catch((e) => { console.error('FALLITO:', e.message); process.exit(1); });

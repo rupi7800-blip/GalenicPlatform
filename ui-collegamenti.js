@@ -3,7 +3,19 @@
 (function () {
   'use strict';
   const K_LINK = 'galenica.collegamenti', K_PROG = 'galenica.progetti', K_IMP = 'galenica.import.';
-  const lg = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const lg = (k, d) => {
+    const raw = localStorage.getItem(k);
+    if (raw === null) return d;
+    try { const v = JSON.parse(raw); return v === null || v === undefined ? d : v; }
+    catch (e) { try { localStorage.setItem(k + '.corrotto', raw); } catch (x) { /* spazio esaurito */ } return d; }
+  };
+  const lista_ = (x) => (Array.isArray(x) ? x.filter((e) => e && typeof e === 'object') : []);
+  const vocePulita = (v) => Object.assign({ evidenze: [], composti: [], meccanismi: [], tradizioni: [], lacune: [], fonti_citate: {}, parti_usate: [], forme: [], sicurezza: {} }, v, {
+    evidenze: lista_(v.evidenze), composti: lista_(v.composti), meccanismi: lista_(v.meccanismi), tradizioni: lista_(v.tradizioni), lacune: Array.isArray(v.lacune) ? v.lacune : [],
+    fonti_citate: v.fonti_citate && typeof v.fonti_citate === 'object' ? v.fonti_citate : {}, sicurezza: v.sicurezza && typeof v.sicurezza === 'object' ? v.sicurezza : {},
+    solo_sicurezza: Coll.soloSicurezza(v) });
+  const progettoPulito = (p) => Object.assign({ nome: 'Progetto', tipo: 'farmaco', obiettivo: '', note: '' }, p, {
+    id: String(p.id || rid()), ingredienti: lista_(p.ingredienti).map(vocePulita), controlli: p.controlli && typeof p.controlli === 'object' ? p.controlli : {} });
   const sv = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const rid = () => Math.random().toString(36).slice(2, 9);
   let registro = [], voci = [], vista = 'patologie', fonteSel = '', aperta = '', progSel = '', msg = '';
@@ -15,15 +27,17 @@
       const r = await (await fetch('data/fonti-collegate.json')).json();
       for (const c of r.collegamenti) {
         registro.push(c);
-        try { const s = await (await fetch(c.istantanea)).json(); c._info = s.fonte; voci = voci.concat(s.voci); } catch (e) { c._errore = 'Istantanea non disponibile (offline o non ancora sincronizzata).'; }
+        try { const s = await (await fetch(c.istantanea)).json(); c._info = s.fonte; voci = voci.concat(lista_(s.voci).map(vocePulita)); } catch (e) { c._errore = 'Istantanea non disponibile (offline o non ancora sincronizzata).'; }
       }
     } catch (e) { /* registro assente */ }
-    lg(K_LINK, []).forEach((l) => {
+    lista_(lg(K_LINK, [])).filter((l) => typeof l.id === 'string').forEach((l) => {
       registro.push(l);
-      if (l.tipo === 'json') voci = voci.concat(lg(K_IMP + l.id, []));
+      if (l.tipo === 'json') voci = voci.concat(lista_(lg(K_IMP + l.id, [])).map(vocePulita));
     });
   }
 
+  const nomeFonte = (id) => { const c = registro.find((x) => x.id === id); return c ? c.nome : id === 'galenica' ? 'Piattaforma Galenica' : id; };
+  const origineVoce = (v) => { const c = registro.find((x) => x.id === v.fonte); const i = c && c._info; return esc(nomeFonte(v.fonte)) + (i && i.commit ? ' · commit ' + esc(String(i.commit).slice(0, 7)) : '') + (i && i.data_sincronizzazione ? ' · ' + esc(i.data_sincronizzazione) : ''); };
   const nav = () => document.querySelectorAll('#vie button').forEach((b) => b.classList.toggle('on', b.dataset.vista === vista));
   const pillL = (l) => pill(l);
   const dataN = (n) => (n ? '<span class="pill" style="background:#f87171">' + n + ' fonti da verificare</span>' : '');
@@ -32,7 +46,7 @@
     const a = (ids || []).map((i) => (v.fonti_citate || {})[i]).filter(Boolean);
     if (!a.length) return '<div class="fonti">⚠ Nessuna fonte</div>';
     return '<div class="fonti">Fonti: ' + a.map((f) => {
-      const u = f.url || (f.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + f.pmid + '/' : f.doi ? 'https://doi.org/' + f.doi : '');
+      const u = f.url || (f.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + f.pmid + '/' : f.doi ? 'https://doi.org/' + encodeURI(f.doi) : '');
       const t = esc((f.citazione || '').slice(0, 140)) + (f.pmid ? ' PMID ' + esc(f.pmid) : '') + (f.verifica !== 'pubmed' ? ' [da verificare]' : '');
       return u && Coll.urlSicuro(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a>' : t;
     }).join(' · ') + '</div>';
@@ -49,6 +63,7 @@
     h += '<h3>Sicurezza</h3><div class="pre">' + esc(s.sintesi) + '<br>Controindicazioni: ' + r.controindicazioni + ' · Interazioni documentate: ' + r.interazioni_documentate + ' · Effetti avversi: ' + r.effetti_avversi + '</div>';
     ['controindicazioni', 'interazioni', 'effetti_avversi'].forEach((k) => (s[k] || []).forEach((x) => { h += '<div>' + esc(k.replace('_', ' ')) + ': ' + esc(x.testo) + fontiVoce(v, x.fonti) + '</div>'; }));
     if ((v.lacune || []).length) h += '<h3>Lacune</h3>' + v.lacune.map((l) => '<div>' + esc(l) + '</div>').join('');
+    h += '<div class="fonti">Origine: ' + origineVoce(v) + ' · non verificata da Galenica</div>';
     if (v.origine_url && Coll.urlSicuro(v.origine_url)) h += '<div class="fonti">Origine: <a href="' + esc(v.origine_url) + '" target="_blank" rel="noopener">scheda originale</a></div>';
     return h + '</div>';
   }
@@ -80,14 +95,14 @@
       return '<div class="card"><b>' + esc(v.nome) + '</b> <i>' + esc(v.nome_scientifico) + '</i> ' + (best ? pillL(best) : '') + ' ' + dataN(r.fonti_da_verificare) + (v.solo_sicurezza ? ' <span class="pill" style="background:#f87171">solo sicurezza</span>' : '') +
         '<div class="fonti">' + esc(r.aree.join(' · ')) + '</div>' +
         '<button data-az="det" data-id="' + esc(v.id) + '">' + (aperta === v.id ? 'Chiudi' : 'Dettaglio') + '</button> ' +
-        (v.solo_sicurezza ? '' : '<button data-az="lab" data-id="' + esc(v.id) + '">＋ Laboratorio</button>') + (aperta === v.id ? dettaglio(v) : '') + '</div>';
+        (Coll.soloSicurezza(v) ? '' : '<button data-az="lab" data-id="' + esc(v.id) + '">＋ Laboratorio</button>') + (aperta === v.id ? dettaglio(v) : '') + '</div>';
     }).join('') + (lista.length > 80 ? '<div class="card">Mostrate le prime 80: restringi la ricerca.</div>' : '');
     app.innerHTML = h;
     if (nl) { /* mantiene i campi dopo il ridisegno */ }
   }
 
   // ---------- Laboratorio ----------
-  const progetti = () => lg(K_PROG, []);
+  const progetti = () => lista_(lg(K_PROG, [])).map(progettoPulito);
   function ingrDaComposto(p, i) {
     const c = p.composti[i], chiavi = {};
     (c.fonti || []).forEach((f, k) => { chiavi['r' + k] = { citazione: f.titolo, anno: f.anno, tipo: f.tipo, pmid: f.tipo === 'PMID' ? f.rif : '', doi: '', url: f.url || '', verifica: f.tipo === 'PMID' ? 'pubmed' : 'da-verificare', nota: '' }; });
@@ -104,7 +119,7 @@
     return P;
   }
   function aggiungiIngr(ing) {
-    if (!ing || ing.solo_sicurezza) { msg = 'Voce non aggiungibile: scheda di sola sicurezza.'; return false; }
+    if (!ing || Coll.soloSicurezza(ing)) { msg = 'Voce non aggiungibile: scheda di sola sicurezza.'; return false; }
     const P = assicuraProgetto(), p = P.find((x) => x.id === progSel);
     if (p.ingredienti.some((x) => x.id === ing.id)) { msg = ing.nome + ' è già nel progetto.'; return false; }
     p.ingredienti.push(ing); sv(K_PROG, P); msg = ing.nome + ' aggiunto a "' + p.nome + '".'; return true;
@@ -123,10 +138,10 @@
       '<b>Obiettivo</b> <select id="p-ob" style="padding:8px;margin-top:4px"><option value="">(nessuno)</option>' + tutte.map((x) => '<option' + (x.nome === p.obiettivo ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select> <button data-az="psalva">Salva</button></div>';
     h += '<h3>Ingredienti (' + p.ingredienti.length + ')</h3>' + (p.ingredienti.map((v) => {
       const r = Coll.riepilogoVoce(v), best = (v.evidenze || []).map((e) => e.livello).sort()[0];
-      return '<div class="card"><b>' + esc(v.nome) + '</b> <i>' + esc(v.nome_scientifico || v.categoria) + '</i> ' + (best ? pillL(best) : '') + ' ' + dataN(r.fonti_da_verificare) + '<div class="pre">' + esc((v.sicurezza && v.sicurezza.sintesi) || 'Sicurezza non indicata: principio di precauzione.') + '</div><div class="fonti">Origine: ' + esc(v.fonte) + ' · Aree: ' + esc(r.aree.join(', ')) + '</div><button data-az="ring" data-id="' + esc(v.id) + '">Rimuovi</button></div>';
+      return '<div class="card"><b>' + esc(v.nome) + '</b> <i>' + esc(v.nome_scientifico || v.categoria) + '</i> ' + (best ? pillL(best) : '') + ' ' + dataN(r.fonti_da_verificare) + '<div class="pre">' + esc((v.sicurezza && v.sicurezza.sintesi) || 'Sicurezza non indicata: principio di precauzione.') + '</div><div class="fonti">Origine: ' + origineVoce(v) + ' · Aree: ' + esc(r.aree.join(', ')) + '</div><button data-az="ring" data-id="' + esc(v.id) + '">Rimuovi</button></div>';
     }).join('') || '<div class="card">Nessun ingrediente. Aggiungili da "Fonti collegate" o dai composti di una patologia.</div>');
     if (p.ingredienti.length) {
-      const aree = {};
+      const aree = Object.create(null);
       p.ingredienti.forEach((v) => (v.evidenze || []).forEach((e) => { (aree[e.area] = aree[e.area] || []).push(v.nome + ' (' + e.livello + ')'); }));
       h += '<h3>Aree coperte</h3><div class="card">' + Object.keys(aree).map((a) => '<div><b>' + esc(a) + '</b>: ' + esc(aree[a].join(', ')) + (aree[a].length > 1 ? ' <i>– più ingredienti sulla stessa area: valutare sovrapposizioni e interazioni</i>' : '') + '</div>').join('') + '</div>';
     }
@@ -170,10 +185,10 @@
     },
     pnuovo() { const P = progetti(); const p = { id: rid(), nome: 'Progetto ' + (P.length + 1), tipo: 'farmaco', obiettivo: '', ingredienti: [], controlli: {}, note: '', creato: new Date().toISOString().slice(0, 10) }; P.push(p); sv(K_PROG, P); progSel = p.id; vistaLab(); },
     pdel() { if (!confirm('Eliminare il progetto?')) return; sv(K_PROG, progetti().filter((x) => x.id !== progSel)); progSel = ''; vistaLab(); },
-    psalva() { const P = progetti(), p = P.find((x) => x.id === progSel); p.nome = $('#p-nome').value.trim() || p.nome; p.tipo = $('#p-tipo').value; p.obiettivo = $('#p-ob').value; p.note = $('#p-note').value; sv(K_PROG, P); msg = 'Progetto salvato.'; vistaLab(); },
-    ring(d) { const P = progetti(), p = P.find((x) => x.id === progSel); p.ingredienti = p.ingredienti.filter((x) => x.id !== d.id); sv(K_PROG, P); vistaLab(); },
-    ctrl(d, el) { const P = progetti(), p = P.find((x) => x.id === progSel); p.controlli[d.id] = el.checked; sv(K_PROG, P); },
-    esporta() { az.psalva(); const p = progetti().find((x) => x.id === progSel); const md = Coll.costruisciDossier(p, p.ingredienti, p.obiettivo); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = 'dossier-' + p.nome.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.md'; document.body.appendChild(a); a.click(); a.remove(); },
+    psalva() { const P = progetti(), p = P.find((x) => x.id === progSel); if (!p) return vistaLab(); p.nome = $('#p-nome').value.trim() || p.nome; p.tipo = $('#p-tipo').value; p.obiettivo = $('#p-ob').value; p.note = $('#p-note').value; sv(K_PROG, P); msg = 'Progetto salvato.'; vistaLab(); },
+    ring(d) { const P = progetti(), p = P.find((x) => x.id === progSel); if (!p) return vistaLab(); p.ingredienti = p.ingredienti.filter((x) => x.id !== d.id); sv(K_PROG, P); vistaLab(); },
+    ctrl(d, el) { const P = progetti(), p = P.find((x) => x.id === progSel); if (!p) return; p.controlli[d.id] = el.checked; sv(K_PROG, P); },
+    esporta() { az.psalva(); const p = progetti().find((x) => x.id === progSel); if (!p) return; const nomi = {}; registro.forEach((c) => { nomi[c.id] = c.nome; }); nomi.galenica = 'Piattaforma Galenica'; const md = Coll.costruisciDossier(p, p.ingredienti, p.obiettivo, { nomiFonti: nomi }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = 'dossier-' + p.nome.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.md'; document.body.appendChild(a); a.click(); a.remove(); },
     stampa() { print(); }
   };
 
@@ -198,5 +213,5 @@
     else if (e.target.dataset && e.target.dataset.az === 'ctrl') az.ctrl(e.target.dataset, e.target);
   });
   document.querySelectorAll('#vie button').forEach((b) => { b.onclick = () => mostra(b.dataset.vista); });
-  carica().then(() => { nav(); });
+  carica().then(() => { nav(); }).catch(() => { msg = 'Alcuni collegamenti non si sono caricati.'; });
 })();

@@ -1,6 +1,6 @@
 const LIV={A:'Evidenza clinica solida (RCT/meta-analisi/linee guida)',B:'Evidenza clinica limitata',C:'PRECLINICO – in vitro/animale: efficacia nell\'uomo non dimostrata',D:'Uso tradizionale – fonte storica, non prova di efficacia',E:'Omeopatia – evidenza contesa: revisioni diverse concludono in modo opposto (vedi fonti); nessuna prova per le metastasi ossee'};
 const $=s=>document.querySelector(s),app=$('#app');let tutte=[];
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pill=l=>`<span class="pill ${esc(l)}" title="${esc(LIV[l]||'')}">Livello ${esc(l)}</span>`;
 const fonti=f=>!f||!f.length?'<div class="fonti">⚠ Nessuna fonte</div>':`<div class="fonti">Fonti: ${f.map(x=>{const u=x.url||(x.tipo==='PMID'?'https://pubmed.ncbi.nlm.nih.gov/'+x.rif:x.tipo==='DOI'?'https://doi.org/'+x.rif:'');const t=`${esc(x.tipo)} ${esc(x.rif)} – ${esc(x.titolo)} (${esc(x.anno)})`;return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t}).join(' · ')}</div>`;
 async function init(){$('#leg').innerHTML=Object.keys(LIV).map(l=>pill(l)+' '+esc(LIV[l].split(' – ')[0].split(' (')[0])).join(' &nbsp; ');

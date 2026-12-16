@@ -15,8 +15,24 @@
   // Schede che il Manuale tratta solo come sicurezza/normativa, senza indicazioni d'uso (README del Manuale).
   const SOLO_SICUREZZA_NOTI = ['amanita-muscaria', 'psilocybe-cubensis'];
 
+  // Elenco prudenziale (non esaustivo) di generi/specie tossici o psicoattivi: valgono anche per i dati importati.
+  const PATTERN_SOLO_SICUREZZA = /amanita\s+(muscaria|phalloides|pantherina|virosa|verna|regalis)|psilocybe|panaeolus|conocybe|galerina\s+marginata|cortinarius\s+(orellanus|rubellus|speciosissimus)|gyromitra|inocybe|clitocybe\s+(rivulosa|dealbata)|lepiota\s+(brunneoincarnata|helveola)/i;
+
   const arr = (x) => (Array.isArray(x) ? x : []);
   const txt = (x) => (typeof x === 'string' ? x : '');
+
+  /** True se la voce non deve mai entrare nel laboratorio: flag della fonte, elenco noto o nome in elenco prudenziale. */
+  function soloSicurezza(v) {
+    if (!v || typeof v !== 'object') return true;
+    if (v.solo_sicurezza === true) return true;
+    if (SOLO_SICUREZZA_NOTI.indexOf(v.slug) >= 0) return true;
+    return PATTERN_SOLO_SICUREZZA.test([v.nome, v.nome_scientifico, v.slug].map(txt).join(' '));
+  }
+
+  /** Sostituisce dosi e quantità (mg, µg, g, ml, /kg, /die) con un segnaposto: il dossier non riporta dosi. */
+  function omettiDosi(s) {
+    return txt(s).replace(/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:mg|µg|ug|mcg|g|kg|ml|mL|l|IU|UI)(?:\s?\/\s?(?:kg|die|giorno|day|d|ml|mL|l|g))*\b/g, '[dose omessa]');
+  }
 
   /** Accetta solo indirizzi https (niente javascript:, data:, http:). */
   function urlSicuro(u) {
@@ -76,9 +92,10 @@
       limiti: arr(ric.limiti).map(txt),
       fonti_citate: usate,
       origine_url: o.baseUrl ? o.baseUrl + specie.slug + '.json' : '',
-      solo_sicurezza: SOLO_SICUREZZA_NOTI.indexOf(specie.slug) >= 0 || (tradizioni.length === 0 && evidenze.length === 0),
+      solo_sicurezza: false,
       verificato_da_galenica: false
     };
+    voce.solo_sicurezza = soloSicurezza(voce) || (tradizioni.length === 0 && evidenze.length === 0);
     return voce;
   }
 
@@ -110,8 +127,9 @@
         sicurezza: { sintesi: txt(v.tossicita) || 'Non indicata dalla fonte importata: principio di precauzione.', controindicazioni: [], interazioni: [], effetti_avversi: [], note: '' },
         lacune: arr(v.lacune).map(txt), limiti: [],
         fonti_citate: fonti.reduce((acc, x, k) => { acc['r' + k] = { citazione: txt(x.titolo), anno: txt(x.anno), tipo: txt(x.tipo), pmid: txt(x.tipo) === 'PMID' ? txt(x.rif) : '', doi: txt(x.tipo) === 'DOI' ? txt(x.rif) : '', url: urlSicuro(x.url), verifica: 'da-verificare', nota: txt(x.rif) }; return acc; }, {}),
-        origine_url: urlSicuro(v.url), solo_sicurezza: v.solo_sicurezza === true, verificato_da_galenica: false
+        origine_url: urlSicuro(v.url), solo_sicurezza: false, verificato_da_galenica: false
       });
+      voci[voci.length - 1].solo_sicurezza = soloSicurezza(Object.assign({}, voci[voci.length - 1], { solo_sicurezza: v.solo_sicurezza === true }));
     });
     if (!voci.length) errori.push('Nessuna voce valida importabile');
     return { ok: fatali === 0 && voci.length > 0, errori: errori, voci: voci, fonte: { id: txt(f.id), nome: txt(f.nome), url: urlSicuro(f.url), licenza: txt(f.licenza) } };
@@ -156,7 +174,7 @@
   ];
 
   /** Dossier di progetto in Markdown. Nessuna dose, nessuna formula di allestimento. */
-  function costruisciDossier(progetto, voci, patologia) {
+  function costruisciDossier(progetto, voci, patologia, opzioniDossier) {
     const L = [];
     const data = new Date().toISOString().slice(0, 10);
     L.push('# Dossier di ricerca: ' + progetto.nome);
@@ -172,14 +190,14 @@
       const r = riepilogoVoce(v);
       L.push('');
       L.push('### ' + v.nome + (v.nome_scientifico ? ' (' + v.nome_scientifico + ')' : ''));
-      L.push('- Origine: ' + v.fonte + (v.origine_url ? ' – ' + v.origine_url : ''));
-      L.push('- Evidenze: ' + (r.aree.join('; ') || 'nessuna indicata'));
-      L.push('- Sicurezza: ' + (v.sicurezza && v.sicurezza.sintesi || 'non indicata') + ' (controindicazioni: ' + r.controindicazioni + ', interazioni documentate: ' + r.interazioni_documentate + ', effetti avversi: ' + r.effetti_avversi + ')');
+      L.push('- Origine: ' + (opzioniDossier && opzioniDossier.nomiFonti && opzioniDossier.nomiFonti[v.fonte] || v.fonte) + (v.origine_url ? ' – ' + v.origine_url : ''));
+      L.push('- Evidenze: ' + omettiDosi(r.aree.join('; ') || 'nessuna indicata'));
+      L.push('- Sicurezza: ' + omettiDosi(v.sicurezza && v.sicurezza.sintesi || 'non indicata') + ' (controindicazioni: ' + r.controindicazioni + ', interazioni documentate: ' + r.interazioni_documentate + ', effetti avversi: ' + r.effetti_avversi + ')');
       L.push('- Fonti: ' + r.fonti_totali + ', di cui da verificare: ' + r.fonti_da_verificare);
-      arr(v.lacune).forEach((l) => L.push('- Lacuna: ' + l));
+      arr(v.lacune).forEach((l) => L.push('- Lacuna: ' + omettiDosi(l)));
       Object.keys(v.fonti_citate || {}).forEach((k) => {
         const f = v.fonti_citate[k];
-        L.push('  - ' + f.citazione + (f.pmid ? ' PMID ' + f.pmid : '') + (f.doi ? ' DOI ' + f.doi : '') + ' [' + f.verifica + ']');
+        L.push('  - ' + omettiDosi(f.citazione) + (f.pmid ? ' PMID ' + f.pmid : '') + (f.doi ? ' DOI ' + f.doi : '') + ' [' + f.verifica + ']');
       });
     });
     L.push('');
@@ -190,11 +208,11 @@
     });
     L.push('');
     L.push('## Note');
-    L.push(progetto.note || '(nessuna)');
+    L.push(omettiDosi(progetto.note) || '(nessuna)');
     return L.join('\n');
   }
 
-  const Coll = { LIVELLI_MANUALE, SOLO_SICUREZZA_NOTI, CONTROLLI, urlSicuro, normalizzaManuale, validaImport, caricaManualeDaRete, riepilogoVoce, costruisciDossier };
+  const Coll = { soloSicurezza, omettiDosi, LIVELLI_MANUALE, SOLO_SICUREZZA_NOTI, CONTROLLI, urlSicuro, normalizzaManuale, validaImport, caricaManualeDaRete, riepilogoVoce, costruisciDossier };
   if (typeof module !== 'undefined' && module.exports) module.exports = Coll;
   else root.Coll = Coll;
 })(typeof window !== 'undefined' ? window : globalThis);
