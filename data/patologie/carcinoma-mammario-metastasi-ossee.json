@@ -73,7 +73,8 @@
             "29035643"
           ]
         }
-      ]
+      ],
+      "gruppo_alternative": "agenti osteoprotettori (linea guida ASCO-CCO: opzioni alternative)"
     },
     {
       "nome": "Acido zoledronico (4 mg e.v. ogni 3–4 o ogni 12 settimane)",
@@ -117,7 +118,8 @@
             "29035643"
           ]
         }
-      ]
+      ],
+      "gruppo_alternative": "agenti osteoprotettori (linea guida ASCO-CCO: opzioni alternative)"
     },
     {
       "nome": "Pamidronato (90 mg e.v. ogni 3–4 settimane)",
@@ -143,7 +145,8 @@
             "29035643"
           ]
         }
-      ]
+      ],
+      "gruppo_alternative": "agenti osteoprotettori (linea guida ASCO-CCO: opzioni alternative)"
     },
     {
       "nome": "Ribociclib + letrozolo (tumori HR+/HER2-)",
@@ -327,7 +330,8 @@
           "popolazione": "30 pazienti con carcinoma mammario in radioterapia (RCT), solo per la dermatite da radiazioni",
           "fonti": [
             "23745991"
-          ]
+          ],
+          "indicazione": "la dermatite da radioterapia (non per le metastasi ossee)"
         }
       ]
     },

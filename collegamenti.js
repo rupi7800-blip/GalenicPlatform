@@ -44,11 +44,11 @@
     const out = [];
     if (!v || typeof v !== 'object' || soloSicurezza(v)) return out;
     arr(v.dosi_documentate).forEach((d) => {
-      if (d && txt(d.testo) && arr(d.fonti).length) out.push({ testo: txt(d.testo), popolazione: txt(d.popolazione) || 'non specificata', fonti: arr(d.fonti).map(txt) });
+      if (d && txt(d.testo) && arr(d.fonti).length) out.push({ testo: txt(d.testo), popolazione: txt(d.popolazione) || 'non specificata', indicazione: txt(d.indicazione), fonti: arr(d.fonti).map(txt) });
     });
     if (!out.length) {
       arr(v.evidenze).forEach((e) => {
-        if (!e || !arr(e.fonti).length) return;
+        if (!e || arr(e.fonti).length !== 1) return; // con più fonti non si sa quale riporti la dose: nessuna attribuzione
         (txt(e.sintesi).match(RE_DOSE) || []).forEach((x) => out.push({
           testo: x.trim(),
           popolazione: e.livello === 'C' ? 'studio preclinico (animale o in vitro): non trasferibile all\'uomo' : 'riportata nel testo della fonte',
@@ -64,7 +64,7 @@
   function descriviDose(v, d) {
     const fc = (v && v.fonti_citate) || {};
     const rif = d.fonti.map((id) => { const f = fc[id]; return f ? (f.pmid ? 'PMID ' + f.pmid : f.doi ? 'DOI ' + f.doi : txt(f.citazione).slice(0, 60)) : id; });
-    return 'Dose studiata: ' + d.testo + ' – ' + d.popolazione + ' – fonti: ' + rif.join(', ') + '. Non è una raccomandazione.';
+    return 'Dose studiata' + (d.indicazione ? ' per ' + d.indicazione : '') + ': ' + d.testo + ' – ' + d.popolazione + ' – fonti: ' + rif.join(', ') + '. Non è una raccomandazione.';
   }
 
   const PESO_LIVELLO = { A: 5, B: 4, C: 2, D: 1, E: 0.5 };
@@ -72,7 +72,7 @@
 
   /** Rilevanza di una voce per una patologia: confronto a prefissi con i termini di ricerca. */
   function rilevanza(v, termini) {
-    const evs = arr(v.evidenze).filter((e) => {
+    const evs = arr(v.evidenze).filter((e) => e && typeof e === 'object').filter((e) => {
       const t = (txt(e.area) + ' ' + txt(e.sintesi)).toLowerCase();
       return arr(termini).some((k) => t.indexOf(txt(k).toLowerCase()) >= 0);
     });
@@ -89,24 +89,28 @@
     arr(candidati).forEach((v) => {
       if (!v || typeof v !== 'object') return;
       if (soloSicurezza(v)) { esclusi.push({ nome: txt(v.nome), motivo: 'scheda di sola sicurezza o senza fonti' }); return; }
+      if (!txt(v.nome)) return;
+      if (/omeopat|homeopath/i.test([v.nome, v.categoria, v.slug].map(txt).join(' '))) { esclusi.push({ nome: txt(v.nome), motivo: 'omeopatia: evidenza contesa, non inserita nelle proposte' }); return; }
+      if (!riepilogoVoce(v).fonti_totali) { esclusi.push({ nome: txt(v.nome), motivo: 'senza fonti citate' }); return; }
       const propria = v.fonte === 'galenica';
-      const evs = propria ? arr(v.evidenze) : rilevanza(v, termini);
+      const evs = propria ? arr(v.evidenze).filter((e) => e && typeof e === 'object') : rilevanza(v, termini);
       if (!evs.length) return;
       const liv = miglioreLivello(evs.map((e) => e.livello));
       if (liv === 'E') { esclusi.push({ nome: txt(v.nome), motivo: 'omeopatia: evidenza contesa, non inserita nelle proposte' }); return; }
       const r = riepilogoVoce(v);
       const punteggio = PESO_LIVELLO[liv] + Math.min(evs.length, 3) * 0.4 + (r.fonti_totali ? Math.max(0, 1 - r.fonti_da_verificare / r.fonti_totali) : 0);
       valutati.push({
-        voce: v, nome: txt(v.nome), livello: liv, punteggio, classe: (propria ? (txt(v.categoria) || txt(v.nome)) : txt(v.nome)).toLowerCase(),
+        voce: v, nome: txt(v.nome), livello: liv, punteggio, classe: (txt(v.gruppo_alternative) || (propria ? (txt(v.categoria) || txt(v.nome)) : txt(v.nome))).toLowerCase(), gruppo: txt(v.gruppo_alternative),
         origine: propria ? 'scheda della piattaforma' : 'fonte collegata ' + txt(v.fonte),
         motivi: ['migliore livello di evidenza ' + liv + ' per questo obiettivo', evs.length + ' evidenza/e pertinenti', r.fonti_totali + ' fonti, ' + r.fonti_da_verificare + ' da verificare']
-          .concat(arr(v.meccanismi).slice(0, 1).map((m) => 'meccanismo: ' + txt(m.testo).slice(0, 160))),
+          .concat(arr(v.meccanismi).filter((m) => m && typeof m === 'object').slice(0, 1).map((m) => 'meccanismo: ' + txt(m.testo).slice(0, 160))),
         dosi: dosiDocumentate(v).map((d) => descriviDose(v, d)),
         sicurezza: txt(v.sicurezza && v.sicurezza.sintesi) || 'non indicata: principio di precauzione',
         interazioni: arr(v.sicurezza && v.sicurezza.interazioni).map((x) => txt(x && x.testo)).filter(Boolean)
       });
     });
     valutati.sort((a, b) => b.punteggio - a.punteggio);
+    const alternativeDi = (c) => c.gruppo ? valutati.filter((x) => x.gruppo === c.gruppo && x !== c).map((x) => x.nome) : [];
     const distinti = (lista, n) => { const usate = {}, out = []; lista.forEach((c) => { if (out.length < n && !usate[c.classe]) { usate[c.classe] = true; out.push(c); } }); return out; };
     const clinici = distinti(valutati.filter((c) => c.livello === 'A' || c.livello === 'B'), 3);
     const preclinici = distinti(valutati.filter((c) => c.livello === 'C' || c.livello === 'D'), 3);
@@ -117,10 +121,11 @@
       const interazioniSegnalate = [];
       comp.forEach((a) => comp.forEach((b) => { if (a !== b && a.interazioni.some((t) => t.toLowerCase().indexOf(b.nome.toLowerCase().split(/[ (]/)[0]) >= 0)) interazioniSegnalate.push(a.nome + ' ↔ ' + b.nome + ': citata nelle interazioni di ' + a.nome); }));
       proposte.push({
-        titolo, tipo, componenti: comp.map((c) => Object.assign({ ruolo: ruoli(c) }, c)),
+        titolo, tipo, componenti: comp.map((c) => Object.assign({ ruolo: ruoli(c), alternative: alternativeDi(c) }, c)),
         interazioni_segnalate: interazioniSegnalate,
         avvisi: ['IPOTESI DI RICERCA NON VALIDATA: costruita automaticamente confrontando le fonti disponibili, non è una terapia né una prescrizione.',
           'Le dosi, quando presenti, sono quelle studiate nelle fonti citate (con popolazione): non sono raccomandazioni e non vanno sommate o trasferite ad altre popolazioni.',
+          'I componenti con «alternative» non vanno associati agli altri dello stesso gruppo: sono opzioni equivalenti secondo le fonti, ne serve una sola.',
           'Interazioni tra i componenti non valutate dalle fonti, salvo quelle segnalate: da verificare con medico o farmacista.']
       });
     };
@@ -269,7 +274,7 @@
     { id: 'parere', testo: 'Parere di un professionista (medico, farmacista, tossicologo) richiesto' }
   ];
 
-  /** Dossier di progetto in Markdown. Nessuna dose, nessuna formula di allestimento. */
+  /** Dossier di progetto in Markdown. Dosi solo se documentate da fonti citate; nessuna formula di allestimento. */
   function costruisciDossier(progetto, voci, patologia, opzioniDossier) {
     const L = [];
     const data = new Date().toISOString().slice(0, 10);

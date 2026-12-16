@@ -96,6 +96,20 @@ t('proposte automatiche: dosi solo se documentate, esclusi sicurezza ed E, nessu
   assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'Y', evidenze: [{ livello: 'B', sintesi: 'prende 5 mg', fonti: [] }] }), []);
   assert.strictEqual(Coll.dosiDocumentate({ nome: 'Amanita muscaria', dosi_documentate: [{ testo: '1 mg', fonti: ['a'] }] }).length, 0);
 });
+t('audit proposte: senza fonti, omeopatia di livello C, dose non attribuibile, alternative', () => {
+  const base = { fonte: 'galenica', categoria: 'x', fonti_citate: { a: { pmid: '1' } }, sicurezza: {} };
+  const e = (l, f) => [{ area: 'X', livello: l, sintesi: 'ok', fonti: f }];
+  const r = Coll.proponiComposizioni({ nome: 'X' }, [
+    Object.assign({}, base, { id: '1', nome: 'Nessuna fonte', evidenze: e('A', []), fonti_citate: {} }),
+    Object.assign({}, base, { id: '2', nome: 'Rimedio omeopatico Arnica', categoria: 'omeopatia', evidenze: e('C', ['a']) }),
+    Object.assign({}, base, { id: '3', nome: 'Alfa', evidenze: e('A', ['a']), gruppo_alternative: 'g' }),
+    Object.assign({}, base, { id: '4', nome: 'Beta', evidenze: e('A', ['a']), gruppo_alternative: 'g' }),
+    null, { nome: '', evidenze: [null] }]);
+  const comp = r.proposte[0].componenti; assert.strictEqual(comp.length, 1); assert.strictEqual(comp[0].alternative.length, 1);
+  assert.ok(r.esclusi.some((x) => /omeopat/i.test(x.motivo))); assert.ok(r.esclusi.some((x) => /Nessuna fonte/.test(x.nome)));
+  assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'Z', evidenze: [{ livello: 'B', sintesi: 'topo 50 mg/kg', fonti: ['a', 'b'] }] }), []);
+  assert.match(Coll.descriviDose({ fonti_citate: {} }, { testo: '6 g/die', popolazione: 'p', indicazione: 'la dermatite', fonti: ['a'] }), /per la dermatite: 6 g\/die/);
+});
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });
   const v = await Coll.caricaManualeDaRete({ id: 'm', repo_api: 'https://api.github.com/repos/u/r/contents/src/data', raw_base: 'https://raw.githubusercontent.com/u/r/main/src/data' }, mockFetch);
