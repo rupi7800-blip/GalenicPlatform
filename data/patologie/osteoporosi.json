@@ -1,0 +1,975 @@
+{
+  "id": "osteoporosi",
+  "nome": "Osteoporosi (focus: postmenopausale)",
+  "data_ricerca": "2026-12-16",
+  "termini_ricerca": [
+    "osteopor",
+    "osteo",
+    "osso",
+    "ossa",
+    "ossea",
+    "fratture",
+    "fragilit",
+    "menopaus",
+    "bone",
+    "densit",
+    "estrogen"
+  ],
+  "sintesi": "L'osteoporosi è una riduzione della massa e della qualità dell'osso che aumenta il rischio di fratture da fragilità. Nelle donne dopo la menopausa la carenza di estrogeni accelera la perdita ossea. La gestione di base comprende valutazione del rischio di frattura, interventi nutrizionali e sullo stile di vita, prevenzione delle cadute e, quando indicato, un farmaco (antiriassorbitivo o anabolico). Integratori, fitoterapia e medicine tradizionali non sostituiscono queste terapie.",
+  "meccanismi": [
+    {
+      "nome": "Carenza estrogenica e squilibrio osteoclasti/osteoblasti",
+      "descrizione": "La carenza di estrogeni ha effetti diretti e indiretti sul metabolismo osseo che promuovono l'osteoclastogenesi; la proposta che l'osteoporosi dopo la menopausa derivi dalla carenza ormonale risale al 1941 (Albright).",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "19484205",
+          "titolo": "Pathophysiology of osteoporosis (Wien Med Wochenschr)",
+          "anno": "2009"
+        }
+      ]
+    },
+    {
+      "nome": "Asse RANKL/RANK e osteoclasti",
+      "descrizione": "RANKL si lega a RANK sui precursori degli osteoclasti e ne attiva formazione e attività. Denosumab lo blocca e riduce le fratture vertebrali, d'anca e non vertebrali.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "19671655",
+          "titolo": "Denosumab for prevention of fractures in postmenopausal women, FREEDOM RCT (N Engl J Med)",
+          "anno": "2009"
+        }
+      ]
+    },
+    {
+      "nome": "Sclerostina e formazione ossea",
+      "descrizione": "La sclerostina è bersaglio di romosozumab: l'anticorpo aumenta la formazione ossea e riduce il riassorbimento.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "27641143",
+          "titolo": "Romosozumab in postmenopausal women with osteoporosis, FRAME RCT (N Engl J Med)",
+          "anno": "2016"
+        }
+      ]
+    },
+    {
+      "nome": "Stimolo anabolico del PTH",
+      "descrizione": "Le iniezioni giornaliere di PTH(1-34) aumentano formazione e massa ossea senza ipercalcemia e riducono le fratture vertebrali e non vertebrali.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "11346808",
+          "titolo": "Parathyroid hormone (1-34) on fractures and bone density, RCT (N Engl J Med)",
+          "anno": "2001"
+        }
+      ]
+    },
+    {
+      "nome": "Osteocalcina e vitamina K",
+      "descrizione": "La vitamina K è cofattore della carbossilazione dell'osteocalcina, che si lega all'idrossiapatite e favorisce la mineralizzazione.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "36033779",
+          "titolo": "Vitamin K2 in postmenopausal osteoporosis: meta-analysis of RCTs (Front Public Health)",
+          "anno": "2022"
+        }
+      ]
+    }
+  ],
+  "composti": [
+    {
+      "nome": "Alendronato (bisfosfonato orale)",
+      "classe": "Bisfosfonato",
+      "livello": "A",
+      "meccanismo": "Inibisce gli osteoclasti e riduce il riassorbimento osseo (bisfosfonato).",
+      "sintesi": "Nel Fracture Intervention Trial (2027 donne con fratture vertebrali, 36 mesi) fratture vertebrali morfometriche 8,0% vs 15,0% con placebo (RR 0,53; IC95% 0,41–0,68); qualsiasi frattura clinica 13,6% vs 18,2% (RH 0,72); fratture d'anca RH 0,49. Nessuna differenza significativa negli eventi avversi, compresi i disturbi gastrointestinali alti.",
+      "sicurezza": "Nel trial nessuna differenza significativa negli eventi avversi, compresi i disturbi gastrointestinali alti. Altre controindicazioni: vedi scheda tecnica e linee guida citate.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "8950879",
+          "titolo": "Fracture Intervention Trial: alendronate in women with existing vertebral fractures, RCT (Lancet)",
+          "anno": "1996"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "30907953",
+          "titolo": "Endocrine Society guideline: pharmacological management of osteoporosis in postmenopausal women (J Clin Endocrinol Metab)",
+          "anno": "2019"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "28892457",
+          "titolo": "Romosozumab or alendronate for fracture prevention, ARCH RCT (N Engl J Med)",
+          "anno": "2017"
+        }
+      ],
+      "gruppo_alternative": "terapia farmacologica di base per l'osteoporosi: una sola scelta dallo specialista (opzioni equivalenti o in sequenza, non da sommare)",
+      "dosi_documentate": [
+        {
+          "testo": "5 mg al giorno, portati a 10 mg al giorno dopo 24 mesi",
+          "popolazione": "donne di 55–81 anni con bassa massa ossea e fratture vertebrali (RCT di 36 mesi)",
+          "fonti": [
+            "8950879"
+          ]
+        },
+        {
+          "testo": "70 mg alla settimana per via orale",
+          "popolazione": "donne in postmenopausa con osteoporosi e frattura da fragilità (braccio di confronto del trial ARCH)",
+          "fonti": [
+            "28892457"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Acido zoledronico (bisfosfonato endovenoso)",
+      "classe": "Bisfosfonato",
+      "livello": "A",
+      "meccanismo": "Inibisce gli osteoclasti; l'effetto su turnover e densità persiste a lungo dopo l'infusione.",
+      "sintesi": "HORIZON (3889 trattate vs 3876 placebo, 3 anni): fratture vertebrali morfometriche −70% (3,3% vs 10,9%; RR 0,30), fratture d'anca −41% (HR 0,59), non vertebrali −25%. Nello studio a 10 anni su donne di 50–60 anni con DMO non osteoporotica era in valutazione la prevenzione delle fratture vertebrali con 2 infusioni a 5 anni di distanza (risultato completo non riportato qui).",
+      "sicurezza": "Dopo il passaggio da bisfosfonati orali, denosumab ha dato guadagni di DMO maggiori di zoledronato a 12 mesi, con eventi avversi simili (RCT). Altri rischi: vedi scheda tecnica.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "17476007",
+          "titolo": "Once-yearly zoledronic acid for postmenopausal osteoporosis, RCT (N Engl J Med)",
+          "anno": "2007"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "39813642",
+          "titolo": "Infrequent zoledronate in women 50-60 years, 10-year RCT (N Engl J Med)",
+          "anno": "2025"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "27270237",
+          "titolo": "Denosumab or zoledronic acid after oral bisphosphonates, RCT (J Clin Endocrinol Metab)",
+          "anno": "2016"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "30907953",
+          "titolo": "Endocrine Society guideline: pharmacological management of osteoporosis in postmenopausal women (J Clin Endocrinol Metab)",
+          "anno": "2019"
+        }
+      ],
+      "gruppo_alternative": "terapia farmacologica di base per l'osteoporosi: una sola scelta dallo specialista (opzioni equivalenti o in sequenza, non da sommare)",
+      "dosi_documentate": [
+        {
+          "testo": "5 mg in infusione endovenosa di 15 minuti, ripetuta a 12 e 24 mesi (follow-up 36 mesi)",
+          "popolazione": "donne in postmenopausa con osteoporosi, età media 73 anni (RCT)",
+          "fonti": [
+            "17476007"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Denosumab (anticorpo anti-RANKL)",
+      "classe": "Anticorpo monoclonale anti-RANKL",
+      "livello": "A",
+      "meccanismo": "Blocca RANKL e quindi la formazione e l'attività degli osteoclasti.",
+      "sintesi": "FREEDOM (7868 donne, 36 mesi): fratture vertebrali radiografiche 2,3% vs 7,2% (RR 0,32), fratture d'anca 0,7% vs 1,2% (HR 0,60), non vertebrali 6,5% vs 8,0% (HR 0,80). Alla sospensione senza terapia di passaggio si osserva un effetto rimbalzo con perdita ossea accelerata e, fino al 10% dei casi, fratture vertebrali multiple.",
+      "sicurezza": "Nello studio FREEDOM nessun aumento di tumori, infezioni, eventi cardiovascolari o ipocalcemia e nessun caso di osteonecrosi della mandibola. La sospensione richiede una terapia di passaggio (di solito un bisfosfonato) e il controllo del CTX.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "19671655",
+          "titolo": "Denosumab for prevention of fractures in postmenopausal women, FREEDOM RCT (N Engl J Med)",
+          "anno": "2009"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "40885300",
+          "titolo": "Strategies for denosumab discontinuation in postmenopausal osteoporosis (review)",
+          "anno": "2026"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "27270237",
+          "titolo": "Denosumab or zoledronic acid after oral bisphosphonates, RCT (J Clin Endocrinol Metab)",
+          "anno": "2016"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "26144908",
+          "titolo": "Denosumab and teriparatide transitions, DATA-Switch (Lancet)",
+          "anno": "2015"
+        }
+      ],
+      "gruppo_alternative": "terapia farmacologica di base per l'osteoporosi: una sola scelta dallo specialista (opzioni equivalenti o in sequenza, non da sommare)",
+      "dosi_documentate": [
+        {
+          "testo": "60 mg per via sottocutanea ogni 6 mesi, per 36 mesi",
+          "popolazione": "donne di 60–90 anni con T-score tra −2,5 e −4,0 (RCT FREEDOM)",
+          "fonti": [
+            "19671655"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Romosozumab (anticorpo anti-sclerostina)",
+      "classe": "Anticorpo monoclonale anti-sclerostina (anabolico)",
+      "livello": "A",
+      "meccanismo": "Lega la sclerostina, aumenta la formazione ossea e riduce il riassorbimento.",
+      "sintesi": "FRAME (7180 donne): a 12 mesi fratture vertebrali 0,5% vs 1,8% (−73%) e fratture cliniche 1,6% vs 2,5%. ARCH (4093 donne): a 24 mesi fratture vertebrali −48% rispetto ad alendronato (6,2% vs 11,9%) e fratture cliniche −27%. La linea guida Endocrine Society lo considera un'opzione per le donne ad altissimo rischio.",
+      "sicurezza": "Avvertenza nel foglietto (boxed warning): squilibrio di eventi cardiovascolari gravi rispetto ad alendronato nello studio ARCH; valutare il profilo cardiovascolare prima dell'uso.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "27641143",
+          "titolo": "Romosozumab in postmenopausal women with osteoporosis, FRAME RCT (N Engl J Med)",
+          "anno": "2016"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "28892457",
+          "titolo": "Romosozumab or alendronate for fracture prevention, ARCH RCT (N Engl J Med)",
+          "anno": "2017"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "28755782",
+          "titolo": "Romosozumab versus teriparatide after oral bisphosphonates, RCT (Lancet)",
+          "anno": "2017"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "32068863",
+          "titolo": "Endocrine Society guideline update: romosozumab (J Clin Endocrinol Metab)",
+          "anno": "2020"
+        }
+      ],
+      "gruppo_alternative": "terapia farmacologica di base per l'osteoporosi: una sola scelta dallo specialista (opzioni equivalenti o in sequenza, non da sommare)",
+      "dosi_documentate": [
+        {
+          "testo": "210 mg per via sottocutanea una volta al mese per 12 mesi",
+          "popolazione": "donne in postmenopausa con osteoporosi (RCT FRAME e ARCH)",
+          "fonti": [
+            "27641143",
+            "28892457"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Teriparatide (frammento 1-34 dell'ormone paratiroideo, anabolico)",
+      "classe": "Analogo del PTH (anabolico)",
+      "livello": "A",
+      "meccanismo": "Somministrato a dosi giornaliere intermittenti stimola la formazione ossea.",
+      "sintesi": "RCT su 1637 donne con fratture vertebrali pregresse (follow-up mediano 21 mesi): nuove fratture vertebrali 14% con placebo vs 5% (20 µg) e 4% (40 µg); fratture non vertebrali 6% vs 3%. Aumento della DMO lombare di 9 e 13 punti percentuali sopra il placebo. Nello studio DATA l'associazione con denosumab ha aumentato la DMO più di ciascun farmaco da solo; alla sospensione la DMO scende rapidamente.",
+      "sicurezza": "Effetti collaterali minori nel trial (occasionali nausea e cefalea). Altri rischi: vedi scheda tecnica.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "11346808",
+          "titolo": "Parathyroid hormone (1-34) on fractures and bone density, RCT (N Engl J Med)",
+          "anno": "2001"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "26144908",
+          "titolo": "Denosumab and teriparatide transitions, DATA-Switch (Lancet)",
+          "anno": "2015"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "28755782",
+          "titolo": "Romosozumab versus teriparatide after oral bisphosphonates, RCT (Lancet)",
+          "anno": "2017"
+        }
+      ],
+      "gruppo_alternative": "terapia farmacologica di base per l'osteoporosi: una sola scelta dallo specialista (opzioni equivalenti o in sequenza, non da sommare)",
+      "dosi_documentate": [
+        {
+          "testo": "20 µg al giorno per via sottocutanea",
+          "popolazione": "donne in postmenopausa con fratture vertebrali (RCT; la dose di 40 µg dava effetto simile sulle fratture ma più effetti collaterali)",
+          "fonti": [
+            "11346808"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Abaloparatide (attivatore selettivo del recettore PTH1)",
+      "classe": "Analogo del PTHrP (anabolico)",
+      "livello": "A",
+      "meccanismo": "Attiva selettivamente il recettore di tipo 1 dell'ormone paratiroideo.",
+      "sintesi": "Studio ACTIVE di fase 3 in doppio cieco: abaloparatide 80 µg al giorno vs placebo (e teriparatide 20 µg in aperto) per 18 mesi in donne in postmenopausa a rischio di frattura; endpoint primario le nuove fratture vertebrali. I risultati numerici non sono riportati in questa scheda: da verificare nella fonte.",
+      "sicurezza": "Non riportata nell'estratto letto: da verificare con la scheda tecnica.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "27533157",
+          "titolo": "Abaloparatide vs placebo on new vertebral fractures, ACTIVE RCT (JAMA)",
+          "anno": "2016"
+        }
+      ],
+      "gruppo_alternative": "terapia farmacologica di base per l'osteoporosi: una sola scelta dallo specialista (opzioni equivalenti o in sequenza, non da sommare)",
+      "dosi_documentate": [
+        {
+          "testo": "80 µg al giorno per via sottocutanea, per 18 mesi",
+          "popolazione": "donne in postmenopausa con T-score ≤ −2,5 e fratture (RCT ACTIVE)",
+          "fonti": [
+            "27533157"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Ranelato di stronzio",
+      "classe": "Sale di stronzio",
+      "livello": "A",
+      "meccanismo": "Meccanismo non riportato negli estratti letti: da verificare nella fonte.",
+      "sintesi": "Efficacia antifratturativa dimostrata; dagli RCT emerge una maggiore incidenza di infarto miocardico non aggiudicato (1,7% vs 1,1%; OR 1,6) e di tromboembolia venosa, ma non nella pratica reale. È controindicato in ipertensione non controllata e in cardiopatia ischemica, arteriopatia periferica o malattia cerebrovascolare; resta un'opzione per l'osteoporosi grave senza queste condizioni.",
+      "sicurezza": "Rischio tromboembolico e cardiaco: controindicato nei pazienti con malattie cardiovascolari (vedi fonti).",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "25020233",
+          "titolo": "Cardiac concerns associated with strontium ranelate (Expert Opin Drug Saf)",
+          "anno": "2014"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "33565045",
+          "titolo": "Cardiovascular safety of calcium, magnesium and strontium (Aging Clin Exp Res)",
+          "anno": "2021"
+        }
+      ],
+      "gruppo_alternative": "terapia farmacologica di base per l'osteoporosi: una sola scelta dallo specialista (opzioni equivalenti o in sequenza, non da sommare)"
+    },
+    {
+      "nome": "Calcio e vitamina D",
+      "classe": "Nutriente / integratore",
+      "livello": "A",
+      "meccanismo": "Garantiscono i substrati della mineralizzazione ossea; la vitamina D favorisce l'assorbimento del calcio.",
+      "sintesi": "Risultati discordanti sulle fratture. Meta-analisi NOF 2016: calcio+vitamina D −15% fratture totali, −30% fratture d'anca. Meta-analisi del BMJ 2026 (69 trial, 153.902 persone, per lo più non ad alto rischio): effetto nullo o trascurabile per calcio, vitamina D o combinazione. JAMA 2017: nessuna associazione con le fratture negli anziani in comunità. JAMA Netw Open 2019: combinazione calcio+vitamina D −6% fratture totali e −16% fratture d'anca; vitamina D da sola nessun effetto. Nel 2024 una meta-analisi segnala possibile aumento di fratture d'anca nelle donne con vitamina D intermittente ad alte dosi. La linea guida Endocrine Society raccomanda comunque interventi nutrizionali e sullo stile di vita insieme ai farmaci.",
+      "sicurezza": "Calcio: effetti gastrointestinali e piccolo aumento del rischio di calcoli renali; il legame con eventi cardiovascolari non è convincente (revisione 2021). Vitamina D ad alte dosi intermittenti: vedi segnale sulle fratture d'anca nelle donne (meta-analisi 2024).",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "42161415",
+          "titolo": "Calcium, vitamin D, or combined supplementation to prevent fractures and falls: meta-analysis (BMJ)",
+          "anno": "2026"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "26510847",
+          "titolo": "Calcium plus vitamin D and fracture risk: meta-analysis (Osteoporos Int)",
+          "anno": "2016"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "29279934",
+          "titolo": "Calcium or vitamin D supplementation and fractures in older adults: meta-analysis (JAMA)",
+          "anno": "2017"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "31860103",
+          "titolo": "Vitamin D and calcium for fracture prevention: meta-analysis (JAMA Netw Open)",
+          "anno": "2019"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "38997531",
+          "titolo": "Vitamin D supplementation and fractures in the elderly: meta-analysis (J Gen Intern Med)",
+          "anno": "2024"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "33237064",
+          "titolo": "Calcium plus vitamin D on osteoporosis in postmenopausal women: meta-analysis (Food Funct)",
+          "anno": "2020"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "30907953",
+          "titolo": "Endocrine Society guideline: pharmacological management of osteoporosis in postmenopausal women (J Clin Endocrinol Metab)",
+          "anno": "2019"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "33565045",
+          "titolo": "Cardiovascular safety of calcium, magnesium and strontium (Aging Clin Exp Res)",
+          "anno": "2021"
+        }
+      ],
+      "escludi_proposte": "supporto nutrizionale con benefici sulle fratture discordanti: non è una terapia di base",
+      "dosi_documentate": [
+        {
+          "testo": "calcio 1000–1200 mg al giorno con vitamina D 400–800 UI al giorno",
+          "popolazione": "adulti in 6 RCT di grandi dimensioni (meta-analisi: −6% fratture totali, −16% fratture d'anca)",
+          "fonti": [
+            "31860103"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Esercizio fisico di carico e di resistenza",
+      "classe": "Intervento non farmacologico",
+      "livello": "A",
+      "meccanismo": "Il carico meccanico stimola l'osso (non spiegato in dettaglio nelle fonti citate).",
+      "sintesi": "Meta-analisi 2023 (80 studi, 5581 donne in postmenopausa, ≥ 6 mesi): effetto positivo sulla DMO (SMD 0,29 colonna lombare, 0,27 collo femorale, 0,41 anca totale), senza differenze significative tra donne con osteopenia/osteoporosi e con DMO normale né tra programmi supervisionati e non. Tutti i tipi (carico, resistenza, misti) aumentano la DMO. La combinazione con calcio e vitamina D ha dato incrementi maggiori della sola integrazione (meta-analisi 2025); il programma va personalizzato.",
+      "sicurezza": "Il rischio di frattura durante l'esercizio non è quantificato negli estratti letti: programma da concordare con il medico.",
+      "interazioni": "Non documentate nelle fonti citate qui.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "36749350",
+          "titolo": "Exercise training and bone density in postmenopausal women: meta-analysis (Osteoporos Int)",
+          "anno": "2023"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "32785775",
+          "titolo": "Types of exercise and bone density in postmenopausal women: meta-analysis (Calcif Tissue Int)",
+          "anno": "2020"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "41470812",
+          "titolo": "Exercise plus calcium/vitamin D on bone density in postmenopausal women: meta-analysis (Nutrients)",
+          "anno": "2025"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "30907953",
+          "titolo": "Endocrine Society guideline: pharmacological management of osteoporosis in postmenopausal women (J Clin Endocrinol Metab)",
+          "anno": "2019"
+        }
+      ],
+      "escludi_proposte": "intervento non farmacologico: non è un composto"
+    },
+    {
+      "nome": "Vitamina K2 (menachinone)",
+      "classe": "Vitamina (cofattore della carbossilazione dell'osteocalcina)",
+      "livello": "B",
+      "meccanismo": "Cofattore della γ-carbossilazione dell'osteocalcina, che si lega all'idrossiapatite; la K2 riduce l'osteocalcina non carbossilata.",
+      "sintesi": "Meta-analisi di RCT (16 studi, 6425 persone): miglioramento della DMO lombare e riduzione dell'osteocalcina non carbossilata; sulle fratture nessuna differenza nel totale (RR 0,96), riduzione (RR 0,43) solo dopo aver escluso uno studio eterogeneo. Meta-analisi 2022 (9 RCT, 6853 persone): aumento della DMO lombare (+2,17%) e dell'avambraccio. Evidenza incoerente: serve conferma con trial ampi.",
+      "sicurezza": "Reazioni avverse più frequenti nel gruppo K2 in due meta-analisi (RR 1,33 significativo; RR 1,22 non significativo), senza eventi gravi correlati; in un'altra meta-analisi nessuna differenza (RR 1,03).",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista (in particolare con farmaci che agiscono sulla vitamina K).",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "36033779",
+          "titolo": "Vitamin K2 in postmenopausal osteoporosis: meta-analysis of RCTs (Front Public Health)",
+          "anno": "2022"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "35711002",
+          "titolo": "Vitamin K2 for postmenopausal osteoporosis at long-term follow-up: meta-analysis (J Bone Miner Metab)",
+          "anno": "2022"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "25516361",
+          "titolo": "Vitamin K2 for postmenopausal osteoporosis: meta-analysis of RCTs (Osteoporos Int)",
+          "anno": "2015"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "40949733",
+          "titolo": "Dietary supplements on bone turnover markers after menopause: network meta-analysis (PeerJ)",
+          "anno": "2025"
+        }
+      ]
+    },
+    {
+      "nome": "Isoflavoni (genisteina) e ipriflavone",
+      "classe": "Fitoestrogeni",
+      "livello": "B",
+      "meccanismo": "Struttura simile al 17β-estradiolo: effetto estrogeno-simile su osso in carenza estrogenica.",
+      "sintesi": "Meta-analisi di 63 RCT: DMO migliorata a colonna lombare (+21 mg/cm²), collo femorale (+29 mg/cm²) e radio distale; effetti legati a genisteina e ipriflavone. Una meta-analisi del 2024 (63 RCT) trova benefici soprattutto con genisteina in dosi di almeno 50 mg/die per almeno 12 mesi. Una meta-analisi del 2010 su donne occidentali non trova effetto delle miscele di isoflavoni. Endpoint: DMO, non fratture.",
+      "sicurezza": "Interventi generalmente sicuri e ben tollerati nelle meta-analisi (2020). Sicurezza a lungo termine e sulle fratture non dimostrate nelle fonti citate.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista (effetto estrogeno-simile).",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "32524173",
+          "titolo": "Isoflavone interventions and bone density in postmenopausal women: meta-analysis (Osteoporos Int)",
+          "anno": "2020"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "37875614",
+          "titolo": "Isoflavone intervention and bone density in postmenopausal women: meta-analysis (Osteoporos Int)",
+          "anno": "2024"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "20673147",
+          "titolo": "Soy isoflavones and bone density in Western women: meta-analysis (J Womens Health)",
+          "anno": "2010"
+        }
+      ],
+      "dosi_documentate": [
+        {
+          "testo": "genisteina 54 mg al giorno; ipriflavone 600 mg al giorno",
+          "popolazione": "donne in postmenopausa in RCT (effetto sulla DMO, non sulle fratture)",
+          "fonti": [
+            "32524173"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Equolo con resveratrolo (soia fermentata)",
+      "classe": "Fitoestrogeno + polifenolo",
+      "livello": "B",
+      "meccanismo": "Equolo e resveratrolo hanno effetto sui marcatori del turnover osseo nella carenza di estrogeni (meccanismo non approfondito negli estratti).",
+      "sintesi": "RCT su 60 donne in postmenopausa sane per 12 mesi: miglioramento di deossipiridinolina, osteocalcina e fosfatasi alcalina ossea rispetto a placebo (p < 0,0001); TRACP-5b non modificato. Studio piccolo; endpoint sui marcatori.",
+      "sicurezza": "Non riportata nell'estratto letto: da verificare.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "37569440",
+          "titolo": "Equol and resveratrol improve bone turnover biomarkers in postmenopausal women, RCT (Int J Mol Sci)",
+          "anno": "2023"
+        }
+      ],
+      "dosi_documentate": [
+        {
+          "testo": "200 mg di soia fermentata contenente 10 mg di equolo e 25 mg di resveratrolo, per 12 mesi",
+          "popolazione": "60 donne in postmenopausa sane (RCT)",
+          "fonti": [
+            "37569440"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Formule di medicina tradizionale cinese (non specifiche)",
+      "classe": "Fitoterapia tradizionale",
+      "livello": "B",
+      "meccanismo": "Non definito: le formule sono varie.",
+      "sintesi": "Meta-analisi 2026 (99 RCT): efficacia clinica RR 1,22, riduzione del dolore e aumento della DMO lombare (SMD 0,74) e femorale (SMD 0,60); eterogeneità molto alta e qualità metodologica moderata. Composizione delle formule non uniforme.",
+      "sicurezza": "Non riportata negli estratti letti: da verificare.",
+      "interazioni": "Non documentate nelle fonti citate qui: da verificare.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "42675712",
+          "titolo": "Evidence mapping and meta-analysis of traditional Chinese medicine for postmenopausal osteoporosis (Medicine)",
+          "anno": "2026"
+        }
+      ],
+      "escludi_proposte": "formule non specifiche: composizione non definita nelle fonti"
+    },
+    {
+      "nome": "Naringina (da Rhizoma Drynariae)",
+      "classe": "Flavonoide",
+      "livello": "C",
+      "meccanismo": "Nel modello cellulare e nel topo ovariectomizzato agisce sul recettore ERα, aumentando BMP2 e RUNX2 e la differenziazione osteogenica delle cellule staminali mesenchimali.",
+      "sintesi": "Nanovescicole derivate da Rhizoma Drynariae mostrano targeting dell'osso ed efficacia anti-osteoporosi nel topo ovariectomizzato; la naringina è il componente attivo identificato. Dato preclinico.",
+      "sicurezza": "Non documentata nelle fonti citate: nessun dato clinico.",
+      "interazioni": "Non documentate nelle fonti citate qui.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "38799625",
+          "titolo": "Rhizoma Drynariae-derived nanovesicles, naringin and ERα signaling, ovariectomized mice (Acta Pharm Sin B)",
+          "anno": "2024"
+        }
+      ]
+    },
+    {
+      "nome": "Estratti di Eucommia, Cuscuta e Drynaria",
+      "classe": "Fitoterapia tradizionale (preclinico)",
+      "livello": "C",
+      "meccanismo": "Nel ratto con osteoporosi da glucocorticoidi riducono RANKL e CTX e aumentano OPG; inibiscono la differenziazione osteoclastica (via PI3K/Akt) e aumentano Wnt1 e Runx2.",
+      "sintesi": "La combinazione è usata nei decotti tradizionali cinesi; nello studio su ratti con osteoporosi indotta da glucocorticoidi migliora densità, struttura e funzione biomeccanica dell'osso. Dato preclinico.",
+      "sicurezza": "Non documentata nelle fonti citate: nessun dato clinico.",
+      "interazioni": "Non documentate nelle fonti citate qui.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "35185535",
+          "titolo": "Eucommia, Cuscuta and Drynaria extracts in glucocorticoid-induced osteoporosis, rats (Front Pharmacol)",
+          "anno": "2022"
+        }
+      ]
+    }
+  ],
+  "associazioni": [
+    {
+      "composti": [
+        "Un farmaco di base (antiriassorbitivo o anabolico)",
+        "Calcio e vitamina D",
+        "Esercizio fisico"
+      ],
+      "razionale": "La linea guida Endocrine Society indica interventi nutrizionali, stile di vita e prevenzione delle cadute insieme a ogni regime farmacologico.",
+      "livello": "A",
+      "avvertenze": "I farmaci di base (alendronato, zoledronato, denosumab, romosozumab, teriparatide, abaloparatide) sono alternative o sequenze scelte dallo specialista, non da sommare. Scelta e durata spettano al medico.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "30907953",
+          "titolo": "Endocrine Society guideline: pharmacological management of osteoporosis in postmenopausal women (J Clin Endocrinol Metab)",
+          "anno": "2019"
+        }
+      ]
+    },
+    {
+      "composti": [
+        "Romosozumab o teriparatide (anabolico)",
+        "Antiriassorbitivo successivo (alendronato o denosumab)"
+      ],
+      "razionale": "Nei trial FRAME e ARCH l'anabolico era seguito da antiriassorbitivo; nello studio DATA-Switch il passaggio tra denosumab e teriparatide è stato studiato in sequenza.",
+      "livello": "A",
+      "avvertenze": "Romosozumab: valutare il rischio cardiovascolare. Teriparatide: alla sospensione la DMO scende rapidamente.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "27641143",
+          "titolo": "Romosozumab in postmenopausal women with osteoporosis, FRAME RCT (N Engl J Med)",
+          "anno": "2016"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "28892457",
+          "titolo": "Romosozumab or alendronate for fracture prevention, ARCH RCT (N Engl J Med)",
+          "anno": "2017"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "26144908",
+          "titolo": "Denosumab and teriparatide transitions, DATA-Switch (Lancet)",
+          "anno": "2015"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "32068863",
+          "titolo": "Endocrine Society guideline update: romosozumab (J Clin Endocrinol Metab)",
+          "anno": "2020"
+        }
+      ]
+    },
+    {
+      "composti": [
+        "Denosumab",
+        "Bisfosfonato di passaggio dopo la sospensione"
+      ],
+      "razionale": "La sospensione di denosumab causa un effetto rimbalzo; una terapia di passaggio (bisfosfonato) e il controllo del CTX sono il cardine della gestione.",
+      "livello": "B",
+      "avvertenze": "Revisione narrativa 2026, non trial randomizzato: seguire le indicazioni dello specialista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "40885300",
+          "titolo": "Strategies for denosumab discontinuation in postmenopausal osteoporosis (review)",
+          "anno": "2026"
+        }
+      ]
+    },
+    {
+      "composti": [
+        "Esercizio fisico",
+        "Calcio e vitamina D"
+      ],
+      "razionale": "La combinazione ha aumentato la DMO più dell'integrazione sola (meta-analisi 2025): massimo beneficio con vibrazione di tutto il corpo e attività mente-corpo, e interventi più brevi.",
+      "livello": "B",
+      "avvertenze": "Effetto su DMO, non dimostrato sulle fratture.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "41470812",
+          "titolo": "Exercise plus calcium/vitamin D on bone density in postmenopausal women: meta-analysis (Nutrients)",
+          "anno": "2025"
+        }
+      ]
+    }
+  ],
+  "tradizione": [
+    {
+      "tradizione": "Medicina tradizionale cinese (uso storico e studio preclinico)",
+      "rimedio": "Decotto con Eucommia, Cuscuta e Drynaria",
+      "uso": "Combinazione usata in Cina nei decotti per l'osteoporosi. Nello studio sul ratto (osteoporosi da glucocorticoidi) migliora densità e struttura ossea. Dato PRECLINICO: non è una terapia validata per l'uomo.",
+      "livello": "D",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "35185535",
+          "titolo": "Eucommia, Cuscuta and Drynaria extracts in glucocorticoid-induced osteoporosis, rats (Front Pharmacol)",
+          "anno": "2022"
+        }
+      ]
+    },
+    {
+      "tradizione": "Medicina tradizionale cinese (esercizi)",
+      "rimedio": "Esercizi tradizionali cinesi (es. Baduanjin)",
+      "uso": "Meta-analisi su 16 RCT (1288 pazienti): rispetto al trattamento convenzionale da solo migliorano DMO, dolore, equilibrio e qualità di vita; eterogeneità elevata, interpretare con cautela.",
+      "livello": "B",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "39578911",
+          "titolo": "Traditional Chinese exercise on postmenopausal osteoporosis: meta-analysis (J Orthop Surg Res)",
+          "anno": "2024"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "41470812",
+          "titolo": "Exercise plus calcium/vitamin D on bone density in postmenopausal women: meta-analysis (Nutrients)",
+          "anno": "2025"
+        }
+      ]
+    },
+    {
+      "tradizione": "Trattato storico",
+      "rimedio": "Concezione di Albright (1940–1941) dell'osteoporosi postmenopausale",
+      "uso": "Il termine 'osteoporosi postmenopausale' fu creato nel 1940/1941 da Albright e collaboratori, che ipotizzarono la carenza estrogenica come causa. Non è un rimedio ma la base storica della terapia sostitutiva. Il testo originale non è stato letto qui: da verificare.",
+      "livello": "D",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "19484205",
+          "titolo": "Pathophysiology of osteoporosis (Wien Med Wochenschr)",
+          "anno": "2009"
+        },
+        {
+          "tipo": "PMID",
+          "rif": "3051742",
+          "titolo": "What is appropriate in postmenopausal osteoporosis? (Z Gesamte Inn Med)",
+          "anno": "1988"
+        }
+      ]
+    }
+  ],
+  "trial": [
+    {
+      "nct": "NCT07062978",
+      "titolo": "A Comparative Study to Valuating the Efficacy and Safety of QL1206 and Prolia®",
+      "stato": "In reclutamento",
+      "fase": "Fase 3",
+      "intervento": "QL1206 vs Prolia® (denosumab)",
+      "url": "https://clinicaltrials.gov/study/NCT07062978"
+    }
+  ],
+  "lacune": "Embase non è accessibile (a pagamento). Ricerca PubMed per omeopatia e osteoporosi: nessuna fonte pertinente trovata; non è stata inserita alcuna voce omeopatica. Non sono state cercate in questa scheda: terapia ormonale sostitutiva, raloxifene/bazedoxifene, calcitonina, osteoporosi maschile e da glucocorticoidi (solo uno studio preclinico), complicanze dei bisfosfonati (osteonecrosi, fratture atipiche). Testi storici (Albright 1941) non letti alla fonte. Il registro dei trial è stato interrogato una sola volta (fase 3, in reclutamento): trovato un solo studio. Abaloparatide: risultati numerici non letti. Le dosi indicate provengono dai trial citati: non sono raccomandazioni.",
+  "avvisi": "Strumento di studio, non prescrizione. La terapia dell'osteoporosi va decisa con il medico sulla base del rischio di frattura. Non iniziare, sospendere o associare farmaci o integratori di propria iniziativa (la sospensione di denosumab, in particolare, può causare perdita ossea rapida).",
+  "conclusione": {
+    "stato": "IPOTESI DI RICERCA NON VALIDATA – non è una terapia, non è per uso umano né per allestimento individuale.",
+    "nome": "GAL-OP1 (nome provvisorio)",
+    "idea": "Un candidato che affianchi a un'ancora clinica già approvata (anticorpo anti-RANKL o anti-sclerostina) uno o più prodotti naturali a meccanismo complementare e osteogenico, per verificare in modelli di osteoporosi da carenza estrogenica se la combinazione conserva la massa ossea con un effetto additivo e con effetti di rimbalzo minori. Va testato accanto alla terapia standard, non al suo posto.",
+    "formula_concettuale": "[ANCORA CLINICA: anticorpo anti-RANKL (denosumab) o anti-sclerostina (romosozumab)] + [CANDIDATO NATURALE OSTEOGENICO: naringina (da Rhizoma Drynariae), segnale ERα/BMP2/RUNX2] + [SUPPORTO DI MINERALIZZAZIONE: vitamina K2] + [OPZIONE FITOESTROGENICA da valutare: genisteina o equolo con resveratrolo]",
+    "avviso_formula": "Formula concettuale per la progettazione di studi di laboratorio: nessuna dose, nessun rapporto, nessun metodo di preparazione. Non adatta a persone o animali senza protocolli approvati.",
+    "componenti": [
+      {
+        "ruolo": "Ancora clinica",
+        "scelta": "Denosumab oppure romosozumab (non entrambi)",
+        "razionale": "Sono i farmaci con trial controllati su fratture (FREEDOM, FRAME, ARCH); servono da riferimento positivo per misurare il contributo del candidato naturale.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "19671655",
+            "titolo": "Denosumab for prevention of fractures in postmenopausal women, FREEDOM RCT (N Engl J Med)",
+            "anno": "2009"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "27641143",
+            "titolo": "Romosozumab in postmenopausal women with osteoporosis, FRAME RCT (N Engl J Med)",
+            "anno": "2016"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "28892457",
+            "titolo": "Romosozumab or alendronate for fracture prevention, ARCH RCT (N Engl J Med)",
+            "anno": "2017"
+          }
+        ]
+      },
+      {
+        "ruolo": "Candidato osteogenico naturale",
+        "scelta": "Naringina",
+        "razionale": "Nelle cellule staminali umane e nel topo ovariectomizzato agisce via ERα aumentando BMP2 e RUNX2; dato solo preclinico.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "38799625",
+            "titolo": "Rhizoma Drynariae-derived nanovesicles, naringin and ERα signaling, ovariectomized mice (Acta Pharm Sin B)",
+            "anno": "2024"
+          }
+        ]
+      },
+      {
+        "ruolo": "Supporto alla mineralizzazione",
+        "scelta": "Vitamina K2",
+        "razionale": "Cofattore della carbossilazione dell'osteocalcina; meta-analisi di RCT mostrano DMO lombare più alta, con evidenza sulle fratture incoerente.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "36033779",
+            "titolo": "Vitamin K2 in postmenopausal osteoporosis: meta-analysis of RCTs (Front Public Health)",
+            "anno": "2022"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "35711002",
+            "titolo": "Vitamin K2 for postmenopausal osteoporosis at long-term follow-up: meta-analysis (J Bone Miner Metab)",
+            "anno": "2022"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "25516361",
+            "titolo": "Vitamin K2 for postmenopausal osteoporosis: meta-analysis of RCTs (Osteoporos Int)",
+            "anno": "2015"
+          }
+        ]
+      },
+      {
+        "ruolo": "Opzione fitoestrogenica da vagliare",
+        "scelta": "Genisteina oppure equolo con resveratrolo",
+        "razionale": "Meta-analisi di RCT sulla DMO; effetto sui marcatori di turnover nell'RCT con equolo e resveratrolo; risultati discordanti tra le meta-analisi.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "32524173",
+            "titolo": "Isoflavone interventions and bone density in postmenopausal women: meta-analysis (Osteoporos Int)",
+            "anno": "2020"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "37875614",
+            "titolo": "Isoflavone intervention and bone density in postmenopausal women: meta-analysis (Osteoporos Int)",
+            "anno": "2024"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "20673147",
+            "titolo": "Soy isoflavones and bone density in Western women: meta-analysis (J Womens Health)",
+            "anno": "2010"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "37569440",
+            "titolo": "Equol and resveratrol improve bone turnover biomarkers in postmenopausal women, RCT (Int J Mol Sci)",
+            "anno": "2023"
+          }
+        ]
+      }
+    ],
+    "prodotti_naturali": [
+      {
+        "nome": "Naringina (Rhizoma Drynariae)",
+        "ruolo": "Candidato osteogenico",
+        "perche": "Azione ERα/BMP2/RUNX2 su cellule staminali osteogeniche; targeting dell'osso nel topo ovariectomizzato.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "38799625",
+            "titolo": "Rhizoma Drynariae-derived nanovesicles, naringin and ERα signaling, ovariectomized mice (Acta Pharm Sin B)",
+            "anno": "2024"
+          }
+        ]
+      },
+      {
+        "nome": "Estratto Eucommia + Cuscuta + Drynaria",
+        "ruolo": "Candidato antiosteoclasto e osteogenico",
+        "perche": "Nel ratto: riduzione di RANKL e CTX, aumento di OPG, Wnt1 e Runx2; usato nei decotti tradizionali.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "35185535",
+            "titolo": "Eucommia, Cuscuta and Drynaria extracts in glucocorticoid-induced osteoporosis, rats (Front Pharmacol)",
+            "anno": "2022"
+          }
+        ]
+      },
+      {
+        "nome": "Vitamina K2 (menachinone)",
+        "ruolo": "Cofattore di mineralizzazione",
+        "perche": "Riduce l'osteocalcina non carbossilata; effetto sulla DMO lombare in meta-analisi.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "36033779",
+            "titolo": "Vitamin K2 in postmenopausal osteoporosis: meta-analysis of RCTs (Front Public Health)",
+            "anno": "2022"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "35711002",
+            "titolo": "Vitamin K2 for postmenopausal osteoporosis at long-term follow-up: meta-analysis (J Bone Miner Metab)",
+            "anno": "2022"
+          }
+        ]
+      },
+      {
+        "nome": "Genisteina / equolo + resveratrolo",
+        "ruolo": "Fitoestrogeni",
+        "perche": "DMO e marcatori di turnover migliorati in RCT; evidenza incoerente.",
+        "fonti": [
+          {
+            "tipo": "PMID",
+            "rif": "32524173",
+            "titolo": "Isoflavone interventions and bone density in postmenopausal women: meta-analysis (Osteoporos Int)",
+            "anno": "2020"
+          },
+          {
+            "tipo": "PMID",
+            "rif": "37569440",
+            "titolo": "Equol and resveratrol improve bone turnover biomarkers in postmenopausal women, RCT (Int J Mol Sci)",
+            "anno": "2023"
+          }
+        ]
+      }
+    ],
+    "piano_test": [
+      {
+        "fase": "1. Revisione sistematica e prioritizzazione",
+        "attivita": "Completare la ricerca su terapia ormonale, raloxifene, calcitonina, osteoporosi da glucocorticoidi e complicanze dei bisfosfonati; leggere i testi originali; estrarre dosi studiate solo dalle fonti.",
+        "criterio": "Tutte le fonti verificate; lacune chiuse o dichiarate."
+      },
+      {
+        "fase": "2. In vitro",
+        "attivita": "Colture di cellule staminali mesenchimali umane e di precursori osteoclastici: osteogenesi (BMP2, RUNX2, ERα) e osteoclastogenesi (RANKL/OPG), con e senza ancora clinica.",
+        "criterio": "Effetto additivo o sinergico rispetto ai singoli componenti; assenza di citotossicità."
+      },
+      {
+        "fase": "3. Modello animale",
+        "attivita": "Topo o ratto ovariectomizzato (carenza estrogenica) e, per un secondo modello, ratto con osteoporosi da glucocorticoidi: microtomografia, biomeccanica, marcatori ossei.",
+        "criterio": "Miglioramento di volume e resistenza dell'osso rispetto alla sola ancora clinica; confronto con la sospensione (rimbalzo)."
+      },
+      {
+        "fase": "4. Sicurezza e interazioni",
+        "attivita": "Tossicità, interazioni con farmaci anticoagulanti (vitamina K), cardiovascolari e ormonali; effetti estrogeno-simili dei fitoestrogeni sui tessuti sensibili.",
+        "criterio": "Nessun segnale di sicurezza non gestibile."
+      },
+      {
+        "fase": "5. Decisione di avanzamento",
+        "attivita": "Valutazione con esperti clinici, comitato etico e autorità regolatorie.",
+        "criterio": "Solo se i criteri precedenti sono soddisfatti si può progettare uno studio clinico."
+      }
+    ],
+    "criteri_stop": "Fermarsi se: manca sinergia o additività rispetto alla sola ancora clinica; compaiono segnali di tossicità o di interazione; gli effetti estrogeno-simili non sono controllabili; la fonte di un dato risulta non verificabile.",
+    "rischi": [
+      "Romosozumab: avvertenza per eventi cardiovascolari gravi (Endocrine Society 2020).",
+      "Denosumab: effetto rimbalzo alla sospensione, con perdita ossea rapida e fratture vertebrali multiple.",
+      "Ranelato di stronzio: rischio tromboembolico e cardiaco.",
+      "Vitamina K2: reazioni avverse più frequenti in due meta-analisi; possibili interazioni con farmaci che agiscono sulla vitamina K da verificare.",
+      "Vitamina D ad alte dosi intermittenti: possibile aumento di fratture d'anca nelle donne (meta-analisi 2024).",
+      "I fitoestrogeni agiscono come estrogeni: sicurezza a lungo termine non dimostrata nelle fonti citate.",
+      "I dati su naringina e sugli estratti vegetali sono solo preclinici: l'efficacia nell'uomo non è dimostrata."
+    ],
+    "prossimi_passi": "Chiudere le lacune della fase 1 e scegliere con Roberto se avviare un dossier di studio nel Laboratorio."
+  }
+}

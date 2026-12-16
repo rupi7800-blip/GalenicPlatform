@@ -1,1 +1,6 @@
-{"patologie": ["carcinoma-mammario-metastasi-ossee"]}
+{
+  "patologie": [
+    "carcinoma-mammario-metastasi-ossee",
+    "osteoporosi"
+  ]
+}

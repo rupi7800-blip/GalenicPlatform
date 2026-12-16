@@ -28,7 +28,7 @@ const porta = process.argv[2] || '8765';
   const md = require('fs').readFileSync(await d.path(), 'utf8');
   assert.ok(md.includes('IPOTESI DI RICERCA NON VALIDATA') && md.includes('NON COMPLETATO') && md.includes('[x] Fonti')); ok('dossier scaricato con avviso e controlli');
 
-  await pg.click('#vie button[data-vista=patologie]'); await pg.fill('#q', ''); await pg.waitForTimeout(200); await pg.click('text=Apri');
+  await pg.click('#vie button[data-vista=patologie]'); await pg.fill('#q', ''); await pg.waitForTimeout(200); await pg.locator('button:has-text("Apri")').first().click();
   await pg.click('details.sez > summary:has-text("Composti")');
   await pg.locator('button:has-text("＋ Laboratorio")').first().click(); await pg.waitForTimeout(200);
   t = await pg.innerText('#app'); assert.ok(t.includes('Ingredienti (2)')); ok('composto di una patologia aggiunto al laboratorio');
