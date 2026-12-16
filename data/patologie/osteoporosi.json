@@ -266,7 +266,7 @@
       "classe": "Analogo del PTH (anabolico)",
       "livello": "A",
       "meccanismo": "Somministrato a dosi giornaliere intermittenti stimola la formazione ossea.",
-      "sintesi": "RCT su 1637 donne con fratture vertebrali pregresse (follow-up mediano 21 mesi): nuove fratture vertebrali 14% con placebo vs 5% (20 µg) e 4% (40 µg); fratture non vertebrali 6% vs 3%. Aumento della DMO lombare di 9 e 13 punti percentuali sopra il placebo. Nello studio DATA l'associazione con denosumab ha aumentato la DMO più di ciascun farmaco da solo; alla sospensione la DMO scende rapidamente.",
+      "sintesi": "RCT su 1637 donne con fratture vertebrali pregresse (follow-up mediano 21 mesi): nuove fratture vertebrali 14% con placebo vs 5% (20 µg) e 4% (40 µg); fratture non vertebrali 6% vs 3%. Aumento della DMO lombare di 9 e 13 punti percentuali sopra il placebo. Secondo l'introduzione dello studio DATA-Switch, nel precedente studio DATA l'associazione con denosumab aveva aumentato la DMO più di ciascun farmaco da solo; alla sospensione di teriparatide e denosumab la DMO scende rapidamente.",
       "sicurezza": "Effetti collaterali minori nel trial (occasionali nausea e cefalea). Altri rischi: vedi scheda tecnica.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
@@ -305,8 +305,8 @@
       "classe": "Analogo del PTHrP (anabolico)",
       "livello": "A",
       "meccanismo": "Attiva selettivamente il recettore di tipo 1 dell'ormone paratiroideo.",
-      "sintesi": "Studio ACTIVE di fase 3 in doppio cieco: abaloparatide 80 µg al giorno vs placebo (e teriparatide 20 µg in aperto) per 18 mesi in donne in postmenopausa a rischio di frattura; endpoint primario le nuove fratture vertebrali. I risultati numerici non sono riportati in questa scheda: da verificare nella fonte.",
-      "sicurezza": "Non riportata nell'estratto letto: da verificare con la scheda tecnica.",
+      "sintesi": "Studio ACTIVE di fase 3 in doppio cieco: abaloparatide 80 µg al giorno vs placebo (e teriparatide 20 µg in aperto) per 18 mesi in donne in postmenopausa a rischio di frattura; endpoint primario le nuove fratture vertebrali. Risultati numerici non riportati nelle fonti citate: da verificare.",
+      "sicurezza": "Non riportata nelle fonti citate: da verificare con la scheda tecnica.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
         {
@@ -330,10 +330,10 @@
     {
       "nome": "Ranelato di stronzio",
       "classe": "Sale di stronzio",
-      "livello": "A",
-      "meccanismo": "Meccanismo non riportato negli estratti letti: da verificare nella fonte.",
-      "sintesi": "Efficacia antifratturativa dimostrata; dagli RCT emerge una maggiore incidenza di infarto miocardico non aggiudicato (1,7% vs 1,1%; OR 1,6) e di tromboembolia venosa, ma non nella pratica reale. È controindicato in ipertensione non controllata e in cardiopatia ischemica, arteriopatia periferica o malattia cerebrovascolare; resta un'opzione per l'osteoporosi grave senza queste condizioni.",
-      "sicurezza": "Rischio tromboembolico e cardiaco: controindicato nei pazienti con malattie cardiovascolari (vedi fonti).",
+      "livello": "B",
+      "meccanismo": "Meccanismo non riportato nelle fonti citate: da verificare nella fonte.",
+      "sintesi": "Secondo la revisione del 2014 (Reginster) il farmaco riduce il rischio di fratture vertebrali e non vertebrali; i dati degli RCT indicano una maggiore incidenza di infarto miocardico non aggiudicato (1,7% vs 1,1%; OR 1,6) e di tromboembolia venosa, non osservata in tre studi osservazionali di pratica reale. Da qui la nuova controindicazione in ipertensione non controllata e in cardiopatia ischemica, arteriopatia periferica o malattia cerebrovascolare (EMA, riportata nella revisione). Resta un'opzione per l'osteoporosi grave senza queste condizioni. Livello B: le fonti sono revisioni di dati di RCT, non i trial originali.",
+      "sicurezza": "Rischio tromboembolico e cardiaco; controindicato nei pazienti con le malattie cardiovascolari indicate (revisioni 2014 e 2021).",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
         {
@@ -413,7 +413,7 @@
       "dosi_documentate": [
         {
           "testo": "calcio 1000–1200 mg al giorno con vitamina D 400–800 UI al giorno",
-          "popolazione": "adulti in 6 RCT di grandi dimensioni (meta-analisi: −6% fratture totali, −16% fratture d'anca)",
+          "popolazione": "adulti in una meta-analisi di 6 RCT (49.282 partecipanti): −6% fratture totali, −16% fratture d'anca",
           "fonti": [
             "31860103"
           ]
@@ -423,10 +423,10 @@
     {
       "nome": "Esercizio fisico di carico e di resistenza",
       "classe": "Intervento non farmacologico",
-      "livello": "A",
+      "livello": "B",
       "meccanismo": "Il carico meccanico stimola l'osso (non spiegato in dettaglio nelle fonti citate).",
-      "sintesi": "Meta-analisi 2023 (80 studi, 5581 donne in postmenopausa, ≥ 6 mesi): effetto positivo sulla DMO (SMD 0,29 colonna lombare, 0,27 collo femorale, 0,41 anca totale), senza differenze significative tra donne con osteopenia/osteoporosi e con DMO normale né tra programmi supervisionati e non. Tutti i tipi (carico, resistenza, misti) aumentano la DMO. La combinazione con calcio e vitamina D ha dato incrementi maggiori della sola integrazione (meta-analisi 2025); il programma va personalizzato.",
-      "sicurezza": "Il rischio di frattura durante l'esercizio non è quantificato negli estratti letti: programma da concordare con il medico.",
+      "sintesi": "Meta-analisi 2023 (80 studi, 5581 donne in postmenopausa, ≥ 6 mesi): effetto positivo sulla DMO (SMD 0,29 colonna lombare, 0,27 collo femorale, 0,41 anca totale), senza differenze significative tra donne con osteopenia/osteoporosi e con DMO normale né tra programmi supervisionati e non. Tutti i tipi (carico, resistenza, misti) aumentano la DMO. La combinazione con calcio e vitamina D ha dato incrementi maggiori della sola integrazione (meta-analisi 2025); il programma va personalizzato. Livello B: l'endpoint è la DMO, non le fratture.",
+      "sicurezza": "Il rischio di frattura durante l'esercizio non è quantificato nelle fonti citate: programma da concordare con il medico.",
       "interazioni": "Non documentate nelle fonti citate qui.",
       "fonti": [
         {
@@ -461,7 +461,7 @@
       "classe": "Vitamina (cofattore della carbossilazione dell'osteocalcina)",
       "livello": "B",
       "meccanismo": "Cofattore della γ-carbossilazione dell'osteocalcina, che si lega all'idrossiapatite; la K2 riduce l'osteocalcina non carbossilata.",
-      "sintesi": "Meta-analisi di RCT (16 studi, 6425 persone): miglioramento della DMO lombare e riduzione dell'osteocalcina non carbossilata; sulle fratture nessuna differenza nel totale (RR 0,96), riduzione (RR 0,43) solo dopo aver escluso uno studio eterogeneo. Meta-analisi 2022 (9 RCT, 6853 persone): aumento della DMO lombare (+2,17%) e dell'avambraccio. Evidenza incoerente: serve conferma con trial ampi.",
+      "sintesi": "Meta-analisi di RCT (16 studi, 6425 persone): miglioramento della DMO lombare e riduzione dell'osteocalcina non carbossilata; sulle fratture nessuna differenza nel totale (RR 0,96), riduzione (RR 0,43) solo dopo aver escluso uno studio eterogeneo. Meta-analisi 2022 (9 RCT, 6853 persone): aumento della DMO lombare (+2,17%) e dell'avambraccio. Evidenza incoerente: serve conferma con trial ampi. Livello B: endpoint su DMO e marcatori, risultati sulle fratture incoerenti.",
       "sicurezza": "Reazioni avverse più frequenti nel gruppo K2 in due meta-analisi (RR 1,33 significativo; RR 1,22 non significativo), senza eventi gravi correlati; in un'altra meta-analisi nessuna differenza (RR 1,03).",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista (in particolare con farmaci che agiscono sulla vitamina K).",
       "fonti": [
@@ -496,7 +496,7 @@
       "classe": "Fitoestrogeni",
       "livello": "B",
       "meccanismo": "Struttura simile al 17β-estradiolo: effetto estrogeno-simile su osso in carenza estrogenica.",
-      "sintesi": "Meta-analisi di 63 RCT: DMO migliorata a colonna lombare (+21 mg/cm²), collo femorale (+29 mg/cm²) e radio distale; effetti legati a genisteina e ipriflavone. Una meta-analisi del 2024 (63 RCT) trova benefici soprattutto con genisteina in dosi di almeno 50 mg/die per almeno 12 mesi. Una meta-analisi del 2010 su donne occidentali non trova effetto delle miscele di isoflavoni. Endpoint: DMO, non fratture.",
+      "sintesi": "Meta-analisi di 63 RCT: DMO migliorata a colonna lombare (+21 mg/cm²), collo femorale (+29 mg/cm²) e radio distale; effetti legati a genisteina e ipriflavone. Una meta-analisi del 2024 (63 RCT) trova benefici soprattutto con genisteina in dosi di almeno 50 mg/die per almeno 12 mesi. Una meta-analisi del 2010 su donne occidentali non trova effetto delle miscele di isoflavoni. Endpoint: DMO, non fratture. Livello B: endpoint su DMO, risultati discordanti tra meta-analisi.",
       "sicurezza": "Interventi generalmente sicuri e ben tollerati nelle meta-analisi (2020). Sicurezza a lungo termine e sulle fratture non dimostrate nelle fonti citate.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista (effetto estrogeno-simile).",
       "fonti": [
@@ -533,9 +533,9 @@
       "nome": "Equolo con resveratrolo (soia fermentata)",
       "classe": "Fitoestrogeno + polifenolo",
       "livello": "B",
-      "meccanismo": "Equolo e resveratrolo hanno effetto sui marcatori del turnover osseo nella carenza di estrogeni (meccanismo non approfondito negli estratti).",
-      "sintesi": "RCT su 60 donne in postmenopausa sane per 12 mesi: miglioramento di deossipiridinolina, osteocalcina e fosfatasi alcalina ossea rispetto a placebo (p < 0,0001); TRACP-5b non modificato. Studio piccolo; endpoint sui marcatori.",
-      "sicurezza": "Non riportata nell'estratto letto: da verificare.",
+      "meccanismo": "Equolo e resveratrolo hanno effetto sui marcatori del turnover osseo nella carenza di estrogeni (meccanismo non approfondito nelle fonti citate).",
+      "sintesi": "RCT su 60 donne in postmenopausa sane per 12 mesi: miglioramento di deossipiridinolina, osteocalcina e fosfatasi alcalina ossea rispetto a placebo (p < 0,0001); TRACP-5b non modificato. Studio piccolo; endpoint sui marcatori. Livello B (RCT piccolo con endpoint sui marcatori di turnover).",
+      "sicurezza": "Non riportata nelle fonti citate: da verificare.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare.",
       "fonti": [
         {
@@ -560,8 +560,8 @@
       "classe": "Fitoterapia tradizionale",
       "livello": "B",
       "meccanismo": "Non definito: le formule sono varie.",
-      "sintesi": "Meta-analisi 2026 (99 RCT): efficacia clinica RR 1,22, riduzione del dolore e aumento della DMO lombare (SMD 0,74) e femorale (SMD 0,60); eterogeneità molto alta e qualità metodologica moderata. Composizione delle formule non uniforme.",
-      "sicurezza": "Non riportata negli estratti letti: da verificare.",
+      "sintesi": "Meta-analisi 2026 (99 RCT): efficacia clinica RR 1,22, riduzione del dolore e aumento della DMO lombare (SMD 0,74) e femorale (SMD 0,60); eterogeneità molto alta e qualità metodologica moderata. Composizione delle formule non uniforme. Livello B: eterogeneità molto alta e qualità metodologica moderata.",
+      "sicurezza": "Non riportata nelle fonti citate: da verificare.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare.",
       "fonti": [
         {
@@ -702,7 +702,7 @@
       "tradizione": "Medicina tradizionale cinese (uso storico e studio preclinico)",
       "rimedio": "Decotto con Eucommia, Cuscuta e Drynaria",
       "uso": "Combinazione usata in Cina nei decotti per l'osteoporosi. Nello studio sul ratto (osteoporosi da glucocorticoidi) migliora densità e struttura ossea. Dato PRECLINICO: non è una terapia validata per l'uomo.",
-      "livello": "D",
+      "livello": "C",
       "fonti": [
         {
           "tipo": "PMID",
@@ -735,7 +735,7 @@
     {
       "tradizione": "Trattato storico",
       "rimedio": "Concezione di Albright (1940–1941) dell'osteoporosi postmenopausale",
-      "uso": "Il termine 'osteoporosi postmenopausale' fu creato nel 1940/1941 da Albright e collaboratori, che ipotizzarono la carenza estrogenica come causa. Non è un rimedio ma la base storica della terapia sostitutiva. Il testo originale non è stato letto qui: da verificare.",
+      "uso": "Il termine 'osteoporosi postmenopausale' fu creato nel 1940/1941 da Albright e collaboratori, che ipotizzarono la carenza estrogenica come causa. Non è un rimedio ma la base storica della terapia sostitutiva. Fonte originale non citata: da verificare.",
       "livello": "D",
       "fonti": [
         {
@@ -763,7 +763,7 @@
       "url": "https://clinicaltrials.gov/study/NCT07062978"
     }
   ],
-  "lacune": "Embase non è accessibile (a pagamento). Ricerca PubMed per omeopatia e osteoporosi: nessuna fonte pertinente trovata; non è stata inserita alcuna voce omeopatica. Non sono state cercate in questa scheda: terapia ormonale sostitutiva, raloxifene/bazedoxifene, calcitonina, osteoporosi maschile e da glucocorticoidi (solo uno studio preclinico), complicanze dei bisfosfonati (osteonecrosi, fratture atipiche). Testi storici (Albright 1941) non letti alla fonte. Il registro dei trial è stato interrogato una sola volta (fase 3, in reclutamento): trovato un solo studio. Abaloparatide: risultati numerici non letti. Le dosi indicate provengono dai trial citati: non sono raccomandazioni.",
+  "lacune": "Fonti non accessibili: Embase (a pagamento). Omeopatia: nessuna fonte pertinente nei database consultati, quindi nessuna voce omeopatica. Argomenti non coperti: terapia ormonale sostitutiva, raloxifene e bazedoxifene, calcitonina, osteoporosi maschile e da glucocorticoidi (solo dati preclinici), complicanze dei bisfosfonati (osteonecrosi della mandibola, fratture atipiche). Testo originale di Albright (1941) non citato. Registro dei trial: un solo studio in fase 3 in reclutamento (confronto con denosumab di marca); elenco non esaustivo. Abaloparatide: risultati numerici non riportati. Le dosi indicate provengono dai trial e dalle meta-analisi citati e non sono raccomandazioni.",
   "avvisi": "Strumento di studio, non prescrizione. La terapia dell'osteoporosi va decisa con il medico sulla base del rischio di frattura. Non iniziare, sospendere o associare farmaci o integratori di propria iniziativa (la sospensione di denosumab, in particolare, può causare perdita ossea rapida).",
   "conclusione": {
     "stato": "IPOTESI DI RICERCA NON VALIDATA – non è una terapia, non è per uso umano né per allestimento individuale.",
@@ -970,6 +970,6 @@
       "I fitoestrogeni agiscono come estrogeni: sicurezza a lungo termine non dimostrata nelle fonti citate.",
       "I dati su naringina e sugli estratti vegetali sono solo preclinici: l'efficacia nell'uomo non è dimostrata."
     ],
-    "prossimi_passi": "Chiudere le lacune della fase 1 e scegliere con Roberto se avviare un dossier di studio nel Laboratorio."
+    "prossimi_passi": "Chiudere le lacune della fase 1 e decidere se avviare un dossier di studio nel Laboratorio."
   }
 }
