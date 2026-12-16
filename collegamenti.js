@@ -126,6 +126,7 @@
         interazioni_segnalate: interazioniSegnalate,
         avvisi: ['Non assumere nessun componente di propria iniziativa: i farmaci elencati richiedono prescrizione e controllo specialistico.', 'IPOTESI DI RICERCA NON VALIDATA: costruita automaticamente confrontando le fonti disponibili, non è una terapia né una prescrizione.',
           'Le dosi, quando presenti, sono quelle studiate nelle fonti citate (con popolazione): non sono raccomandazioni e non vanno sommate o trasferite ad altre popolazioni.',
+          'Se compare un gruppo di alternative per sottotipo o per classe, la scelta dipende dal caso clinico (per esempio il sottotipo del tumore) e spetta allo specialista: la proposta non la conosce.',
           'I componenti con «alternative» non vanno associati agli altri dello stesso gruppo: sono opzioni equivalenti secondo le fonti, ne serve una sola.',
           'Interazioni tra i componenti non valutate dalle fonti, salvo quelle segnalate: da verificare con medico o farmacista.']
       });
