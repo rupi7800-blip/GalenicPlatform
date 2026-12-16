@@ -56,7 +56,7 @@ t('importazione senza dati di tossicità usa il principio di precauzione', () =>
 });
 t('dossier: avviso, nessun dosaggio, controlli non completati segnalati', () => {
   const md = Coll.costruisciDossier({ nome: 'P', tipo: 'farmaco', controlli: { fonti: true }, note: '' }, [snap.voci[0]], 'Patologia X');
-  assert.match(md, /IPOTESI DI RICERCA NON VALIDATA/); assert.match(md, /nessuna dose/); assert.match(md, /NON COMPLETATO/);
+  assert.match(md, /IPOTESI DI RICERCA NON VALIDATA/); assert.match(md, /dosi indicate sono solo quelle riportate/); assert.match(md, /NON COMPLETATO/);
   assert.match(md, /\[x\] Fonti "da verificare"/); assert.ok(!/\b\d+\s?(mg|g\/die|mg\/kg|ml)\b/i.test(md.split('## Ingredienti')[0]));
 });
 t('regola 11: voce importata con nome Amanita/Psilocybe è solo sicurezza anche se il flag è falso', () => {
@@ -83,6 +83,51 @@ t('firma Opus: composti vietati, unità per esteso, voci senza fonti', () => {
   assert.strictEqual(Coll.soloSicurezza({ nome: 'Y', fonte: 'manuale-micologia', fonti_citate: {} }), true);
   const md = Coll.costruisciDossier({ nome: 'P', controlli: {} }, [{ nome: 'Amanita muscaria', fonte: 'x', fonti_citate: {} }], '');
   assert.ok(!/Amanita/.test(md));
+});
+t('proposte automatiche: dosi solo se documentate, esclusi sicurezza ed E, nessuna dose inventata', () => {
+  const mk = (nome, liv, extra) => Object.assign({ id: nome, fonte: 'galenica', nome, categoria: nome, evidenze: [{ area: 'X', livello: liv, sintesi: 'ok', fonti: ['a'] }], fonti_citate: { a: { pmid: '1', verifica: 'pubmed' } }, sicurezza: { sintesi: 's' } }, extra || {});
+  const cand = [mk('Farmaco A', 'A', { dosi_documentate: [{ testo: '10 mg al giorno', popolazione: 'adulti RCT', fonti: ['a'] }] }), mk('Erba B', 'C'), mk('Omeo', 'E'), mk('Amanita muscaria', 'C'), mk('Senza fonti', 'B', { fonti_citate: {}, fonte: 'x' })];
+  const r = Coll.proponiComposizioni({ nome: 'X', termini_ricerca: [] }, cand);
+  const nomi = r.proposte.map((p) => p.componenti.map((c) => c.nome).join('|')).join('#');
+  assert.ok(/Farmaco A/.test(nomi) && /Erba B/.test(nomi)); assert.ok(!/Omeo|Amanita|Senza fonti/.test(nomi));
+  const a = r.proposte[0].componenti[0]; assert.match(a.dosi[0], /Dose studiata: 10 mg al giorno.*PMID 1.*Non è una raccomandazione/);
+  const b = r.proposte[1].componenti.find((c) => c.nome === 'Erba B'); assert.strictEqual(b.dosi.length, 0);
+  assert.ok(r.esclusi.some((e) => /Amanita/.test(e.nome)));
+  assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'Y', evidenze: [{ livello: 'B', sintesi: 'prende 5 mg', fonti: [] }] }), []);
+  assert.strictEqual(Coll.dosiDocumentate({ nome: 'Amanita muscaria', dosi_documentate: [{ testo: '1 mg', fonti: ['a'] }] }).length, 0);
+});
+t('audit proposte: senza fonti, omeopatia di livello C, dose non attribuibile, alternative', () => {
+  const base = { fonte: 'galenica', categoria: 'x', fonti_citate: { a: { pmid: '1' } }, sicurezza: {} };
+  const e = (l, f) => [{ area: 'X', livello: l, sintesi: 'ok', fonti: f }];
+  const r = Coll.proponiComposizioni({ nome: 'X' }, [
+    Object.assign({}, base, { id: '1', nome: 'Nessuna fonte', evidenze: e('A', []), fonti_citate: {} }),
+    Object.assign({}, base, { id: '2', nome: 'Rimedio omeopatico Arnica', categoria: 'omeopatia', evidenze: e('C', ['a']) }),
+    Object.assign({}, base, { id: '3', nome: 'Alfa', evidenze: e('A', ['a']), gruppo_alternative: 'g' }),
+    Object.assign({}, base, { id: '4', nome: 'Beta', evidenze: e('A', ['a']), gruppo_alternative: 'g' }),
+    null, { nome: '', evidenze: [null] }]);
+  const comp = r.proposte[0].componenti; assert.strictEqual(comp.length, 1); assert.strictEqual(comp[0].alternative.length, 1);
+  assert.ok(r.esclusi.some((x) => /omeopat/i.test(x.motivo))); assert.ok(r.esclusi.some((x) => /Nessuna fonte/.test(x.nome)));
+  assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'Z', evidenze: [{ livello: 'B', sintesi: 'topo 50 mg/kg', fonti: ['a', 'b'] }] }), []);
+  assert.match(Coll.descriviDose({ fonti_citate: {} }, { testo: '6 g/die', popolazione: 'p', indicazione: 'la dermatite', fonti: ['a'] }), /per la dermatite: 6 g\/die/);
+});
+t('firma Opus 2: dose per kg solo preclinica, esiti negativi/supporto esclusi, fonti inesistenti, tossicità', () => {
+  const ev = (l) => [{ area: 'ind', livello: l, sintesi: 'dato 50 mg/kg', fonti: ['a'] }];
+  assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'A', evidenze: ev('B'), fonti_citate: { a: {} } }), []);
+  const dc = Coll.dosiDocumentate({ nome: 'A', evidenze: ev('C'), fonti_citate: { a: {} } }); assert.strictEqual(dc.length, 1); assert.strictEqual(dc[0].indicazione, 'ind');
+  assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'A', evidenze: ev('C'), fonti_citate: {} }), []);
+  assert.deepStrictEqual(Coll.dosiDocumentate({ nome: 'A', dosi_documentate: [{ testo: '1 g', fonti: ['zz'] }], fonti_citate: { a: {} } }), []);
+  const base = { fonte: 'galenica', categoria: 'x', fonti_citate: { a: { pmid: '1' } }, sicurezza: { sintesi: 'Tossicità e finestra terapeutica stretta' }, evidenze: [{ area: 'X', livello: 'C', fonti: ['a'] }] };
+  const r = Coll.proponiComposizioni({ nome: 'X' }, [Object.assign({}, base, { nome: 'Tossico' }), Object.assign({}, base, { nome: 'Negativo', categoria: 'y', escludi_proposte: 'esito negativo' })]);
+  assert.ok(r.esclusi.some((x) => x.nome === 'Negativo' && /negativo/.test(x.motivo))); assert.ok(r.proposte[0].componenti[0].avviso_tossicita);
+  assert.match(r.proposte[0].avvisi[0], /propria iniziativa/);
+});
+t('dati reali: nessuna proposta unisce curcumina+paclitaxel a terapie di sottotipo; sacituzumab con avviso', () => {
+  const pat = JSON.parse(require('fs').readFileSync('data/patologie/carcinoma-mammario-metastasi-ossee.json', 'utf8'));
+  const cand = pat.composti.map((c, i) => { const ch = {}, ks = []; (c.fonti || []).forEach((f, k) => { ch['r' + k] = { pmid: f.rif, verifica: 'pubmed' }; ks.push('r' + k); });
+    return { id: 'p' + i, fonte: 'galenica', nome: c.nome, categoria: c.classe, evidenze: [{ area: pat.nome, livello: c.livello, sintesi: c.sintesi, fonti: ks }], fonti_citate: ch, sicurezza: { sintesi: c.sicurezza }, gruppo_alternative: c.gruppo_alternative, escludi_proposte: c.escludi_proposte }; });
+  const r = Coll.proponiComposizioni(pat, cand);
+  r.proposte.forEach((p) => { const n = p.componenti.map((c) => c.nome).join('|'); assert.ok(!/Curcumina endovena/.test(n)); assert.ok(p.componenti.filter((c) => /Ribociclib|Sacituzumab|anti-HER2/.test(c.nome)).length <= 1); });
+  assert.ok(r.esclusi.some((e) => /Curcumina endovena/.test(e.nome)));
 });
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });
