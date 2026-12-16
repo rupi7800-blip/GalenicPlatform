@@ -130,8 +130,8 @@
       "classe": "Bisfosfonato",
       "livello": "A",
       "meccanismo": "Inibisce gli osteoclasti; l'effetto su turnover e densità persiste a lungo dopo l'infusione.",
-      "sintesi": "HORIZON (3889 trattate vs 3876 placebo, 3 anni): fratture vertebrali morfometriche −70% (3,3% vs 10,9%; RR 0,30), fratture d'anca −41% (HR 0,59), non vertebrali −25%. Nello studio a 10 anni su donne di 50–60 anni con DMO non osteoporotica era in valutazione la prevenzione delle fratture vertebrali con 2 infusioni a 5 anni di distanza (risultato completo non riportato qui).",
-      "sicurezza": "Dopo il passaggio da bisfosfonati orali, denosumab ha dato guadagni di DMO maggiori di zoledronato a 12 mesi, con eventi avversi simili (RCT). Altri rischi: vedi scheda tecnica.",
+      "sintesi": "HORIZON (3889 trattate vs 3876 placebo, 3 anni): fratture vertebrali morfometriche −70% (3,3% vs 10,9%; RR 0,30), fratture d'anca −41% (HR 0,59), non vertebrali −25%. Nello studio a 10 anni su 1054 donne di 50–60 anni con DMO non osteoporotica, 5 mg a inizio studio e a 5 anni hanno ridotto le fratture vertebrali morfometriche (6,3% vs 11,1% con placebo; RR 0,56; IC95% 0,34–0,92); con una sola dose a inizio studio RR 0,59 (P = 0,08).",
+      "sicurezza": "In HORIZON gli eventi avversi, compresa la variazione della funzione renale, erano simili tra i gruppi; la fibrillazione atriale grave è stata più frequente con zoledronato (50 vs 20 pazienti; P < 0,001). Dopo il passaggio da bisfosfonati orali, denosumab ha dato guadagni di DMO maggiori di zoledronato a 12 mesi con eventi avversi simili (RCT). Altri rischi: vedi scheda tecnica.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
         {
@@ -266,7 +266,7 @@
       "classe": "Analogo del PTH (anabolico)",
       "livello": "A",
       "meccanismo": "Somministrato a dosi giornaliere intermittenti stimola la formazione ossea.",
-      "sintesi": "RCT su 1637 donne con fratture vertebrali pregresse (follow-up mediano 21 mesi): nuove fratture vertebrali 14% con placebo vs 5% (20 µg) e 4% (40 µg); fratture non vertebrali 6% vs 3%. Aumento della DMO lombare di 9 e 13 punti percentuali sopra il placebo. Secondo l'introduzione dello studio DATA-Switch, nel precedente studio DATA l'associazione con denosumab aveva aumentato la DMO più di ciascun farmaco da solo; alla sospensione di teriparatide e denosumab la DMO scende rapidamente.",
+      "sintesi": "RCT su 1637 donne con fratture vertebrali pregresse (follow-up mediano 21 mesi): nuove fratture vertebrali 14% con placebo vs 5% (20 µg) e 4% (40 µg); fratture non vertebrali 6% vs 3%. Aumento della DMO lombare di 9 e 13 punti percentuali sopra il placebo. Secondo l'introduzione dello studio DATA-Switch, nel precedente studio DATA l'associazione con denosumab aveva aumentato la DMO più di ciascun farmaco da solo; alla sospensione di teriparatide e denosumab la DMO scende rapidamente. Nello studio DATA-Switch il passaggio da denosumab a teriparatide ha dato un aumento della DMO dell'anca totale minore (2,8%) di quello del passaggio da teriparatide a denosumab (6,6%): la sequenza conta.",
       "sicurezza": "Effetti collaterali minori nel trial (occasionali nausea e cefalea). Altri rischi: vedi scheda tecnica.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
@@ -305,7 +305,7 @@
       "classe": "Analogo del PTHrP (anabolico)",
       "livello": "A",
       "meccanismo": "Attiva selettivamente il recettore di tipo 1 dell'ormone paratiroideo.",
-      "sintesi": "Studio ACTIVE di fase 3 in doppio cieco: abaloparatide 80 µg al giorno vs placebo (e teriparatide 20 µg in aperto) per 18 mesi in donne in postmenopausa a rischio di frattura; endpoint primario le nuove fratture vertebrali. Risultati numerici non riportati nelle fonti citate: da verificare.",
+      "sintesi": "Studio ACTIVE di fase 3 in doppio cieco su 2463 donne in postmenopausa con osteoporosi (età media 69 anni), 18 mesi: abaloparatide 80 µg al giorno vs placebo (e teriparatide 20 µg in aperto). Le nuove fratture vertebrali morfometriche sono state meno frequenti con i trattamenti attivi che con il placebo, le fratture non vertebrali meno frequenti con abaloparatide, e la DMO è aumentata di più (tutti P < 0,001). Ipercalcemia 3,4% con abaloparatide vs 6,4% con teriparatide (P = 0,006). L'estratto non riporta le percentuali di frattura per gruppo.",
       "sicurezza": "Non riportata nelle fonti citate: da verificare con la scheda tecnica.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
@@ -320,7 +320,7 @@
       "dosi_documentate": [
         {
           "testo": "80 µg al giorno per via sottocutanea, per 18 mesi",
-          "popolazione": "donne in postmenopausa con T-score ≤ −2,5 e fratture (RCT ACTIVE)",
+          "popolazione": "donne in postmenopausa con osteoporosi, criteri di T-score e fratture del protocollo (RCT ACTIVE)",
           "fonti": [
             "27533157"
           ]
@@ -332,7 +332,7 @@
       "classe": "Sale di stronzio",
       "livello": "B",
       "meccanismo": "Meccanismo non riportato nelle fonti citate: da verificare nella fonte.",
-      "sintesi": "Secondo la revisione del 2014 (Reginster) il farmaco riduce il rischio di fratture vertebrali e non vertebrali; i dati degli RCT indicano una maggiore incidenza di infarto miocardico non aggiudicato (1,7% vs 1,1%; OR 1,6) e di tromboembolia venosa, non osservata in tre studi osservazionali di pratica reale. Da qui la nuova controindicazione in ipertensione non controllata e in cardiopatia ischemica, arteriopatia periferica o malattia cerebrovascolare (EMA, riportata nella revisione). Resta un'opzione per l'osteoporosi grave senza queste condizioni. Livello B: le fonti sono revisioni di dati di RCT, non i trial originali.",
+      "sintesi": "Secondo la revisione del 2014 (Reginster) il farmaco riduce il rischio di fratture vertebrali e non vertebrali; i dati degli RCT indicano una maggiore incidenza di infarto miocardico non aggiudicato (1,7% vs 1,1%; OR 1,6) e di tromboembolia venosa, non osservata in tre studi osservazionali di pratica reale. Da qui la nuova controindicazione in ipertensione non controllata e in cardiopatia ischemica, arteriopatia periferica o malattia cerebrovascolare (EMA, riportata nella revisione). Secondo la revisione 2014 resta un'opzione per l'osteoporosi grave senza queste condizioni; la revisione 2021 lo indica di nuovo disponibile come generico (disponibilità attuale da verificare). Livello B: le fonti sono revisioni narrative, non i trial originali.",
       "sicurezza": "Rischio tromboembolico e cardiaco; controindicato nei pazienti con le malattie cardiovascolari indicate (revisioni 2014 e 2021).",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
@@ -354,9 +354,9 @@
     {
       "nome": "Calcio e vitamina D",
       "classe": "Nutriente / integratore",
-      "livello": "A",
+      "livello": "B",
       "meccanismo": "Garantiscono i substrati della mineralizzazione ossea; la vitamina D favorisce l'assorbimento del calcio.",
-      "sintesi": "Risultati discordanti sulle fratture. Meta-analisi NOF 2016: calcio+vitamina D −15% fratture totali, −30% fratture d'anca. Meta-analisi del BMJ 2026 (69 trial, 153.902 persone, per lo più non ad alto rischio): effetto nullo o trascurabile per calcio, vitamina D o combinazione. JAMA 2017: nessuna associazione con le fratture negli anziani in comunità. JAMA Netw Open 2019: combinazione calcio+vitamina D −6% fratture totali e −16% fratture d'anca; vitamina D da sola nessun effetto. Nel 2024 una meta-analisi segnala possibile aumento di fratture d'anca nelle donne con vitamina D intermittente ad alte dosi. La linea guida Endocrine Society raccomanda comunque interventi nutrizionali e sullo stile di vita insieme ai farmaci.",
+      "sintesi": "Risultati discordanti sulle fratture. Meta-analisi NOF 2016: calcio+vitamina D −15% fratture totali, −30% fratture d'anca. Meta-analisi del BMJ 2026 (69 trial, 153.902 persone, per lo più non ad alto rischio): effetto nullo o trascurabile per calcio, vitamina D o combinazione. JAMA 2017: nessuna associazione con le fratture negli anziani in comunità. JAMA Netw Open 2019: combinazione calcio+vitamina D −6% fratture totali e −16% fratture d'anca; vitamina D da sola nessun effetto. Nel 2024 una meta-analisi segnala possibile aumento di fratture d'anca nelle donne con vitamina D intermittente ad alte dosi. La linea guida Endocrine Society raccomanda comunque interventi nutrizionali e sullo stile di vita insieme ai farmaci. Livello B: risultati discordanti tra meta-analisi sugli esiti di frattura.",
       "sicurezza": "Calcio: effetti gastrointestinali e piccolo aumento del rischio di calcoli renali; il legame con eventi cardiovascolari non è convincente (revisione 2021). Vitamina D ad alte dosi intermittenti: vedi segnale sulle fratture d'anca nelle donne (meta-analisi 2024).",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista.",
       "fonti": [
@@ -461,9 +461,9 @@
       "classe": "Vitamina (cofattore della carbossilazione dell'osteocalcina)",
       "livello": "B",
       "meccanismo": "Cofattore della γ-carbossilazione dell'osteocalcina, che si lega all'idrossiapatite; la K2 riduce l'osteocalcina non carbossilata.",
-      "sintesi": "Meta-analisi di RCT (16 studi, 6425 persone): miglioramento della DMO lombare e riduzione dell'osteocalcina non carbossilata; sulle fratture nessuna differenza nel totale (RR 0,96), riduzione (RR 0,43) solo dopo aver escluso uno studio eterogeneo. Meta-analisi 2022 (9 RCT, 6853 persone): aumento della DMO lombare (+2,17%) e dell'avambraccio. Evidenza incoerente: serve conferma con trial ampi. Livello B: endpoint su DMO e marcatori, risultati sulle fratture incoerenti.",
+      "sintesi": "Meta-analisi 2022 (16 RCT, 6425 persone): miglioramento della DMO lombare e riduzione dell'osteocalcina non carbossilata; sulle fratture nessuna differenza nel totale (RR 0,96), riduzione (RR 0,43) solo dopo aver escluso uno studio eterogeneo. Una seconda meta-analisi 2022 (9 RCT, 6853 persone): aumento della DMO lombare (+2,17%) e dell'avambraccio. Evidenza incoerente: serve conferma con trial ampi. Livello B: endpoint su DMO e marcatori, risultati sulle fratture incoerenti.",
       "sicurezza": "Reazioni avverse più frequenti nel gruppo K2 in due meta-analisi (RR 1,33 significativo; RR 1,22 non significativo), senza eventi gravi correlati; in un'altra meta-analisi nessuna differenza (RR 1,03).",
-      "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista (in particolare con farmaci che agiscono sulla vitamina K).",
+      "interazioni": "Interazione nota con i farmaci antagonisti della vitamina K: non documentata nelle fonti citate, da verificare con il medico prima dell'uso.",
       "fonti": [
         {
           "tipo": "PMID",
@@ -493,11 +493,11 @@
     },
     {
       "nome": "Isoflavoni (genisteina) e ipriflavone",
-      "classe": "Fitoestrogeni",
+      "classe": "Fitoestrogeni (genisteina) e derivato sintetico (ipriflavone)",
       "livello": "B",
       "meccanismo": "Struttura simile al 17β-estradiolo: effetto estrogeno-simile su osso in carenza estrogenica.",
-      "sintesi": "Meta-analisi di 63 RCT: DMO migliorata a colonna lombare (+21 mg/cm²), collo femorale (+29 mg/cm²) e radio distale; effetti legati a genisteina e ipriflavone. Una meta-analisi del 2024 (63 RCT) trova benefici soprattutto con genisteina in dosi di almeno 50 mg/die per almeno 12 mesi. Una meta-analisi del 2010 su donne occidentali non trova effetto delle miscele di isoflavoni. Endpoint: DMO, non fratture. Livello B: endpoint su DMO, risultati discordanti tra meta-analisi.",
-      "sicurezza": "Interventi generalmente sicuri e ben tollerati nelle meta-analisi (2020). Sicurezza a lungo termine e sulle fratture non dimostrate nelle fonti citate.",
+      "sintesi": "Meta-analisi 2020 di 63 RCT (6427 donne): DMO migliorata a colonna lombare (+21 mg/cm²), collo femorale (+29 mg/cm²) e radio distale; effetti legati a genisteina e ipriflavone. Una meta-analisi del 2024 (63 RCT, 8026 partecipanti) trova benefici soprattutto con genisteina in dosi di almeno 50 mg/die per almeno 12 mesi. Una meta-analisi del 2010 su donne occidentali non trova effetto delle miscele di isoflavoni. Endpoint: DMO, non fratture. Livello B: endpoint su DMO, risultati discordanti tra meta-analisi.",
+      "sicurezza": "Interventi generalmente sicuri e ben tollerati nelle meta-analisi (2020). Sicurezza a lungo termine e sulle fratture non dimostrate nelle fonti citate. Per l'ipriflavone la sicurezza non è documentata nelle fonti citate: dose non indicata.",
       "interazioni": "Non documentate nelle fonti citate qui: da verificare con medico o farmacista (effetto estrogeno-simile).",
       "fonti": [
         {
@@ -521,8 +521,8 @@
       ],
       "dosi_documentate": [
         {
-          "testo": "genisteina 54 mg al giorno; ipriflavone 600 mg al giorno",
-          "popolazione": "donne in postmenopausa in RCT (effetto sulla DMO, non sulle fratture)",
+          "testo": "genisteina 54 mg al giorno",
+          "popolazione": "donne in postmenopausa in RCT (effetto sulla DMO, non sulle fratture); per l'ipriflavone dose e sicurezza non riportate qui",
           "fonti": [
             "32524173"
           ]
@@ -629,12 +629,12 @@
     },
     {
       "composti": [
-        "Romosozumab o teriparatide (anabolico)",
+        "Romosozumab (anabolico)",
         "Antiriassorbitivo successivo (alendronato o denosumab)"
       ],
-      "razionale": "Nei trial FRAME e ARCH l'anabolico era seguito da antiriassorbitivo; nello studio DATA-Switch il passaggio tra denosumab e teriparatide è stato studiato in sequenza.",
+      "razionale": "Nei trial FRAME e ARCH romosozumab era seguito da denosumab o alendronato.",
       "livello": "A",
-      "avvertenze": "Romosozumab: valutare il rischio cardiovascolare. Teriparatide: alla sospensione la DMO scende rapidamente.",
+      "avvertenze": "Romosozumab: valutare il rischio cardiovascolare; scelta e sequenza spettano allo specialista.",
       "fonti": [
         {
           "tipo": "PMID",
@@ -650,15 +650,26 @@
         },
         {
           "tipo": "PMID",
-          "rif": "26144908",
-          "titolo": "Denosumab and teriparatide transitions, DATA-Switch (Lancet)",
-          "anno": "2015"
-        },
-        {
-          "tipo": "PMID",
           "rif": "32068863",
           "titolo": "Endocrine Society guideline update: romosozumab (J Clin Endocrinol Metab)",
           "anno": "2020"
+        }
+      ]
+    },
+    {
+      "composti": [
+        "Teriparatide (anabolico)",
+        "Denosumab (antiriassorbitivo), in sequenza"
+      ],
+      "razionale": "Nello studio DATA-Switch la DMO è stata misurata dopo i passaggi tra teriparatide e denosumab: l'aumento della DMO dell'anca è stato maggiore con teriparatide seguito da denosumab (6,6%) che con denosumab seguito da teriparatide (2,8%).",
+      "livello": "B",
+      "avvertenze": "Endpoint sulla DMO, non sulle fratture; alla sospensione di teriparatide e denosumab la DMO scende rapidamente. La sequenza va decisa dallo specialista.",
+      "fonti": [
+        {
+          "tipo": "PMID",
+          "rif": "26144908",
+          "titolo": "Denosumab and teriparatide transitions, DATA-Switch (Lancet)",
+          "anno": "2015"
         }
       ]
     },
@@ -763,7 +774,7 @@
       "url": "https://clinicaltrials.gov/study/NCT07062978"
     }
   ],
-  "lacune": "Fonti non accessibili: Embase (a pagamento). Omeopatia: nessuna fonte pertinente nei database consultati, quindi nessuna voce omeopatica. Argomenti non coperti: terapia ormonale sostitutiva, raloxifene e bazedoxifene, calcitonina, osteoporosi maschile e da glucocorticoidi (solo dati preclinici), complicanze dei bisfosfonati (osteonecrosi della mandibola, fratture atipiche). Testo originale di Albright (1941) non citato. Registro dei trial: un solo studio in fase 3 in reclutamento (confronto con denosumab di marca); elenco non esaustivo. Abaloparatide: risultati numerici non riportati. Le dosi indicate provengono dai trial e dalle meta-analisi citati e non sono raccomandazioni.",
+  "lacune": "Fonti non accessibili: Embase (a pagamento). Omeopatia: nessuna fonte pertinente nei database consultati, quindi nessuna voce omeopatica. Argomenti non coperti: terapia ormonale sostitutiva, raloxifene e bazedoxifene, calcitonina, osteoporosi maschile e da glucocorticoidi (solo dati preclinici), complicanze dei bisfosfonati (osteonecrosi della mandibola, fratture atipiche). Testo originale di Albright (1941) non citato. Registro dei trial: un solo studio in fase 3 in reclutamento (confronto con denosumab di marca); elenco non esaustivo. Abaloparatide: risultati numerici non riportati. Le dosi indicate provengono dai trial e dalle meta-analisi citati e non sono raccomandazioni. Criterio dei livelli usato in questa scheda: A = esiti su fratture o linee guida; B = endpoint su densità ossea o marcatori, oppure risultati discordanti; C = preclinico; è più severo di una lettura letterale di REGOLE.md. Non coperti: uso dei fitoestrogeni in donne con tumori sensibili agli estrogeni; ipriflavone (sicurezza).",
   "avvisi": "Strumento di studio, non prescrizione. La terapia dell'osteoporosi va decisa con il medico sulla base del rischio di frattura. Non iniziare, sospendere o associare farmaci o integratori di propria iniziativa (la sospensione di denosumab, in particolare, può causare perdita ossea rapida).",
   "conclusione": {
     "stato": "IPOTESI DI RICERCA NON VALIDATA – non è una terapia, non è per uso umano né per allestimento individuale.",
@@ -968,7 +979,8 @@
       "Vitamina K2: reazioni avverse più frequenti in due meta-analisi; possibili interazioni con farmaci che agiscono sulla vitamina K da verificare.",
       "Vitamina D ad alte dosi intermittenti: possibile aumento di fratture d'anca nelle donne (meta-analisi 2024).",
       "I fitoestrogeni agiscono come estrogeni: sicurezza a lungo termine non dimostrata nelle fonti citate.",
-      "I dati su naringina e sugli estratti vegetali sono solo preclinici: l'efficacia nell'uomo non è dimostrata."
+      "I dati su naringina e sugli estratti vegetali sono solo preclinici: l'efficacia nell'uomo non è dimostrata.",
+      "Osteonecrosi della mandibola e fratture atipiche con gli antiriassorbitivi: non valutate nelle fonti citate, da verificare prima di scegliere l'ancora clinica."
     ],
     "prossimi_passi": "Chiudere le lacune della fase 1 e decidere se avviare un dossier di studio nel Laboratorio."
   }
