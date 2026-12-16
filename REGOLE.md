@@ -15,3 +15,5 @@
 
 8. **Conclusione obbligatoria per ogni patologia**: ogni scheda termina con un composto ipotetico da creare e testare per la ricerca di nuovi farmaci (formula concettuale, componenti, piano di test, criteri di arresto, rischi). È sempre dichiarato IPOTESI NON VALIDATA, mai per uso umano; nessuna dose.
 9. **Prodotti naturali sempre inclusi**: composti, estratti, ibridi e principi attivi naturali (livello C/D) entrano sia nei composti sia nella conclusione, con fonte e con l'avviso preclinico.
+10. **Fonti collegate**: i dati di altre piattaforme sono sempre mostrati con la loro origine (nome, commit, data) e restano *non verificati* dalla piattaforma; le fonti 'da verificare' del database d'origine restano segnalate. Ogni voce importata deve avere almeno una fonte.
+11. **Laboratorio**: serve solo a costruire dossier di studio per farmaci o integratori. Nessuna dose, nessun rapporto, nessun metodo di preparazione. Le schede di sola sicurezza (specie tossiche o psicoattive) non si aggiungono mai. I controlli obbligatori non completati vanno sempre segnati nel dossier.

@@ -1,0 +1,23 @@
+{
+ "formato_versione": 1,
+ "collegamenti": [
+  {
+   "id": "manuale-micologia",
+   "nome": "Manuale di Micologia",
+   "tipo": "piattaforma",
+   "descrizione": "Funghi medicinali: tradizioni orientali e ricerca moderna, con fonti tracciabili (PMID, DOI) e stato di verifica. Usato come database di ingredienti candidati.",
+   "url_repo": "https://github.com/rupi7800-blip/Manuale-di-Micologia",
+   "base_url_scheda": "https://github.com/rupi7800-blip/Manuale-di-Micologia/blob/main/src/data/species/",
+   "repo_api": "https://api.github.com/repos/rupi7800-blip/Manuale-di-Micologia/contents/src/data",
+   "raw_base": "https://raw.githubusercontent.com/rupi7800-blip/Manuale-di-Micologia/main/src/data",
+   "istantanea": "data/collegati/manuale-micologia.json",
+   "adattatore": "manuale",
+   "categorie": ["funghi", "fitoterapia", "tradizioni orientali"],
+   "avvisi": [
+    "Alcune specie sono tossiche o psicoattive: Amanita muscaria e Psilocybe cubensis sono schede di sola sicurezza e non si possono aggiungere al laboratorio.",
+    "Livelli del Manuale convertiti: tradizionale=D, preclinica=C, clinica-preliminare=B, clinica-moderata=B, clinica-solida=A.",
+    "Il Manuale marca alcune fonti 'da-verificare': restano segnalate."
+   ]
+  }
+ ]
+}
