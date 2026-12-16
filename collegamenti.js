@@ -32,7 +32,7 @@
 
   /** Sostituisce dosi e quantità (mg, µg, g, ml, /kg, /die) con un segnaposto: il dossier non riporta dosi. */
   function omettiDosi(s) {
-    return txt(s).replace(/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:milligrammi|microgrammi|grammi|chilogrammi|millilitri|litri|mg|µg|ug|mcg|g|kg|ml|mL|l|IU|UI|%|gocce|goccia|capsule|capsula|compresse|compressa|cucchiai|cucchiaini|cucchiaio|cucchiaino|bustine|bustina)(?:\s?\/\s?(?:kg|die|giorno|day|d|ml|mL|l|g))*(?![\wàèéìòù])/gi, '[dose omessa]');
+    return txt(s).replace(/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:milligrammi|milligrammo|microgrammi|microgrammo|grammi|grammo|chilogrammi|chilogrammo|millilitri|millilitro|litri|litro|mg|µg|ug|mcg|g|kg|ml|mL|l|IU|UI|%|gocce|goccia|capsule|capsula|compresse|compressa|cucchiai|cucchiaini|cucchiaio|cucchiaino|bustine|bustina)(?:\s?\/\s?(?:kg|die|giorno|day|d|ml|mL|l|g))*(?![\wàèéìòù])/gi, '[dose omessa]');
   }
 
   /** Accetta solo indirizzi https (niente javascript:, data:, http:). */
