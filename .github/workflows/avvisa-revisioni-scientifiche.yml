@@ -5,8 +5,8 @@ name: Avvisa Revisioni scientifiche
 # Questo flusso non modifica nulla in questa piattaforma.
 on:
   push:
-    branches: ["claude/jolly-davinci-8cwl2g", "ccr-4e942d40-72kjb5"]
-    paths: ["data/patologie/**", ".github/workflows/avvisa-revisioni-scientifiche.yml"]
+    branches: ["claude/jolly-davinci-8cwl2g"]
+    paths: ["data/patologie/**"]
   workflow_dispatch:
 jobs:
   avvisa:
@@ -22,4 +22,3 @@ jobs:
             -d "{\"event_type\":\"piattaforma-aggiornata\",\"client_payload\":{\"piattaforma\":\"galenicplatform\",\"commit\":\"${GITHUB_SHA}\"}}")
           if [ "$codice" != "204" ]; then echo "::error::Avviso rifiutato da GitHub (codice $codice): $(head -c 200 risposta.txt)"; exit 1; fi
           echo "Avviso inviato (204)."
-# nuova prova 17:19
