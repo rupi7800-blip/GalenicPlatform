@@ -165,10 +165,11 @@
 
   function mostra(v) {
     vista = v; document.body.dataset.vista = v; msg = v === 'fonti' || v === 'lab' ? msg : ''; nav();
-    if (v === 'patologie') lista(); else if (v === 'fonti') vistaFonti(); else vistaLab();
+    if (v === 'patologie') lista(); else if (v === 'fonti') vistaFonti(); else if (v === 'bersagli' && window.vistaBersagli) window.vistaBersagli(); else vistaLab();
   }
   window.mostra = mostra;
-  window.Ricerca = () => (vista === 'fonti' ? vistaFonti() : vista === 'lab' ? null : lista());
+  window.VociCollegate = () => voci;
+  window.Ricerca = () => (vista === 'fonti' ? vistaFonti() : vista === 'lab' || vista === 'bersagli' ? null : lista());
 
   const az = {
     genera() {

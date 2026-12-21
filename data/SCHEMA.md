@@ -19,3 +19,10 @@ F = {"tipo":"PMID|DOI|Trattato|Altro","rif":"","titolo":"","anno":"","url":""}
 
 - `termini_ricerca` (patologia): prefissi in minuscolo per trovare voci pertinenti nelle fonti collegate.
 - `dosi_documentate` (composto): `[{ "testo": "…", "popolazione": "…", "fonti": ["PMID"] }]`. Solo dosi riportate da una fonte citata; mai calcolate.
+
+## Catalogo bersagli: data/bersagli.json
+
+`{ "formato":"galenica-bersagli-v1", "banca_dati":"", "avviso":"", "bersagli":[{ "id","nome","gene","uniprot","chembl","sinonimi":[],"tipo","via","ruolo","lacune","fonti":[F],
+  "molecole":[{ "nome","sinonimi":[],"chembl","azione":"inibitore|agonista|…","stato","tipo":"farmaco|sperimentale|naturale","classe","note","avvisi","fonti":[F] }] }] }`
+
+Ogni molecola ha almeno una fonte con identificativo verificabile; nessuna dose; nessun livello A–E (restano nelle schede patologia); `tipo` diverso da `farmaco` (o stato preclinico/sperimentale) mostra l'avviso preclinico. Il collegamento molecola → scheda patologia è calcolato dai nomi, non scritto a mano.

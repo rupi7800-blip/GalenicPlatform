@@ -1,0 +1,542 @@
+{
+ "formato": "galenica-bersagli-v1",
+ "versione": 1,
+ "banca_dati": "ChEMBL 34 (consultata in sessione il 2026-12-21)",
+ "avviso": "Elenco dei meccanismi curati in ChEMBL: indica quali molecole agiscono sul bersaglio, non se siano utili o sicure per una patologia né se oggi siano autorizzate. L'efficacia clinica sta nelle schede patologia (livelli A–E). Non è una prescrizione né una raccomandazione terapeutica.",
+ "bersagli": [
+  {
+   "id": "tnfsf11-rankl",
+   "nome": "RANKL (ligando di RANK)",
+   "gene": "TNFSF11",
+   "uniprot": "O14788",
+   "chembl": "CHEMBL2364162",
+   "sinonimi": [
+    "rankl",
+    "tnfsf11",
+    "ligando del recettore attivatore di nf-kb",
+    "tumor necrosis factor ligand superfamily member 11",
+    "opgl",
+    "trance"
+   ],
+   "tipo": "Citochina (famiglia TNF), ligando del recettore",
+   "via": "Differenziazione e attivazione degli osteoclasti; riassorbimento osseo",
+   "ruolo": "Secondo le annotazioni Gene Ontology riportate da ChEMBL partecipa a: differenziazione e sviluppo degli osteoclasti, riassorbimento osseo, via NF-kB canonica, cascata ERK e JNK.",
+   "molecole": [
+    {
+     "nome": "Denosumab",
+     "sinonimi": [
+      "denosumab",
+      "prolia",
+      "xgeva",
+      "amg 162"
+     ],
+     "chembl": "CHEMBL1237023",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "anticorpo monoclonale umano",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL1237023",
+       "titolo": "Scheda composto e meccanismo di Denosumab (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1237023/"
+      }
+     ],
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
+    }
+   ],
+   "lacune": "ChEMBL riporta un solo composto con meccanismo curato su questo bersaglio. Altri modulatori (per esempio candidati preclinici o prodotti naturali) non sono coperti da questa banca dati: usare «Prepara la ricerca» per cercarli in sessione.",
+   "fonti": [
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL2364162",
+     "titolo": "Scheda bersaglio: TNFSF11 umano (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL2364162/"
+    },
+    {
+     "tipo": "UniProt",
+     "rif": "O14788",
+     "titolo": "Scheda proteina: TNFSF11 (RANKL) umano",
+     "anno": "2026",
+     "url": "https://www.uniprot.org/uniprotkb/O14788/entry"
+    }
+   ]
+  },
+  {
+   "id": "sost-sclerostina",
+   "nome": "Sclerostina",
+   "gene": "SOST",
+   "uniprot": "Q9BQB4",
+   "chembl": "CHEMBL3580487",
+   "sinonimi": [
+    "sclerostina",
+    "sclerostin",
+    "sost"
+   ],
+   "tipo": "Proteina secreta, antagonista della via Wnt e BMP",
+   "via": "Regolazione negativa della via Wnt canonica e della ossificazione",
+   "ruolo": "Secondo le annotazioni Gene Ontology riportate da ChEMBL regola negativamente la via Wnt canonica, la via BMP e l'ossificazione.",
+   "molecole": [
+    {
+     "nome": "Romosozumab",
+     "sinonimi": [
+      "romosozumab",
+      "evenity",
+      "amg 785"
+     ],
+     "chembl": "CHEMBL2107874",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "anticorpo monoclonale",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL2107874",
+       "titolo": "Scheda composto e meccanismo di Romosozumab (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2107874/"
+      }
+     ],
+     "note": "Commento di ChEMBL: ha un duplice effetto sull'osso, aumenta la formazione e riduce il riassorbimento.",
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
+    },
+    {
+     "nome": "Blosozumab",
+     "sinonimi": [
+      "blosozumab",
+      "ly2541546"
+     ],
+     "chembl": "CHEMBL1742993",
+     "azione": "inibitore",
+     "stato": "Sperimentale (fase 2 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "anticorpo monoclonale",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL1742993",
+       "titolo": "Scheda composto e meccanismo di Blosozumab (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1742993/"
+      }
+     ]
+    },
+    {
+     "nome": "Setrusumab",
+     "sinonimi": [
+      "setrusumab",
+      "bps804",
+      "bps-804"
+     ],
+     "chembl": "CHEMBL4297918",
+     "azione": "inibitore",
+     "stato": "Sperimentale (fase 3 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "anticorpo monoclonale",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL4297918",
+       "titolo": "Scheda composto e meccanismo di Setrusumab (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297918/"
+      }
+     ]
+    },
+    {
+     "nome": "AMG 167",
+     "sinonimi": [
+      "amg-167",
+      "amg167"
+     ],
+     "chembl": "CHEMBL2109571",
+     "azione": "inibitore",
+     "stato": "Sperimentale (fase 1 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "anticorpo anti-sclerostina (struttura non riportata in ChEMBL)",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL2109571",
+       "titolo": "Scheda composto e meccanismo di AMG 167 (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2109571/"
+      }
+     ]
+    },
+    {
+     "nome": "Anti-sclerostina (voce generica di ChEMBL)",
+     "sinonimi": [
+      "anti-sclerostin"
+     ],
+     "chembl": "CHEMBL2109572",
+     "azione": "inibitore",
+     "stato": "Sperimentale (fase 1 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "molecola non identificata con un nome in ChEMBL",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL2109572",
+       "titolo": "Scheda composto e meccanismo di Anti-sclerostina (voce generica di ChEMBL) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2109572/"
+      }
+     ]
+    }
+   ],
+   "lacune": "Solo molecole con meccanismo curato in ChEMBL. Non sono coperti eventuali prodotti naturali o composti preclinici che modulano la sclerostina o la via Wnt.",
+   "fonti": [
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL3580487",
+     "titolo": "Scheda bersaglio: sclerostina umana (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL3580487/"
+    },
+    {
+     "tipo": "UniProt",
+     "rif": "Q9BQB4",
+     "titolo": "Scheda proteina: sclerostina umana",
+     "anno": "2026",
+     "url": "https://www.uniprot.org/uniprotkb/Q9BQB4/entry"
+    }
+   ]
+  },
+  {
+   "id": "fdps-farnesil-pirofosfato-sintasi",
+   "nome": "Farnesil pirofosfato sintasi (FPPS)",
+   "gene": "FDPS",
+   "uniprot": "P14324",
+   "chembl": "CHEMBL1782",
+   "sinonimi": [
+    "fdps",
+    "fpps",
+    "farnesil pirofosfato sintasi",
+    "farnesyl pyrophosphate synthase",
+    "farnesil difosfato sintasi"
+   ],
+   "tipo": "Enzima (prenil-transferasi)",
+   "via": "Via del mevalonato: biosintesi degli isoprenoidi e del colesterolo",
+   "ruolo": "Secondo le annotazioni Gene Ontology riportate da ChEMBL partecipa alla biosintesi del farnesil difosfato, degli isoprenoidi e del colesterolo.",
+   "molecole": [
+    {
+     "nome": "Alendronato (acido alendronico)",
+     "sinonimi": [
+      "alendronato",
+      "acido alendronico",
+      "alendronic acid",
+      "fosamax"
+     ],
+     "chembl": "CHEMBL870",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "bisfosfonato azotato",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL870",
+       "titolo": "Scheda composto e meccanismo di Alendronato (acido alendronico) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL870/"
+      }
+     ],
+     "note": "Si lega alla matrice ossea (idrossiapatite); durante il riassorbimento viene rilasciato e captato dagli osteoclasti, dove inibisce la prenilazione delle GTPasi coinvolte nella formazione del bordo a spazzola (commento di ChEMBL)."
+    },
+    {
+     "nome": "Risedronato (acido risedronico)",
+     "sinonimi": [
+      "risedronato",
+      "acido risedronico",
+      "risedronic acid"
+     ],
+     "chembl": "CHEMBL923",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "bisfosfonato azotato",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL923",
+       "titolo": "Scheda composto e meccanismo di Risedronato (acido risedronico) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL923/"
+      }
+     ],
+     "note": "Si lega alla matrice ossea (idrossiapatite); durante il riassorbimento viene rilasciato e captato dagli osteoclasti, dove inibisce la prenilazione delle GTPasi coinvolte nella formazione del bordo a spazzola (commento di ChEMBL)."
+    },
+    {
+     "nome": "Acido zoledronico",
+     "sinonimi": [
+      "zoledronato",
+      "acido zoledronico",
+      "zoledronic acid",
+      "zometa",
+      "aclasta"
+     ],
+     "chembl": "CHEMBL924",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "bisfosfonato azotato",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL924",
+       "titolo": "Scheda composto e meccanismo di Acido zoledronico (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL924/"
+      }
+     ],
+     "note": "Si lega alla matrice ossea (idrossiapatite); durante il riassorbimento viene rilasciato e captato dagli osteoclasti, dove inibisce la prenilazione delle GTPasi coinvolte nella formazione del bordo a spazzola (commento di ChEMBL)."
+    },
+    {
+     "nome": "Ibandronato (acido ibandronico)",
+     "sinonimi": [
+      "ibandronato",
+      "acido ibandronico",
+      "ibandronic acid"
+     ],
+     "chembl": "CHEMBL997",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "bisfosfonato azotato",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL997",
+       "titolo": "Scheda composto e meccanismo di Ibandronato (acido ibandronico) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL997/"
+      }
+     ],
+     "note": "Si lega alla matrice ossea (idrossiapatite); durante il riassorbimento viene rilasciato e captato dagli osteoclasti, dove inibisce la prenilazione delle GTPasi coinvolte nella formazione del bordo a spazzola (commento di ChEMBL)."
+    },
+    {
+     "nome": "Pamidronato (acido pamidronico)",
+     "sinonimi": [
+      "pamidronato",
+      "acido pamidronico",
+      "pamidronic acid"
+     ],
+     "chembl": "CHEMBL834",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "bisfosfonato azotato",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL834",
+       "titolo": "Scheda composto e meccanismo di Pamidronato (acido pamidronico) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL834/"
+      }
+     ],
+     "note": "Si lega alla matrice ossea (idrossiapatite); durante il riassorbimento viene rilasciato e captato dagli osteoclasti, dove inibisce la prenilazione delle GTPasi coinvolte nella formazione del bordo a spazzola (commento di ChEMBL)."
+    },
+    {
+     "nome": "Minodronato (acido minodronico)",
+     "sinonimi": [
+      "minodronato",
+      "acido minodronico",
+      "minodronic acid"
+     ],
+     "chembl": "CHEMBL319144",
+     "azione": "inibitore",
+     "stato": "Fase 4 in ChEMBL; autorizzazione e disponibilità da verificare",
+     "tipo": "farmaco",
+     "classe": "bisfosfonato azotato",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL319144",
+       "titolo": "Scheda composto e meccanismo di Minodronato (acido minodronico) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL319144/"
+      }
+     ]
+    }
+   ],
+   "lacune": "Solo molecole con meccanismo curato in ChEMBL (tutte bisfosfonati). Inibitori di FPPS non bisfosfonati, composti preclinici e prodotti naturali non sono coperti: usare «Prepara la ricerca». Il commento sul legame con l'osso è riportato da ChEMBL e non è stato riverificato sulle fonti primarie.",
+   "fonti": [
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL1782",
+     "titolo": "Scheda bersaglio: farnesil pirofosfato sintasi umana (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL1782/"
+    },
+    {
+     "tipo": "UniProt",
+     "rif": "P14324",
+     "titolo": "Scheda proteina: FPPS umana",
+     "anno": "2026",
+     "url": "https://www.uniprot.org/uniprotkb/P14324/entry"
+    }
+   ]
+  },
+  {
+   "id": "pth1r-recettore-pth",
+   "nome": "Recettore PTH1R (ormone paratiroideo / PTHrP)",
+   "gene": "PTH1R",
+   "uniprot": "Q03431",
+   "chembl": "CHEMBL1793",
+   "sinonimi": [
+    "pth1r",
+    "recettore dell'ormone paratiroideo",
+    "recettore del paratormone",
+    "parathyroid hormone receptor",
+    "pth/pthrp receptor"
+   ],
+   "tipo": "Recettore accoppiato a proteine G (classe B/secretina)",
+   "via": "Segnale Gs/adenilato ciclasi e fosfolipasi C; sviluppo osseo e omeostasi del calcio",
+   "ruolo": "Secondo le annotazioni Gene Ontology riportate da ChEMBL partecipa a: sviluppo scheletrico, mineralizzazione e riassorbimento osseo, sviluppo degli osteoblasti, omeostasi del calcio.",
+   "molecole": [
+    {
+     "nome": "Teriparatide (PTH 1-34)",
+     "sinonimi": [
+      "teriparatide",
+      "teriparatida",
+      "forsteo",
+      "forteo",
+      "pth 1-34"
+     ],
+     "chembl": "CHEMBL525610",
+     "azione": "agonista",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "peptide (frammento 1-34 del PTH)",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL525610",
+       "titolo": "Scheda composto e meccanismo di Teriparatide (PTH 1-34) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL525610/"
+      }
+     ],
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
+    },
+    {
+     "nome": "Abaloparatide",
+     "sinonimi": [
+      "abaloparatide",
+      "abaloparatida",
+      "tymlos",
+      "eladynos"
+     ],
+     "chembl": "CHEMBL3301581",
+     "azione": "agonista",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "peptide analogo di PTHrP",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL3301581",
+       "titolo": "Scheda composto e meccanismo di Abaloparatide (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3301581/"
+      }
+     ],
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
+    },
+    {
+     "nome": "Ormone paratiroideo 1-84 (PTH)",
+     "sinonimi": [
+      "pth 1-84",
+      "parathyroid hormone",
+      "ormone paratiroideo",
+      "preotact",
+      "natpar"
+     ],
+     "chembl": "CHEMBL2108078",
+     "azione": "agonista",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "ormone ricombinante",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL2108078",
+       "titolo": "Scheda composto e meccanismo di Ormone paratiroideo 1-84 (PTH) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2108078/"
+      }
+     ],
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
+    },
+    {
+     "nome": "Palopegteriparatide",
+     "sinonimi": [
+      "palopegteriparatide",
+      "yorvipath",
+      "transcon pth"
+     ],
+     "chembl": "CHEMBL5095475",
+     "azione": "agonista",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "profarmaco pegilato di teriparatide",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL5095475",
+       "titolo": "Scheda composto e meccanismo di Palopegteriparatide (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5095475/"
+      }
+     ],
+     "note": "Commento di ChEMBL: profarmaco di teriparatide."
+    },
+    {
+     "nome": "Ostabolin-C (ZT-031)",
+     "sinonimi": [
+      "ostabolin-c",
+      "zt-031",
+      "pth 1-31 ciclico"
+     ],
+     "chembl": "CHEMBL4802222",
+     "azione": "agonista",
+     "stato": "Sperimentale (fase 2 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "peptide ciclico PTH 1-31",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL4802222",
+       "titolo": "Scheda composto e meccanismo di Ostabolin-C (ZT-031) (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4802222/"
+      }
+     ]
+    }
+   ],
+   "lacune": "Solo molecole con meccanismo curato in ChEMBL. Antagonisti del recettore, piccole molecole e prodotti naturali non sono coperti: usare «Prepara la ricerca».",
+   "fonti": [
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL1793",
+     "titolo": "Scheda bersaglio: recettore PTH1R umano (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL1793/"
+    },
+    {
+     "tipo": "UniProt",
+     "rif": "Q03431",
+     "titolo": "Scheda proteina: PTH1R umano",
+     "anno": "2026",
+     "url": "https://www.uniprot.org/uniprotkb/Q03431/entry"
+    }
+   ]
+  }
+ ]
+}

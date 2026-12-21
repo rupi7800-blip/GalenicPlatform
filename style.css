@@ -6,7 +6,7 @@ body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--sf);color:var
 h1{font-size:1.1rem;margin:0;white-space:nowrap}
 #vie{display:flex;gap:6px;flex:1;overflow-x:auto}#vie button{background:var(--card2);color:var(--tx);padding:7px 12px;font-size:.85rem;white-space:nowrap}
 #vie button.on{background:var(--ac);color:var(--sf)}
-.cerca{padding-top:0}.top-in{padding-bottom:4px}body[data-vista=lab] .cerca{display:none}
+.cerca{padding-top:0}.top-in{padding-bottom:4px}body[data-vista=lab] .cerca,body[data-vista=bersagli] .cerca{display:none}
 input{flex:1;min-width:0;padding:9px 12px;border-radius:8px;border:1px solid var(--bd);background:#fff;font-size:1rem}
 .info{max-width:900px;margin:8px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
 .info details{font-size:.8rem;color:var(--mu)}.info summary{cursor:pointer;padding:4px 0}.info p{margin:4px 0}
@@ -33,5 +33,7 @@ details.sez>.corpo{padding:0 12px 6px}details.sez.chiave{border-color:var(--ac)}
 .avviso{background:#3b2f0b;color:#fde68a;padding:8px 12px;font-size:.85rem;border-radius:8px}
 select,textarea{border-radius:8px;border:1px solid var(--bd);font:inherit;padding:8px;max-width:100%}
 label{display:block;margin:8px 0 2px;color:var(--mu);font-size:.85rem}
+.rb{display:flex;gap:8px}.rb input{flex:1}.chip{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);font-size:.75rem;margin:0 4px 4px 0}
+textarea.prep{width:100%;min-height:200px;font:.8rem/1.4 ui-monospace,monospace;background:#0b1424;color:var(--tx)}
 @media(max-width:560px){main{padding:12px}h1{display:none}#vie{flex:1 1 100%}#vie button{flex:1}}
 @media print{.top,.info,button{display:none}body{background:#fff;color:#000}.card,details.sez{background:#fff;border:1px solid #ccc}}
