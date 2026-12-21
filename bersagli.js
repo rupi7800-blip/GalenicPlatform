@@ -1,0 +1,158 @@
+/* Ricerca per meccanismo molecolare o bersaglio: quali molecole e farmaci agiscono su di esso.
+   Funzioni pure, senza accesso al browser (testabili in Node). Dipende da collegamenti.js (Coll). */
+(function (root) {
+  'use strict';
+  const Coll = typeof require !== 'undefined' && typeof module !== 'undefined' ? require('./collegamenti.js') : root.Coll;
+  const FORMATO = 'galenica-bersagli-v1';
+  const arr = (x) => (Array.isArray(x) ? x : []);
+  const txt = (x, max) => (typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max || 600) : '');
+
+  /** Minuscolo, senza accenti né punteggiatura. */
+  const norm = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // Equivalenze minime italiano/inglese: chi scrive "inhibitor" trova anche "inibitore".
+  const EQUIV = { inhibitor: ['inibitore', 'inibitori'], inibitore: ['inhibitor'], inibitori: ['inhibitor'], agonist: ['agonista'], agonista: ['agonist'], antagonist: ['antagonista'], antagonista: ['antagonist'],
+    receptor: ['recettore'], recettore: ['receptor'], enzyme: ['enzima'], enzima: ['enzyme'], kinase: ['chinasi'], chinasi: ['kinase'], bone: ['osso', 'osseo'], osso: ['bone'], osseo: ['bone'],
+    antibody: ['anticorpo'], anticorpo: ['antibody'], sclerostin: ['sclerostina'], sclerostina: ['sclerostin'] };
+  const token = (q) => norm(q).split(' ').filter((t) => t.length > 1);
+  const varianti = (t) => [t].concat(EQUIV[t] || []);
+
+  const haystack = (b) => norm([b.nome, b.gene, b.uniprot, b.chembl, arr(b.sinonimi).join(' '), b.tipo, b.via, b.ruolo].join(' '));
+  const hayMol = (m) => norm([m.nome, arr(m.sinonimi).join(' '), m.chembl, m.azione, m.classe, m.stato, m.note].join(' '));
+  const hayNomi = (b) => norm([b.nome, b.gene, arr(b.sinonimi).join(' ')].join(' '));
+  const contiene = (h, t) => varianti(t).some((v) => h.indexOf(v) >= 0);
+
+  /** Cerca nei bersagli catalogati, nelle schede patologia e nelle voci delle fonti collegate. */
+  function cerca(q, bersagli, schede, voci) {
+    const T = token(q);
+    const ris = { bersagli: [], schede: [], voci: [] };
+    if (!T.length) return ris;
+    arr(bersagli).filter((b) => b && typeof b === 'object').forEach((b) => {
+      const hb = haystack(b), hn = hayNomi(b), mols = arr(b.molecole).filter((m) => m && typeof m === 'object'), hm = mols.map(hayMol);
+      const ok = T.every((t) => contiene(hb, t) || hm.some((h) => contiene(h, t)));
+      if (!ok) return;
+      const viaBersaglio = T.every((t) => contiene(hb, t));
+      const punti = T.reduce((s, t) => s + (contiene(hn, t) ? 3 : contiene(hb, t) ? 2 : 1), 0);
+      const trovate = viaBersaglio ? [] : mols.filter((m, i) => T.some((t) => contiene(hm[i], t))).map((m) => m.nome);
+      ris.bersagli.push({ bersaglio: b, punti: punti, via: viaBersaglio ? 'bersaglio' : 'molecola', molecoleTrovate: trovate });
+    });
+    ris.bersagli.sort((a, b) => b.punti - a.punti);
+    // Schede della piattaforma: corrispondenza testuale (non una mappatura curata dei bersagli).
+    arr(schede).forEach((p) => {
+      if (!p) return;
+      arr(p.composti).forEach((c) => {
+        const h = norm([c.nome, c.classe, c.meccanismo, c.sintesi].join(' '));
+        if (T.every((t) => contiene(h, t))) ris.schede.push({ tipo: 'composto', patologia: p.id, patologiaNome: p.nome, nome: c.nome, livello: c.livello, testo: c.meccanismo });
+      });
+      arr(p.meccanismi).forEach((m) => {
+        const h = norm([m.nome, m.descrizione].join(' '));
+        if (T.every((t) => contiene(h, t))) ris.schede.push({ tipo: 'meccanismo', patologia: p.id, patologiaNome: p.nome, nome: m.nome, testo: m.descrizione });
+      });
+    });
+    ris.schede = ris.schede.slice(0, 30);
+    // Fonti collegate: mai le voci di sola sicurezza.
+    arr(voci).forEach((v) => {
+      if (!v || Coll.soloSicurezza(v)) return;
+      const h = norm([v.nome, arr(v.meccanismi).map((m) => (m && m.testo) || '').join(' '), arr(v.composti).map((c) => c && c.nome).join(' ')].join(' '));
+      if (T.every((t) => contiene(h, t))) ris.voci.push({ id: v.id, nome: v.nome, fonte: v.fonte });
+    });
+    ris.voci = ris.voci.slice(0, 30);
+    return ris;
+  }
+
+  /** Schede patologia che nominano una molecola (per nome o sinonimo): collegamento automatico. */
+  function schedePerMolecola(m, schede) {
+    const nomi = [m.nome].concat(arr(m.sinonimi)).map(norm).filter((n) => n.length >= 5);
+    const out = [];
+    arr(schede).forEach((p) => {
+      if (!p) return;
+      if (arr(p.composti).some((c) => { const h = norm(c.nome); return nomi.some((n) => h.indexOf(n) >= 0 || (h.length >= 5 && n.indexOf(h) >= 0)); })) out.push({ id: p.id, nome: p.nome });
+    });
+    return out;
+  }
+
+  // ---------- Importazione del risultato elaborato in sessione ----------
+  const ESEMPIO = {
+    formato: FORMATO,
+    bersagli: [{
+      nome: 'Nome del bersaglio', gene: 'SIMBOLO', uniprot: '', chembl: '', sinonimi: ['sinonimo'], tipo: 'enzima | recettore | via di segnale…', via: 'via o processo biologico', ruolo: 'ruolo del bersaglio, con fonte',
+      molecole: [{ nome: 'Nome molecola', sinonimi: [], chembl: '', azione: 'inibitore | agonista | modulatore…', stato: 'approvato | sperimentale | preclinico | tradizionale', tipo: 'farmaco | sperimentale | naturale', classe: 'classe', livello: 'A|B|C|D|E (solo se esiste evidenza clinica citata)', note: 'senza dosi', avvisi: 'sicurezza, se documentata',
+        fonti: [{ tipo: 'PMID | DOI | ChEMBL | UniProt | Altro', rif: 'identificativo', titolo: 'titolo', anno: 'AAAA', url: 'https://…' }] }],
+      lacune: 'che cosa non è stato possibile verificare', fonti: []
+    }]
+  };
+
+  const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 60) || 'bersaglio';
+  const fonteValida = (f) => {
+    if (!f || typeof f !== 'object') return null;
+    const o = { tipo: txt(f.tipo, 20), rif: txt(f.rif, 80), titolo: txt(f.titolo, 300), anno: txt(String(f.anno == null ? '' : f.anno), 12) };
+    if (!o.tipo || !o.rif || !o.titolo) return null;
+    const u = Coll.urlSicuro(txt(f.url, 400)); if (u) o.url = u;
+    return o;
+  };
+
+  /** Valida e ripulisce un risultato incollato. Mai fidarsi del contenuto: solo campi noti, testo semplice, dosi omesse, https. */
+  function validaBersagli(json) {
+    const errori = [];
+    if (!json || typeof json !== 'object' || json.formato !== FORMATO) return { ok: false, errori: ['formato non riconosciuto: atteso "' + FORMATO + '"'], bersagli: [] };
+    const out = [];
+    arr(json.bersagli).slice(0, 50).forEach((b, i) => {
+      if (!b || typeof b !== 'object' || !txt(b.nome, 120)) { errori.push('bersaglio ' + (i + 1) + ': nome mancante'); return; }
+      const mol = [];
+      arr(b.molecole).slice(0, 100).forEach((m, j) => {
+        const nome = m && txt(m.nome, 160);
+        if (!nome) { errori.push(txt(b.nome, 60) + ', molecola ' + (j + 1) + ': nome mancante'); return; }
+        if (Coll.soloSicurezza({ nome: nome, nome_scientifico: '', slug: '', composti: arr(m.sinonimi).map((s) => ({ nome: txt(s, 120) })) })) { errori.push(nome + ': scartata (sostanza tossica o psicoattiva: solo informazione di sicurezza)'); return; }
+        const fonti = arr(m.fonti).slice(0, 10).map(fonteValida).filter(Boolean);
+        if (!fonti.length) { errori.push(nome + ': scartata (nessuna fonte valida)'); return; }
+        const o = { nome: nome, sinonimi: arr(m.sinonimi).slice(0, 20).map((s) => txt(s, 120)).filter(Boolean), chembl: txt(m.chembl, 30), azione: txt(m.azione, 80), stato: txt(m.stato, 120), tipo: txt(m.tipo, 40), classe: txt(m.classe, 120),
+          note: Coll.omettiDosi(txt(m.note, 700)), avvisi: Coll.omettiDosi(txt(m.avvisi, 500)), fonti: fonti };
+        if (/^[A-E]$/.test(txt(m.livello, 2))) o.livello = txt(m.livello, 2);
+        mol.push(o);
+      });
+      if (!mol.length) { errori.push(txt(b.nome, 60) + ': scartato (nessuna molecola valida)'); return; }
+      out.push({ id: 'imp-' + slug(b.nome), nome: txt(b.nome, 120), gene: txt(b.gene, 40), uniprot: txt(b.uniprot, 20), chembl: txt(b.chembl, 30), sinonimi: arr(b.sinonimi).slice(0, 30).map((s) => txt(s, 120)).filter(Boolean),
+        tipo: txt(b.tipo, 160), via: txt(b.via, 240), ruolo: txt(b.ruolo, 700), lacune: txt(b.lacune, 700), molecole: mol, fonti: arr(b.fonti).slice(0, 10).map(fonteValida).filter(Boolean),
+        importato: true, verificato_da_galenica: false });
+    });
+    return { ok: out.length > 0, errori: errori, bersagli: out };
+  }
+
+  // ---------- Ricerca da preparare per la sessione ----------
+  const BANCHE = [
+    ['PubMed', (q) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + q],
+    ['ChEMBL', (q) => 'https://www.ebi.ac.uk/chembl/g/#search_results/all/query=' + q],
+    ['UniProt', (q) => 'https://www.uniprot.org/uniprotkb?query=' + q],
+    ['Open Targets', (q) => 'https://platform.opentargets.org/search?q=' + q],
+    ['PubChem', (q) => 'https://pubchem.ncbi.nlm.nih.gov/#query=' + q],
+    ['DrugBank', (q) => 'https://go.drugbank.com/unearth/q?searcher=drugs&query=' + q]
+  ];
+
+  /** Testo da incollare in sessione + link di ricerca nelle banche dati (non verificati dalla piattaforma). */
+  function preparaRicerca(q, opzioni) {
+    const dom = txt(q, 200).replace(/["«»]/g, "'");
+    const ctx = txt(opzioni && opzioni.contesto, 300).replace(/["«»]/g, "'");
+    const enc = encodeURIComponent(dom);
+    const testo = [
+      'RICERCA PER BERSAGLIO – Piattaforma Galenica',
+      'Bersaglio o meccanismo: «' + dom + '»' + (ctx ? '\nContesto: ' + ctx : ''),
+      '',
+      'Che cosa fare:',
+      '1. Identifica il bersaglio (nome ufficiale, gene, UniProt, ChEMBL) e il processo biologico in cui agisce.',
+      '2. Elenca le molecole e i farmaci che agiscono su di esso: approvati, in sperimentazione clinica, candidati preclinici e prodotti naturali. Per ognuno: tipo di azione (inibitore, agonista, modulatore…), stato di sviluppo e classe.',
+      '3. Per ogni molecola cita almeno una fonte verificabile (PMID, DOI o scheda di banca dati con il suo identificativo). Senza fonte non inserire la molecola.',
+      '4. Consulta: ChEMBL, IUPHAR/BPS Guide to Pharmacology, DrugBank, UniProt, Open Targets, PubChem, PubMed; Embase e Cochrane se accessibili.',
+      '5. Segnala nelle lacune ciò che non hai potuto verificare.',
+      '',
+      'Regole: nessuna dose inventata (solo se riportata da una fonte citata, con la popolazione); i dati preclinici vanno etichettati come tali; l’omeopatia è evidenza contesa; le sostanze tossiche o psicoattive solo come informazione di sicurezza; nessuna raccomandazione terapeutica; il livello A–E si indica solo se esiste evidenza clinica citata.',
+      '',
+      'Rispondi con un JSON nel formato «' + FORMATO + '», da incollare nella scheda «Carica il risultato» della piattaforma:',
+      JSON.stringify(ESEMPIO, null, 1)
+    ].join('\n');
+    return { testo: testo, link: BANCHE.map((b) => ({ nome: b[0], url: b[1](enc) })) };
+  }
+
+  const Bers = { FORMATO, ESEMPIO, norm, cerca, schedePerMolecola, validaBersagli, preparaRicerca };
+  if (typeof module !== 'undefined' && module.exports) module.exports = Bers;
+  else root.Bers = Bers;
+})(typeof window !== 'undefined' ? window : globalThis);

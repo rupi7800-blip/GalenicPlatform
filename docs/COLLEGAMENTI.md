@@ -50,9 +50,9 @@ Regole di importazione (applicate dal codice, non dalla fiducia):
 ## Test
 
 ```bash
-node tests/test-collegamenti.js        # logica (22 test)
+node tests/test-collegamenti.js        # logica (29 test, compresa la ricerca per bersaglio)
 python3 -m http.server 8777 &          # poi:
-node tests/e2e.js 8777                 # browser (18 controlli, richiede Playwright)
+node tests/e2e.js 8777                 # browser (29 controlli, richiede Playwright)
 ```
 
 ## Limiti del filtro delle dosi
@@ -64,3 +64,10 @@ node tests/e2e.js 8777                 # browser (18 controlli, richiede Playwri
 Il pulsante «Genera proposte per l'obiettivo» confronta le schede della patologia scelta e le voci delle fonti collegate (pertinenza per `termini_ricerca`, migliore livello di evidenza, numero e verifica delle fonti) e costruisce tre ipotesi: base clinica documentata (livelli A/B, classi distinte), base clinica più candidati preclinici, esplorazione per nuovi composti. Per ogni componente mostra motivi, sicurezza, interazioni citate e le **dosi solo se documentate** (campo `dosi_documentate` della scheda: `testo`, `popolazione`, `fonti` come PMID; oppure dose riportata nel testo di un'evidenza che cita fonti). Esclusi: sola sicurezza, voci senza fonti, omeopatia (E). Le proposte sono ipotesi di ricerca non validate; le interazioni tra componenti restano da verificare.
 
 Campi dati aggiuntivi: `gruppo_alternative` (opzioni equivalenti: una sola per proposta), `escludi_proposte` (motivo di esclusione: esito negativo, supporto, intervento non farmacologico). Le dosi da testo si leggono solo per studi preclinici (livello C) con una sola fonte.
+
+## Ricerca per bersaglio (vista «Bersagli»)
+
+- Catalogo: `data/bersagli.json` (formato `galenica-bersagli-v1`): bersaglio (gene, UniProt, ChEMBL, sinonimi) e molecole con azione, stato, classe, fonti. Il primo catalogo viene da ChEMBL 34 (meccanismi curati).
+- Ricerca: per nome, gene, sinonimo, molecola o parola del meccanismo (italiano e inglese); in più corrispondenza testuale nelle schede e nelle fonti collegate (mai le voci di sola sicurezza).
+- Se il bersaglio non c'è: «Prepara la ricerca per la sessione» genera il testo da incollare in sessione, con le regole e il formato di risposta, più i link di ricerca nelle banche dati.
+- Risultato elaborato in sessione: si incolla in «Carica il risultato». Si scartano molecole senza fonte, sostanze tossiche o psicoattive, indirizzi non https; le dosi nei testi sono omesse. Resta sul dispositivo, segnalato come non verificato. Per renderlo permanente per tutti, va aggiunto a `data/bersagli.json` con fonti controllate.
