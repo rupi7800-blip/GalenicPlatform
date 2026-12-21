@@ -218,9 +218,7 @@
     "fpps",
     "farnesil pirofosfato sintasi",
     "farnesyl pyrophosphate synthase",
-    "farnesil difosfato sintasi",
-    "prenilazione",
-    "bisfosfonati azotati"
+    "farnesil difosfato sintasi"
    ],
    "tipo": "Enzima (prenil-transferasi)",
    "via": "Via del mevalonato: biosintesi degli isoprenoidi e del colesterolo",
@@ -396,8 +394,7 @@
     "recettore dell'ormone paratiroideo",
     "recettore del paratormone",
     "parathyroid hormone receptor",
-    "pth/pthrp receptor",
-    "gpcr classe b"
+    "pth/pthrp receptor"
    ],
    "tipo": "Recettore accoppiato a proteine G (classe B/secretina)",
    "via": "Segnale Gs/adenilato ciclasi e fosfolipasi C; sviluppo osseo e omeostasi del calcio",

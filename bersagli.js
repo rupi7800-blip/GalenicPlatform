@@ -86,16 +86,24 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
   };
 
   const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 60) || 'bersaglio';
+  /** «farmaco» resta tale solo se lo stato dice chiaramente che è approvato (fase 4); in ogni altro caso la molecola è «sperimentale». «naturale» resta. */
+  const APPROVATO = /approv|fase\s*4|phase\s*(4|iv)\b/i;
+  const tipoPrudente = (tipo, stato) => (tipo === 'naturale' ? 'naturale' : tipo === 'farmaco' && APPROVATO.test(stato) ? 'farmaco' : 'sperimentale');
   const RIF = { PMID: /^\d{1,9}$/, DOI: /^10\.\d{4,9}\/\S+$/, CHEMBL: /^CHEMBL\d+$/, UNIPROT: /^[A-Z0-9]{6,10}$/ };
   /** Una fonte vale solo con un identificativo nel formato del suo tipo, oppure (altri tipi) con un indirizzo https. */
   const fonteValida = (f) => {
     if (!f || typeof f !== 'object') return null;
-    const tipo = txt(f.tipo, 20), rif = txt(f.rif, 120), u = Coll.urlSicuro(txt(f.url, 400));
+    const tipo = txt(f.tipo, 20), rif = tx(f.rif, 120), u = Coll.urlSicuro(txt(f.url, 400));
     const o = { tipo: tipo, rif: rif, titolo: tx(f.titolo, 300), anno: txt(String(f.anno == null ? '' : f.anno), 12) };
     if (!o.tipo || !o.rif || !o.titolo) return null;
     const re = RIF[tipo.toUpperCase()];
     if (re ? !re.test(rif) : !u) return null;
-    if (u) o.url = u;
+    // Il link nasce dall'identificativo, non dall'indirizzo fornito: testo e destinazione coincidono.
+    const T = tipo.toUpperCase();
+    if (T === 'PMID' || T === 'DOI') return o;
+    if (T === 'UNIPROT') o.url = 'https://www.uniprot.org/uniprotkb/' + encodeURIComponent(rif) + '/entry';
+    else if (T === 'CHEMBL') o.url = 'https://www.ebi.ac.uk/chembl/g/#search_results/all/query=' + encodeURIComponent(rif);
+    else if (u) o.url = u;
     return o;
   };
 
@@ -116,7 +124,7 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
         if (Coll.soloSicurezza({ nome: nome, nome_scientifico: '', slug: '', composti: arr(m.sinonimi).map((s) => ({ nome: txt(s, 120) })) })) { errori.push(nome + ': scartata (sostanza tossica o psicoattiva: solo informazione di sicurezza)'); return; }
         const fonti = arr(m.fonti).slice(0, 10).map(fonteValida).filter(Boolean);
         if (!fonti.length) { errori.push(nome + ': scartata (nessuna fonte valida)'); return; }
-        const o = { nome: Coll.omettiDosi(nome), sinonimi: arr(m.sinonimi).slice(0, 20).map((s) => tx(s, 120)).filter(Boolean), chembl: txt(m.chembl, 30), azione: tx(m.azione, 80), stato: tx(m.stato, 120), tipo: ['farmaco', 'sperimentale', 'naturale'].indexOf(txt(m.tipo, 40)) >= 0 ? txt(m.tipo, 40) : 'sperimentale', classe: tx(m.classe, 120),
+        const o = { nome: Coll.omettiDosi(nome), sinonimi: arr(m.sinonimi).slice(0, 20).map((s) => tx(s, 120)).filter(Boolean), chembl: txt(m.chembl, 30), azione: tx(m.azione, 80), stato: tx(m.stato, 120), tipo: tipoPrudente(txt(m.tipo, 40), tx(m.stato, 120)), classe: tx(m.classe, 120),
           note: tx(m.note, 700), avvisi: tx(m.avvisi, 500), fonti: fonti };
         mol.push(o);
       });
@@ -162,7 +170,10 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
     return { testo: testo, link: BANCHE.map((b) => ({ nome: b[0], url: b[1](enc) })) };
   }
 
-  const Bers = { FORMATO, ESEMPIO, norm, cerca, schedePerMolecola, validaBersagli, preparaRicerca };
+  /** Ripassa una voce già salvata dal dispositivo dalle stesse regole del caricamento (null se non più valida). */
+  const ripulisci = (b) => { const r = validaBersagli({ formato: FORMATO, bersagli: [b] }); return r.ok ? r.bersagli[0] : null; };
+
+  const Bers = { FORMATO, APPROVATO, ripulisci, ESEMPIO, norm, cerca, schedePerMolecola, validaBersagli, preparaRicerca };
   if (typeof module !== 'undefined' && module.exports) module.exports = Bers;
   else root.Bers = Bers;
 })(typeof window !== 'undefined' ? window : globalThis);

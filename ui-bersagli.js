@@ -9,7 +9,7 @@
     let raw = null;
     try { raw = localStorage.getItem(K); } catch (e) { return []; }
     if (raw === null) return [];
-    try { const v = JSON.parse(raw); return Array.isArray(v) ? v.filter((b) => b && typeof b === 'object' && Array.isArray(b.molecole)) : []; }
+    try { const v = JSON.parse(raw); return Array.isArray(v) ? v.filter((b) => b && typeof b === 'object' && Array.isArray(b.molecole)).map(Bers.ripulisci).filter(Boolean) : []; }
     catch (e) { try { localStorage.setItem(K + '.corrotto', raw); } catch (x) { /* spazio esaurito */ } return []; }
   };
   const salva = () => localStorage.setItem(K, JSON.stringify(importati));
@@ -31,7 +31,7 @@
   }
 
   function molecola(m, b, evid) {
-    const sp = m.tipo !== 'farmaco' || /precl|sperim|fase\s*[123]\b|tradiz/i.test(String(m.stato));
+    const sp = m.tipo !== 'farmaco' || !Bers.APPROVATO.test(String(m.stato));
     let h = '<div class="card"><b>' + esc(m.nome) + '</b> ';
     h += '<span class="chip">' + esc(m.azione) + '</span><span class="chip">' + esc(m.stato) + '</span>' + (m.classe ? '<span class="chip">' + esc(m.classe) + '</span>' : '') + (m.chembl ? '<span class="chip">' + esc(m.chembl) + '</span>' : '');
     if (evid) h += '<div class="fonti">Trovata tramite questa molecola.</div>';
