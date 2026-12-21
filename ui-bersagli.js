@@ -107,5 +107,13 @@
   };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-bz]'); if (!b) return; const f = az[b.dataset.bz]; if (f) f(b.dataset); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && (e.target.id === 'b-q' || e.target.id === 'b-ctx')) az.cerca(); });
+  // La scheda Bersagli non dipende da ui-collegamenti.js: anche se il browser conserva una copia vecchia di quel file, il pulsante apre la vista giusta.
+  const vie = document.getElementById('vie');
+  if (vie) vie.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-vista=bersagli]'); if (!b) return;
+    e.stopPropagation(); document.body.dataset.vista = 'bersagli';
+    document.querySelectorAll('#vie button').forEach((x) => x.classList.toggle('on', x === b));
+    vistaBersagli();
+  }, true);
   carica();
 })();
