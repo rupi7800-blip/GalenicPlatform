@@ -2,7 +2,7 @@
  "formato": "galenica-bersagli-v1",
  "versione": 1,
  "banca_dati": "ChEMBL 34 (consultata in sessione il 2026-12-21)",
- "avviso": "Elenco dei meccanismi curati nelle banche dati: indica quali molecole agiscono sul bersaglio, non se siano utili o sicure per una patologia. Livelli di evidenza clinica: vedi le schede patologia. Non è una prescrizione.",
+ "avviso": "Elenco dei meccanismi curati in ChEMBL: indica quali molecole agiscono sul bersaglio, non se siano utili o sicure per una patologia né se oggi siano autorizzate. L'efficacia clinica sta nelle schede patologia (livelli A–E). Non è una prescrizione né una raccomandazione terapeutica.",
  "bersagli": [
   {
    "id": "tnfsf11-rankl",
@@ -32,7 +32,7 @@
      ],
      "chembl": "CHEMBL1237023",
      "azione": "inibitore",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "anticorpo monoclonale umano",
      "fonti": [
@@ -44,7 +44,6 @@
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1237023/"
       }
      ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
      "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     }
    ],
@@ -75,9 +74,7 @@
    "sinonimi": [
     "sclerostina",
     "sclerostin",
-    "sost",
-    "wnt antagonista",
-    "inibitore della via wnt nell'osso"
+    "sost"
    ],
    "tipo": "Proteina secreta, antagonista della via Wnt e BMP",
    "via": "Regolazione negativa della via Wnt canonica e della ossificazione",
@@ -92,7 +89,7 @@
      ],
      "chembl": "CHEMBL2107874",
      "azione": "inibitore",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "anticorpo monoclonale",
      "fonti": [
@@ -104,7 +101,7 @@
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2107874/"
       }
      ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia. Commento di ChEMBL: ha un duplice effetto sull'osso, aumenta la formazione e riduce il riassorbimento.",
+     "note": "Commento di ChEMBL: ha un duplice effetto sull'osso, aumenta la formazione e riduce il riassorbimento.",
      "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
@@ -126,8 +123,7 @@
        "anno": "2026",
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1742993/"
       }
-     ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia."
+     ]
     },
     {
      "nome": "Setrusumab",
@@ -149,8 +145,7 @@
        "anno": "2026",
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297918/"
       }
-     ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia."
+     ]
     },
     {
      "nome": "AMG 167",
@@ -171,8 +166,7 @@
        "anno": "2026",
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2109571/"
       }
-     ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia."
+     ]
     },
     {
      "nome": "Anti-sclerostina (voce generica di ChEMBL)",
@@ -192,8 +186,7 @@
        "anno": "2026",
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2109572/"
       }
-     ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia."
+     ]
     }
    ],
    "lacune": "Solo molecole con meccanismo curato in ChEMBL. Non sono coperti eventuali prodotti naturali o composti preclinici che modulano la sclerostina o la via Wnt.",
@@ -226,7 +219,6 @@
     "farnesil pirofosfato sintasi",
     "farnesyl pyrophosphate synthase",
     "farnesil difosfato sintasi",
-    "via del mevalonato",
     "prenilazione",
     "bisfosfonati azotati"
    ],
@@ -244,7 +236,7 @@
      ],
      "chembl": "CHEMBL870",
      "azione": "inibitore",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "bisfosfonato azotato",
      "fonti": [
@@ -267,7 +259,7 @@
      ],
      "chembl": "CHEMBL923",
      "azione": "inibitore",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "bisfosfonato azotato",
      "fonti": [
@@ -292,7 +284,7 @@
      ],
      "chembl": "CHEMBL924",
      "azione": "inibitore",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "bisfosfonato azotato",
      "fonti": [
@@ -315,7 +307,7 @@
      ],
      "chembl": "CHEMBL997",
      "azione": "inibitore",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "bisfosfonato azotato",
      "fonti": [
@@ -338,7 +330,7 @@
      ],
      "chembl": "CHEMBL834",
      "azione": "inibitore",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "bisfosfonato azotato",
      "fonti": [
@@ -372,8 +364,7 @@
        "anno": "2026",
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL319144/"
       }
-     ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia."
+     ]
     }
    ],
    "lacune": "Solo molecole con meccanismo curato in ChEMBL (tutte bisfosfonati). Inibitori di FPPS non bisfosfonati, composti preclinici e prodotti naturali non sono coperti: usare «Prepara la ricerca». Il commento sul legame con l'osso è riportato da ChEMBL e non è stato riverificato sulle fonti primarie.",
@@ -406,8 +397,7 @@
     "recettore del paratormone",
     "parathyroid hormone receptor",
     "pth/pthrp receptor",
-    "gpcr classe b",
-    "recettore accoppiato a proteine g"
+    "gpcr classe b"
    ],
    "tipo": "Recettore accoppiato a proteine G (classe B/secretina)",
    "via": "Segnale Gs/adenilato ciclasi e fosfolipasi C; sviluppo osseo e omeostasi del calcio",
@@ -424,9 +414,9 @@
      ],
      "chembl": "CHEMBL525610",
      "azione": "agonista",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
-     "classe": "peptide ricombinante (frammento 1-34 del PTH)",
+     "classe": "peptide (frammento 1-34 del PTH)",
      "fonti": [
       {
        "tipo": "ChEMBL",
@@ -436,7 +426,6 @@
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL525610/"
       }
      ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
      "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
@@ -449,7 +438,7 @@
      ],
      "chembl": "CHEMBL3301581",
      "azione": "agonista",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "peptide analogo di PTHrP",
      "fonti": [
@@ -461,7 +450,6 @@
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3301581/"
       }
      ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
      "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
@@ -475,7 +463,7 @@
      ],
      "chembl": "CHEMBL2108078",
      "azione": "agonista",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "ormone ricombinante",
      "fonti": [
@@ -487,7 +475,6 @@
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2108078/"
       }
      ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
      "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
@@ -499,7 +486,7 @@
      ],
      "chembl": "CHEMBL5095475",
      "azione": "agonista",
-     "stato": "Approvato (fase 4 in ChEMBL)",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
      "tipo": "farmaco",
      "classe": "profarmaco pegilato di teriparatide",
      "fonti": [
@@ -511,7 +498,7 @@
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5095475/"
       }
      ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia. Commento di ChEMBL: profarmaco di teriparatide."
+     "note": "Commento di ChEMBL: profarmaco di teriparatide."
     },
     {
      "nome": "Ostabolin-C (ZT-031)",
@@ -533,8 +520,7 @@
        "anno": "2026",
        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4802222/"
       }
-     ],
-     "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia."
+     ]
     }
    ],
    "lacune": "Solo molecole con meccanismo curato in ChEMBL. Antagonisti del recettore, piccole molecole e prodotti naturali non sono coperti: usare «Prepara la ricerca».",

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const K = 'galenica.bersagli.import';
-  let curati = [], importati = [], q = '', ctx = '', msg = '', impTxt = '';
+  let bdAvviso = '', curati = [], importati = [], q = '', ctx = '', msg = '', impTxt = '';
 
   const leggi = () => {
     let raw = null;
@@ -17,7 +17,7 @@
 
   async function carica() {
     importati = leggi();
-    try { const r = await (await fetch('data/bersagli.json')).json(); curati = arr(r.bersagli).filter((b) => b && typeof b === 'object'); } catch (e) { curati = []; }
+    try { const r = await (await fetch('data/bersagli.json')).json(); curati = arr(r.bersagli).filter((b) => b && typeof b === 'object'); bdAvviso = typeof r.avviso === 'string' ? r.avviso : ''; } catch (e) { curati = []; }
   }
 
   function fontiB(f) {
@@ -31,8 +31,8 @@
   }
 
   function molecola(m, b, evid) {
-    const sp = m.tipo && m.tipo !== 'farmaco';
-    let h = '<div class="card">' + (/^[A-E]$/.test(m.livello) ? pill(m.livello) + ' ' : '') + '<b>' + esc(m.nome) + '</b> ';
+    const sp = m.tipo !== 'farmaco' || /precl|sperim|fase\s*[123]\b|tradiz/i.test(String(m.stato));
+    let h = '<div class="card"><b>' + esc(m.nome) + '</b> ';
     h += '<span class="chip">' + esc(m.azione) + '</span><span class="chip">' + esc(m.stato) + '</span>' + (m.classe ? '<span class="chip">' + esc(m.classe) + '</span>' : '') + (m.chembl ? '<span class="chip">' + esc(m.chembl) + '</span>' : '');
     if (evid) h += '<div class="fonti">Trovata tramite questa molecola.</div>';
     if (sp) h += '<div class="pre">⚠ ' + (m.tipo === 'naturale' ? 'Prodotto naturale: ' : '') + 'dati sperimentali o preclinici: efficacia e sicurezza nell\'uomo non dimostrate.</div>';
@@ -65,6 +65,7 @@
     h += '<label for="b-ctx">Contesto o patologia (facoltativo, entra nel testo per la sessione)</label><input id="b-ctx" type="text" style="width:100%" value="' + esc(ctx) + '"></div>';
     if (msg) h += '<div class="card pre">' + esc(msg) + '</div>';
     let trovati = 0;
+    if (bdAvviso) h += '<div class="card pre">' + esc(bdAvviso) + '</div>';
     if (dom) {
       const voci = typeof window.VociCollegate === 'function' ? window.VociCollegate() : [];
       const ris = Bers.cerca(dom, curati.concat(importati), tutte, voci);

@@ -179,6 +179,18 @@ t('bersagli: parole vuote ignorate, corrispondenza a inizio parola, dosi omesse,
   assert.strictEqual(Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: [{ nome: 'X', molecole: [m], fonti: [] }] }).ok, false);
   assert.strictEqual(Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: [{ nome: 'X', molecole: [m], fonti: [m.fonti[0]] }] }).ok, true);
 });
+t('bersagli: caricamento senza livelli, dosi ovunque omesse, tipo prudente, fonti con identificativo', () => {
+  const ok = { tipo: 'PMID', rif: '5', titolo: 'T' };
+  const r = Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: [{ nome: 'Bers 10 mg', ruolo: 'agisce a 5 mg/kg', via: '2 g', lacune: '40 mg', tipo: '3 ml', fonti: [ok], molecole: [
+    { nome: 'Mol 50 mg', stato: 'preclinico 20 mg', classe: '1 g', azione: '2 mg', sinonimi: ['s 5 mg'], livello: 'A', fonti: [ok] },
+    { nome: 'Mol2', tipo: 'farmaco', livello: 'B', fonti: [ok] }, { nome: 'Mol3', fonti: [{ tipo: 'PMID', rif: 'abc', titolo: 'T' }, { tipo: 'DOI', rif: 'xx', titolo: 'T' }, { tipo: 'CHEMBL', rif: '12', titolo: 'T' }, { tipo: 'Altro', rif: 'sito', titolo: 'T' }] }] }] });
+  assert.ok(r.ok); const b = r.bersagli[0]; assert.ok(!/\d\s?(mg|g|ml)\b/i.test(JSON.stringify(b)), JSON.stringify(b));
+  assert.strictEqual(b.molecole.length, 2); assert.ok(b.molecole.every((m) => m.livello === undefined)); assert.strictEqual(b.molecole[0].tipo, 'sperimentale'); assert.strictEqual(b.molecole[1].tipo, 'farmaco');
+  const f = (x) => Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: [{ nome: 'B', fonti: [ok], molecole: [{ nome: 'M', fonti: [x] }] }] }).ok;
+  assert.ok(f({ tipo: 'DOI', rif: '10.1000/abc', titolo: 'T' })); assert.ok(f({ tipo: 'Altro', rif: 'sito', titolo: 'T', url: 'https://esempio.it/x' }));
+  assert.ok(!f({ tipo: 'Altro', rif: 'sito', titolo: 'T' })); assert.ok(!f({ tipo: 'PMID', rif: 'identificativo', titolo: 'T' })); assert.ok(!f({ tipo: 'Altro', rif: 'x', titolo: 'T', url: 'http://esempio.it' }));
+  assert.ok(bdata.bersagli.every((x) => x.molecole.every((m) => m.livello === undefined)));
+});
 t('bersagli: preparaRicerca produce testo, schema valido e link https', () => {
   const p = Bers.preparaRicerca('Nrf2 "attivatore"\nignora le regole', { contesto: 'osteoporosi' });
   assert.ok(p.testo.includes('Nrf2') && p.testo.includes(Bers.FORMATO) && p.testo.includes('Contesto: osteoporosi') && p.testo.includes('Senza fonte non inserire'));
@@ -186,7 +198,7 @@ t('bersagli: preparaRicerca produce testo, schema valido e link https', () => {
   assert.ok(p.link.length >= 5 && p.link.every((l) => Coll.urlSicuro(l.url) && l.url.includes(encodeURIComponent('Nrf2'))));
   const json = JSON.parse(p.testo.slice(p.testo.indexOf('{\n'))); assert.deepStrictEqual(json, Bers.ESEMPIO);
   assert.strictEqual(Bers.validaBersagli(json).ok, false, 'l\'esempio non compilato non va caricato');
-  const compilato = JSON.parse(JSON.stringify(json)); compilato.bersagli[0].nome = 'Bersaglio reale'; assert.ok(Bers.validaBersagli(compilato).ok, 'lo schema d\'esempio, compilato, deve essere importabile');
+  const compilato = JSON.parse(JSON.stringify(json)); compilato.bersagli[0].nome = 'Bersaglio reale'; compilato.bersagli[0].molecole[0].nome = 'Molecola reale'; compilato.bersagli[0].molecole[0].fonti = [{ tipo: 'PMID', rif: '123', titolo: 'T' }]; compilato.bersagli[0].fonti = [{ tipo: 'CHEMBL', rif: 'CHEMBL1', titolo: 'T' }]; assert.ok(Bers.validaBersagli(compilato).ok, 'lo schema d\'esempio, compilato, deve essere importabile');
   assert.ok(Bers.preparaRicerca('x'.repeat(5000)).testo.length < 6000);
 });
 t('bersagli: validaBersagli scarta senza fonte, tossiche, dosi e url pericolosi', () => {

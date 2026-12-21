@@ -5,6 +5,7 @@
   const Coll = typeof require !== 'undefined' && typeof module !== 'undefined' ? require('./collegamenti.js') : root.Coll;
   const FORMATO = 'galenica-bersagli-v1';
   const arr = (x) => (Array.isArray(x) ? x : []);
+  const tx = (x, max) => Coll.omettiDosi(txt(x, max));
   const txt = (x, max) => (typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max || 600) : '');
 
   /** Minuscolo, senza accenti né punteggiatura. */
@@ -78,18 +79,23 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
     formato: FORMATO,
     bersagli: [{
       nome: 'Nome del bersaglio', gene: 'SIMBOLO', uniprot: '', chembl: '', sinonimi: ['sinonimo'], tipo: 'enzima | recettore | via di segnale…', via: 'via o processo biologico', ruolo: 'ruolo del bersaglio, con fonte',
-      molecole: [{ nome: 'Nome molecola', sinonimi: [], chembl: '', azione: 'inibitore | agonista | modulatore…', stato: 'approvato | sperimentale | preclinico | tradizionale', tipo: 'farmaco | sperimentale | naturale', classe: 'classe', livello: 'A|B|C|D|E (solo se esiste evidenza clinica citata)', note: 'senza dosi', avvisi: 'sicurezza, se documentata',
-        fonti: [{ tipo: 'PMID | DOI | ChEMBL | UniProt | Altro', rif: 'identificativo', titolo: 'titolo', anno: 'AAAA', url: 'https://…' }] }],
+      molecole: [{ nome: 'Nome molecola', sinonimi: [], chembl: '', azione: 'inibitore | agonista | modulatore…', stato: 'approvato | sperimentale | preclinico | tradizionale', tipo: 'farmaco | sperimentale | naturale', classe: 'classe', note: 'senza dosi', avvisi: 'sicurezza, se documentata',
+        fonti: [{ tipo: 'PMID | DOI | ChEMBL | UniProt | Altro (con url https)', rif: 'identificativo nel formato del tipo (PMID solo cifre, DOI 10.xxxx/…, CHEMBL123…)', titolo: 'titolo', anno: 'AAAA', url: 'https://…' }] }],
       lacune: 'che cosa non è stato possibile verificare', fonti: [{ tipo: 'ChEMBL | UniProt | PMID', rif: 'identificativo', titolo: 'titolo della scheda o dell\'articolo', anno: 'AAAA', url: 'https://…' }]
     }]
   };
 
   const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 60) || 'bersaglio';
+  const RIF = { PMID: /^\d{1,9}$/, DOI: /^10\.\d{4,9}\/\S+$/, CHEMBL: /^CHEMBL\d+$/, UNIPROT: /^[A-Z0-9]{6,10}$/ };
+  /** Una fonte vale solo con un identificativo nel formato del suo tipo, oppure (altri tipi) con un indirizzo https. */
   const fonteValida = (f) => {
     if (!f || typeof f !== 'object') return null;
-    const o = { tipo: txt(f.tipo, 20), rif: txt(f.rif, 80), titolo: txt(f.titolo, 300), anno: txt(String(f.anno == null ? '' : f.anno), 12) };
+    const tipo = txt(f.tipo, 20), rif = txt(f.rif, 120), u = Coll.urlSicuro(txt(f.url, 400));
+    const o = { tipo: tipo, rif: rif, titolo: tx(f.titolo, 300), anno: txt(String(f.anno == null ? '' : f.anno), 12) };
     if (!o.tipo || !o.rif || !o.titolo) return null;
-    const u = Coll.urlSicuro(txt(f.url, 400)); if (u) o.url = u;
+    const re = RIF[tipo.toUpperCase()];
+    if (re ? !re.test(rif) : !u) return null;
+    if (u) o.url = u;
     return o;
   };
 
@@ -105,19 +111,18 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
       if (!bfonti.length) { errori.push(txt(b.nome, 60) + ': scartato (il bersaglio non ha una fonte valida)'); return; }
       const mol = [];
       arr(b.molecole).slice(0, 100).forEach((m, j) => {
-        const nome = m && txt(m.nome, 160);
+        const nome = m && tx(m.nome, 160);
         if (!nome) { errori.push(txt(b.nome, 60) + ', molecola ' + (j + 1) + ': nome mancante'); return; }
         if (Coll.soloSicurezza({ nome: nome, nome_scientifico: '', slug: '', composti: arr(m.sinonimi).map((s) => ({ nome: txt(s, 120) })) })) { errori.push(nome + ': scartata (sostanza tossica o psicoattiva: solo informazione di sicurezza)'); return; }
         const fonti = arr(m.fonti).slice(0, 10).map(fonteValida).filter(Boolean);
         if (!fonti.length) { errori.push(nome + ': scartata (nessuna fonte valida)'); return; }
-        const o = { nome: nome, sinonimi: arr(m.sinonimi).slice(0, 20).map((s) => txt(s, 120)).filter(Boolean), chembl: txt(m.chembl, 30), azione: txt(m.azione, 80), stato: txt(m.stato, 120), tipo: txt(m.tipo, 40), classe: txt(m.classe, 120),
-          note: Coll.omettiDosi(txt(m.note, 700)), avvisi: Coll.omettiDosi(txt(m.avvisi, 500)), fonti: fonti };
-        if (/^[A-E]$/.test(txt(m.livello, 2))) o.livello = txt(m.livello, 2);
+        const o = { nome: Coll.omettiDosi(nome), sinonimi: arr(m.sinonimi).slice(0, 20).map((s) => tx(s, 120)).filter(Boolean), chembl: txt(m.chembl, 30), azione: tx(m.azione, 80), stato: tx(m.stato, 120), tipo: ['farmaco', 'sperimentale', 'naturale'].indexOf(txt(m.tipo, 40)) >= 0 ? txt(m.tipo, 40) : 'sperimentale', classe: tx(m.classe, 120),
+          note: tx(m.note, 700), avvisi: tx(m.avvisi, 500), fonti: fonti };
         mol.push(o);
       });
       if (!mol.length) { errori.push(txt(b.nome, 60) + ': scartato (nessuna molecola valida)'); return; }
-      out.push({ id: 'imp-' + slug(b.nome), nome: txt(b.nome, 120), gene: txt(b.gene, 40), uniprot: txt(b.uniprot, 20), chembl: txt(b.chembl, 30), sinonimi: arr(b.sinonimi).slice(0, 30).map((s) => txt(s, 120)).filter(Boolean),
-        tipo: txt(b.tipo, 160), via: txt(b.via, 240), ruolo: txt(b.ruolo, 700), lacune: txt(b.lacune, 700), molecole: mol, fonti: bfonti,
+      out.push({ id: 'imp-' + slug(b.nome), nome: tx(b.nome, 120), gene: txt(b.gene, 40), uniprot: txt(b.uniprot, 20), chembl: txt(b.chembl, 30), sinonimi: arr(b.sinonimi).slice(0, 30).map((s) => tx(s, 120)).filter(Boolean),
+        tipo: tx(b.tipo, 160), via: tx(b.via, 240), ruolo: tx(b.ruolo, 700), lacune: tx(b.lacune, 700), molecole: mol, fonti: bfonti,
         importato: true, verificato_da_galenica: false });
     });
     return { ok: out.length > 0, errori: errori, bersagli: out };
@@ -149,7 +154,7 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
       '4. Consulta: ChEMBL, IUPHAR/BPS Guide to Pharmacology, DrugBank, UniProt, Open Targets, PubChem, PubMed; Embase e Cochrane se accessibili.',
       '5. Segnala nelle lacune ciò che non hai potuto verificare.',
       '',
-      'Regole: nessuna dose inventata (solo se riportata da una fonte citata, con la popolazione); i dati preclinici vanno etichettati come tali; l’omeopatia è evidenza contesa; le sostanze tossiche o psicoattive solo come informazione di sicurezza; nessuna raccomandazione terapeutica; il livello A–E si indica solo se esiste evidenza clinica citata.',
+      'Regole: nessuna dose (non vengono caricate); i dati preclinici vanno etichettati come tali (tipo «sperimentale» o «naturale»); l’omeopatia è evidenza contesa; le sostanze tossiche o psicoattive solo come informazione di sicurezza; nessuna raccomandazione terapeutica e nessun livello di evidenza A–E (restano nelle schede patologia); ogni fonte con identificativo verificabile (PMID, DOI, ChEMBL, UniProt) o indirizzo https.',
       '',
       'Rispondi con un JSON nel formato «' + FORMATO + '», da incollare nella scheda «Carica il risultato» della piattaforma:',
       JSON.stringify(ESEMPIO, null, 1)

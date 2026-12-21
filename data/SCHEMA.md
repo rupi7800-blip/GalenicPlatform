@@ -23,6 +23,6 @@ F = {"tipo":"PMID|DOI|Trattato|Altro","rif":"","titolo":"","anno":"","url":""}
 ## Catalogo bersagli: data/bersagli.json
 
 `{ "formato":"galenica-bersagli-v1", "banca_dati":"", "avviso":"", "bersagli":[{ "id","nome","gene","uniprot","chembl","sinonimi":[],"tipo","via","ruolo","lacune","fonti":[F],
-  "molecole":[{ "nome","sinonimi":[],"chembl","azione":"inibitore|agonista|…","stato","tipo":"farmaco|sperimentale|naturale","classe","livello":"A-E (facoltativo, solo con evidenza clinica citata)","note","avvisi","fonti":[F] }] }] }`
+  "molecole":[{ "nome","sinonimi":[],"chembl","azione":"inibitore|agonista|…","stato","tipo":"farmaco|sperimentale|naturale","classe","note","avvisi","fonti":[F] }] }] }`
 
-Ogni molecola ha almeno una fonte; nessuna dose. Il collegamento molecola → scheda patologia è calcolato dai nomi, non scritto a mano.
+Ogni molecola ha almeno una fonte con identificativo verificabile; nessuna dose; nessun livello A–E (restano nelle schede patologia); `tipo` diverso da `farmaco` (o stato preclinico/sperimentale) mostra l'avviso preclinico. Il collegamento molecola → scheda patologia è calcolato dai nomi, non scritto a mano.
