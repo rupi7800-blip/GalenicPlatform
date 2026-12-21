@@ -192,7 +192,7 @@ t('bersagli: preparaRicerca produce testo, schema valido e link https', () => {
 t('bersagli: validaBersagli scarta senza fonte, tossiche, dosi e url pericolosi', () => {
   const fonte = { tipo: 'PMID', rif: '1', titolo: 'T', anno: '2020', url: 'javascript:alert(1)' };
   const r = Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: [
-    { nome: 'Bersaglio <img src=x onerror=alert(1)>', molecole: [
+    { nome: 'Bersaglio <img src=x onerror=alert(1)>', fonti: [{ tipo: 'PMID', rif: '3', titolo: 'Fonte bersaglio' }], molecole: [
       { nome: 'Buona', livello: 'AB', note: 'Dose 500 mg al giorno e 20%', fonti: [fonte, { tipo: 'x' }], extra: 'scartato', __proto__: { x: 1 } },
       { nome: 'Senza fonti', fonti: [] },
       { nome: 'Amanita muscaria', fonti: [fonte] },
