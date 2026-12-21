@@ -87,8 +87,10 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
 
   const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 60) || 'bersaglio';
   /** «farmaco» resta tale solo se lo stato dice chiaramente che è approvato (fase 4); in ogni altro caso la molecola è «sperimentale». «naturale» resta. */
-  const APPROVATO = /approv|fase\s*4|phase\s*(4|iv)\b/i;
-  const tipoPrudente = (tipo, stato) => (tipo === 'naturale' ? 'naturale' : tipo === 'farmaco' && APPROVATO.test(stato) ? 'farmaco' : 'sperimentale');
+  const NEGATO = /\b(non|not|un|dis|pre)[\s-]*approv|attesa|pending|ritirat|withdrawn|revocat|revoked|sospes|suspended/i;
+  const POSITIVO = /\bapprovat[oaie]\b|\bapproved\b|fase\s*(4|iv)\b|phase\s*(4|iv)\b/i;
+  const eApprovato = (stato) => !NEGATO.test(String(stato)) && POSITIVO.test(String(stato));
+  const tipoPrudente = (tipo, stato) => (tipo === 'naturale' ? 'naturale' : tipo === 'farmaco' && eApprovato(stato) ? 'farmaco' : 'sperimentale');
   const RIF = { PMID: /^\d{1,9}$/, DOI: /^10\.\d{4,9}\/\S+$/, CHEMBL: /^CHEMBL\d+$/, UNIPROT: /^[A-Z0-9]{6,10}$/ };
   /** Una fonte vale solo con un identificativo nel formato del suo tipo, oppure (altri tipi) con un indirizzo https. */
   const fonteValida = (f) => {
@@ -173,7 +175,7 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
   /** Ripassa una voce già salvata dal dispositivo dalle stesse regole del caricamento (null se non più valida). */
   const ripulisci = (b) => { const r = validaBersagli({ formato: FORMATO, bersagli: [b] }); return r.ok ? r.bersagli[0] : null; };
 
-  const Bers = { FORMATO, APPROVATO, ripulisci, ESEMPIO, norm, cerca, schedePerMolecola, validaBersagli, preparaRicerca };
+  const Bers = { FORMATO, eApprovato, ripulisci, ESEMPIO, norm, cerca, schedePerMolecola, validaBersagli, preparaRicerca };
   if (typeof module !== 'undefined' && module.exports) module.exports = Bers;
   else root.Bers = Bers;
 })(typeof window !== 'undefined' ? window : globalThis);

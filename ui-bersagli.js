@@ -31,7 +31,7 @@
   }
 
   function molecola(m, b, evid) {
-    const sp = m.tipo !== 'farmaco' || !Bers.APPROVATO.test(String(m.stato));
+    const sp = m.tipo !== 'farmaco' || !Bers.eApprovato(m.stato);
     let h = '<div class="card"><b>' + esc(m.nome) + '</b> ';
     h += '<span class="chip">' + esc(m.azione) + '</span><span class="chip">' + esc(m.stato) + '</span>' + (m.classe ? '<span class="chip">' + esc(m.classe) + '</span>' : '') + (m.chembl ? '<span class="chip">' + esc(m.chembl) + '</span>' : '');
     if (evid) h += '<div class="fonti">Trovata tramite questa molecola.</div>';

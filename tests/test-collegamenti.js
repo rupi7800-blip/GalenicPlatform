@@ -195,11 +195,12 @@ t('bersagli: «farmaco» solo se approvato; link dall\'identificativo; ripulisci
   const ok = { tipo: 'PMID', rif: '5', titolo: 'T', url: 'https://altro.example/x' };
   const mk = (tipo, stato) => Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: [{ nome: 'B', fonti: [ok], molecole: [{ nome: 'M', tipo: tipo, stato: stato, fonti: [ok] }] }] }).bersagli[0].molecole[0];
   assert.strictEqual(mk('farmaco', 'Phase 2').tipo, 'sperimentale'); assert.strictEqual(mk('farmaco', 'investigational').tipo, 'sperimentale'); assert.strictEqual(mk('farmaco', '').tipo, 'sperimentale');
+  ['non approvato', 'Not approved (Phase 2)', 'approval pending', 'unapproved', 'in attesa di approvazione', 'pre-approval', 'approvazione ritirata', 'withdrawn after approval', 'disapproved'].forEach((x) => assert.strictEqual(mk('farmaco', x).tipo, 'sperimentale', x));
   assert.strictEqual(mk('farmaco', 'Fase 4 in ChEMBL').tipo, 'farmaco'); assert.strictEqual(mk('farmaco', 'approvato').tipo, 'farmaco'); assert.strictEqual(mk('naturale', 'approvato').tipo, 'naturale'); assert.strictEqual(mk(undefined, 'approvato').tipo, 'sperimentale');
   assert.strictEqual(mk('farmaco', 'approvato').fonti[0].url, undefined);
   const u = Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: [{ nome: 'B', fonti: [{ tipo: 'UniProt', rif: 'P14324', titolo: 'T', url: 'https://altro.example/x' }], molecole: [{ nome: 'M', fonti: [ok] }] }] }).bersagli[0].fonti[0];
   assert.strictEqual(u.url, 'https://www.uniprot.org/uniprotkb/P14324/entry');
-  assert.ok(bdata.bersagli.every((x) => x.molecole.every((m) => m.tipo !== 'farmaco' || Bers.APPROVATO.test(m.stato))));
+  assert.ok(bdata.bersagli.every((x) => x.molecole.every((m) => m.tipo !== 'farmaco' || Bers.eApprovato(m.stato))));
   const vecchio = { id: 'x', nome: 'Salvato', fonti: [ok], molecole: [{ nome: 'M 50 mg', tipo: 'farmaco', stato: 'Phase 2', fonti: [ok] }] };
   const r = Bers.ripulisci(vecchio); assert.strictEqual(r.molecole[0].tipo, 'sperimentale'); assert.ok(!/50 mg/.test(r.molecole[0].nome)); assert.strictEqual(Bers.ripulisci({ nome: 'Senza molecole', molecole: [] }), null);
 });
