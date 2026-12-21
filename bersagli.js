@@ -166,7 +166,9 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
       '',
       'Regole: nessuna dose (non vengono caricate); i dati preclinici vanno etichettati come tali (tipo «sperimentale» o «naturale»); l’omeopatia è evidenza contesa; le sostanze tossiche o psicoattive solo come informazione di sicurezza; nessuna raccomandazione terapeutica e nessun livello di evidenza A–E (restano nelle schede patologia); ogni fonte con identificativo verificabile (PMID, DOI, ChEMBL, UniProt) o indirizzo https.',
       '',
-      'Rispondi con un JSON nel formato «' + FORMATO + '», da incollare nella scheda «Carica il risultato» della piattaforma:',
+      'Che cosa fare del risultato:',
+      'A. Se questa sessione ha il repository GalenicPlatform: inserisci il risultato direttamente nel catalogo `data/bersagli.json` (voce con «id» in minuscolo, stesse regole e stesso formato delle voci esistenti, link delle schede ChEMBL/UniProt nel campo «url»; se il bersaglio c’è già, aggiungi le molecole nuove senza duplicati). Poi esegui `node tests/test-collegamenti.js` e `node tests/e2e.js <porta>`, correggi gli errori, fai il commit sul ramo di lavoro e dimmi che cosa hai aggiunto e che cosa manca. Non aprire una PR se non te lo chiedo.',
+      'B. Se non hai accesso al repository: rispondi con un JSON nel formato «' + FORMATO + '», da incollare nella scheda «Carica il risultato» della piattaforma:',
       JSON.stringify(ESEMPIO, null, 1)
     ].join('\n');
     return { testo: testo, link: BANCHE.map((b) => ({ nome: b[0], url: b[1](enc) })) };
