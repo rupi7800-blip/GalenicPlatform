@@ -14,13 +14,15 @@
   const EQUIV = { inhibitor: ['inibitore', 'inibitori'], inibitore: ['inhibitor'], inibitori: ['inhibitor'], agonist: ['agonista'], agonista: ['agonist'], antagonist: ['antagonista'], antagonista: ['antagonist'],
     receptor: ['recettore'], recettore: ['receptor'], enzyme: ['enzima'], enzima: ['enzyme'], kinase: ['chinasi'], chinasi: ['kinase'], bone: ['osso', 'osseo'], osso: ['bone'], osseo: ['bone'],
     antibody: ['anticorpo'], anticorpo: ['antibody'], sclerostin: ['sclerostina'], sclerostina: ['sclerostin'] };
-  const token = (q) => norm(q).split(' ').filter((t) => t.length > 1);
+  const STOP = ['di', 'del', 'della', 'dello', 'dei', 'delle', 'degli', 'da', 'dal', 'dalla', 'in', 'nel', 'nella', 'su', 'sul', 'sulla', 'per', 'con', 'e', 'ed', 'il', 'lo', 'la', 'le', 'gli', 'un', 'una', 'the', 'of', 'and', 'for', 'to', 'on', 'in', 'a'];
+const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.indexOf(t) < 0);
   const varianti = (t) => [t].concat(EQUIV[t] || []);
 
   const haystack = (b) => norm([b.nome, b.gene, b.uniprot, b.chembl, arr(b.sinonimi).join(' '), b.tipo, b.via, b.ruolo].join(' '));
   const hayMol = (m) => norm([m.nome, arr(m.sinonimi).join(' '), m.chembl, m.azione, m.classe, m.stato, m.note].join(' '));
   const hayNomi = (b) => norm([b.nome, b.gene, arr(b.sinonimi).join(' ')].join(' '));
-  const contiene = (h, t) => varianti(t).some((v) => h.indexOf(v) >= 0);
+  // Corrispondenza per inizio di parola (non per pezzo di parola); con 2 lettere solo parola intera.
+  const contiene = (h, t) => varianti(t).some((v) => (v.length >= 3 ? (' ' + h).indexOf(' ' + v) >= 0 : (' ' + h + ' ').indexOf(' ' + v + ' ') >= 0));
 
   /** Cerca nei bersagli catalogati, nelle schede patologia e nelle voci delle fonti collegate. */
   function cerca(q, bersagli, schede, voci) {
@@ -42,11 +44,11 @@
       if (!p) return;
       arr(p.composti).forEach((c) => {
         const h = norm([c.nome, c.classe, c.meccanismo, c.sintesi].join(' '));
-        if (T.every((t) => contiene(h, t))) ris.schede.push({ tipo: 'composto', patologia: p.id, patologiaNome: p.nome, nome: c.nome, livello: c.livello, testo: c.meccanismo });
+        if (T.every((t) => contiene(h, t))) ris.schede.push({ tipo: 'composto', patologia: p.id, patologiaNome: p.nome, nome: Coll.omettiDosi(c.nome), livello: c.livello, testo: Coll.omettiDosi(c.meccanismo) });
       });
       arr(p.meccanismi).forEach((m) => {
         const h = norm([m.nome, m.descrizione].join(' '));
-        if (T.every((t) => contiene(h, t))) ris.schede.push({ tipo: 'meccanismo', patologia: p.id, patologiaNome: p.nome, nome: m.nome, testo: m.descrizione });
+        if (T.every((t) => contiene(h, t))) ris.schede.push({ tipo: 'meccanismo', patologia: p.id, patologiaNome: p.nome, nome: Coll.omettiDosi(m.nome), testo: Coll.omettiDosi(m.descrizione) });
       });
     });
     ris.schede = ris.schede.slice(0, 30);
@@ -78,7 +80,7 @@
       nome: 'Nome del bersaglio', gene: 'SIMBOLO', uniprot: '', chembl: '', sinonimi: ['sinonimo'], tipo: 'enzima | recettore | via di segnale…', via: 'via o processo biologico', ruolo: 'ruolo del bersaglio, con fonte',
       molecole: [{ nome: 'Nome molecola', sinonimi: [], chembl: '', azione: 'inibitore | agonista | modulatore…', stato: 'approvato | sperimentale | preclinico | tradizionale', tipo: 'farmaco | sperimentale | naturale', classe: 'classe', livello: 'A|B|C|D|E (solo se esiste evidenza clinica citata)', note: 'senza dosi', avvisi: 'sicurezza, se documentata',
         fonti: [{ tipo: 'PMID | DOI | ChEMBL | UniProt | Altro', rif: 'identificativo', titolo: 'titolo', anno: 'AAAA', url: 'https://…' }] }],
-      lacune: 'che cosa non è stato possibile verificare', fonti: []
+      lacune: 'che cosa non è stato possibile verificare', fonti: [{ tipo: 'ChEMBL | UniProt | PMID', rif: 'identificativo', titolo: 'titolo della scheda o dell\'articolo', anno: 'AAAA', url: 'https://…' }]
     }]
   };
 
@@ -98,6 +100,9 @@
     const out = [];
     arr(json.bersagli).slice(0, 50).forEach((b, i) => {
       if (!b || typeof b !== 'object' || !txt(b.nome, 120)) { errori.push('bersaglio ' + (i + 1) + ': nome mancante'); return; }
+      if (/^nome del bersaglio$/i.test(txt(b.nome, 120))) { errori.push('esempio non compilato: sostituisci i segnaposto'); return; }
+      const bfonti = arr(b.fonti).slice(0, 10).map(fonteValida).filter(Boolean);
+      if (!bfonti.length) { errori.push(txt(b.nome, 60) + ': scartato (il bersaglio non ha una fonte valida)'); return; }
       const mol = [];
       arr(b.molecole).slice(0, 100).forEach((m, j) => {
         const nome = m && txt(m.nome, 160);
@@ -112,7 +117,7 @@
       });
       if (!mol.length) { errori.push(txt(b.nome, 60) + ': scartato (nessuna molecola valida)'); return; }
       out.push({ id: 'imp-' + slug(b.nome), nome: txt(b.nome, 120), gene: txt(b.gene, 40), uniprot: txt(b.uniprot, 20), chembl: txt(b.chembl, 30), sinonimi: arr(b.sinonimi).slice(0, 30).map((s) => txt(s, 120)).filter(Boolean),
-        tipo: txt(b.tipo, 160), via: txt(b.via, 240), ruolo: txt(b.ruolo, 700), lacune: txt(b.lacune, 700), molecole: mol, fonti: arr(b.fonti).slice(0, 10).map(fonteValida).filter(Boolean),
+        tipo: txt(b.tipo, 160), via: txt(b.via, 240), ruolo: txt(b.ruolo, 700), lacune: txt(b.lacune, 700), molecole: mol, fonti: bfonti,
         importato: true, verificato_da_galenica: false });
     });
     return { ok: out.length > 0, errori: errori, bersagli: out };

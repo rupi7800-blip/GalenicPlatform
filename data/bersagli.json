@@ -45,7 +45,7 @@
       }
      ],
      "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
-     "avvisi": "ChEMBL segnala un avviso di sicurezza in scheda tecnica (black box): leggere la scheda tecnica."
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     }
    ],
    "lacune": "ChEMBL riporta un solo composto con meccanismo curato su questo bersaglio. Altri modulatori (per esempio candidati preclinici o prodotti naturali) non sono coperti da questa banca dati: usare «Prepara la ricerca» per cercarli in sessione.",
@@ -105,7 +105,7 @@
       }
      ],
      "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia. Commento di ChEMBL: ha un duplice effetto sull'osso, aumenta la formazione e riduce il riassorbimento.",
-     "avvisi": "ChEMBL segnala un avviso di sicurezza in scheda tecnica (black box): leggere la scheda tecnica."
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
      "nome": "Blosozumab",
@@ -437,7 +437,7 @@
       }
      ],
      "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
-     "avvisi": "ChEMBL segnala un avviso di sicurezza in scheda tecnica (black box): leggere la scheda tecnica."
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
      "nome": "Abaloparatide",
@@ -462,7 +462,7 @@
       }
      ],
      "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
-     "avvisi": "ChEMBL segnala un avviso di sicurezza in scheda tecnica (black box): leggere la scheda tecnica."
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
      "nome": "Ormone paratiroideo 1-84 (PTH)",
@@ -488,7 +488,7 @@
       }
      ],
      "note": "Meccanismo curato in ChEMBL; non è una valutazione di efficacia o sicurezza nella patologia.",
-     "avvisi": "ChEMBL segnala un avviso di sicurezza in scheda tecnica (black box): leggere la scheda tecnica."
+     "avvisi": "Il campo «avviso di sicurezza» (black box) in ChEMBL è attivo per questa molecola; può non coincidere con la scheda tecnica attuale: leggerla."
     },
     {
      "nome": "Palopegteriparatide",

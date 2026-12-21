@@ -88,12 +88,13 @@ const porta = process.argv[2] || '8765';
   assert.ok((await pg.locator('#app a[href^="https://pubmed.ncbi.nlm.nih.gov/?term="]').count()) === 1 && (await pg.locator('#app a[href^="https://www.ebi.ac.uk/chembl"]').count()) === 1); ok('nessun risultato: testo pronto per la sessione e link alle banche dati');
   await pg.click('button[data-bz=copia]'); await pg.waitForTimeout(300);
   assert.ok((await pg.innerText('#b-stato')).includes('copiato')); assert.strictEqual(await pg.evaluate(() => navigator.clipboard.readText()), prep); ok('copia negli appunti del testo per la sessione');
-  const risultato = { formato: 'galenica-bersagli-v1', bersagli: [{ nome: 'Zzbers <img src=x onerror="window.__xss=1">', gene: 'ZZB', sinonimi: ['zzbers'], molecole: [
+  const risultato = { formato: 'galenica-bersagli-v1', bersagli: [{ nome: 'Zzbers <img src=x onerror="window.__xss=1">', gene: 'ZZB', sinonimi: ['zzbers'], fonti: [{ tipo: 'PMID', rif: '9', titolo: 'Fonte del bersaglio' }], molecole: [
     { nome: 'Molecola prova', azione: 'inibitore', stato: 'preclinico', tipo: 'naturale', note: 'Dose 300 mg', fonti: [{ tipo: 'PMID', rif: '1', titolo: 'Titolo', anno: '2020', url: 'javascript:window.__xss=2' }] },
     { nome: 'Senza fonti', fonti: [] }, { nome: 'Amanita muscaria', fonti: [{ tipo: 'PMID', rif: '2', titolo: 'T' }] }] }] };
   await pg.click('summary:has-text("Carica il risultato")'); await pg.fill('#b-imp', '{non json'); await pg.click('button[data-bz=carica]'); await pg.waitForTimeout(200);
   assert.ok((await pg.innerText('#app')).includes('non è un JSON valido')); ok('caricamento: JSON non valido rifiutato');
-  await pg.click('summary:has-text("Carica il risultato")'); await pg.fill('#b-imp', JSON.stringify(risultato)); await pg.click('button[data-bz=carica]'); await pg.waitForTimeout(200);
+  await pg.click('button[data-bz=cerca]'); await pg.waitForTimeout(200); await pg.click('summary:has-text("Carica il risultato")'); assert.strictEqual(await pg.inputValue('#b-imp'), '{non json'); ok('il testo da caricare non si perde premendo Cerca');
+  await pg.fill('#b-imp', JSON.stringify(risultato)); await pg.click('button[data-bz=carica]'); await pg.waitForTimeout(200);
   t = await pg.innerText('#app'); assert.ok(t.includes('Caricati 1 bersagli') && t.includes('scartati: 2') && t.includes('Restano non verificati')); ok('caricamento: valido accettato, senza fonti e tossica scartate');
   await pg.fill('#b-q', 'zzbers'); await pg.click('button[data-bz=cerca]'); await pg.waitForTimeout(200);
   t = await pg.innerText('#app'); assert.ok(t.includes('Molecola prova') && t.includes('non verificato dalla piattaforma') && t.includes('Prodotto naturale') && !t.includes('300 mg'));

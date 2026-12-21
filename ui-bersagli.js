@@ -3,10 +3,11 @@
 (function () {
   'use strict';
   const K = 'galenica.bersagli.import';
-  let curati = [], importati = [], q = '', ctx = '', msg = '';
+  let curati = [], importati = [], q = '', ctx = '', msg = '', impTxt = '';
 
   const leggi = () => {
-    const raw = localStorage.getItem(K);
+    let raw = null;
+    try { raw = localStorage.getItem(K); } catch (e) { return []; }
     if (raw === null) return [];
     try { const v = JSON.parse(raw); return Array.isArray(v) ? v.filter((b) => b && typeof b === 'object' && Array.isArray(b.molecole)) : []; }
     catch (e) { try { localStorage.setItem(K + '.corrotto', raw); } catch (x) { /* spazio esaurito */ } return []; }
@@ -57,7 +58,8 @@
   }
 
   function vistaBersagli() {
-    const dom = q.trim();
+    const dom = q.trim(), vecchio = document.getElementById('b-imp'), imp = vecchio ? vecchio.value : impTxt;
+    impTxt = imp;
     let h = '<h2>Ricerca per meccanismo o bersaglio</h2><div class="card"><div>Scrivi un bersaglio (per esempio «sclerostina», «RANKL», «recettore PTH1R») o un meccanismo («inibitore della farnesil pirofosfato sintasi»): la piattaforma elenca le molecole e i farmaci che agiscono su di esso. Se non lo trova, prepara la ricerca da copiare in sessione.</div>';
     h += '<div class="rb" style="margin-top:8px"><input id="b-q" type="search" aria-label="Bersaglio o meccanismo" placeholder="Bersaglio o meccanismo…" value="' + esc(q) + '"><button data-bz="cerca">Cerca</button></div>';
     h += '<label for="b-ctx">Contesto o patologia (facoltativo, entra nel testo per la sessione)</label><input id="b-ctx" type="text" style="width:100%" value="' + esc(ctx) + '"></div>';
@@ -77,7 +79,7 @@
       h += '<h3>Apri la ricerca nelle banche dati</h3><div>' + p.link.map((l) => '<a class="chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.nome) + '</a>').join('') + '</div><div class="fonti">Link di ricerca: la piattaforma non ne ha verificato il funzionamento e alcune banche dati richiedono accesso o cambiano indirizzo.</div></div></details>';
     }
     h += '<details class="sez"><summary><span>Carica il risultato elaborato in sessione' + (importati.length ? '<span class="n">' + importati.length + ' caricati</span>' : '') + '</span></summary><div class="corpo"><div>Incolla il JSON nel formato «galenica-bersagli-v1». Le molecole senza fonte valida e le sostanze tossiche o psicoattive vengono scartate; le dosi nei testi sono omesse. Il risultato resta nel tuo dispositivo e viene segnalato come non verificato.</div>';
-    h += '<textarea id="b-imp" class="prep" aria-label="Risultato da caricare" placeholder=\'{"formato":"galenica-bersagli-v1","bersagli":[…]}\'></textarea><div><button data-bz="carica">Carica il risultato</button>' + (importati.length ? ' <button data-bz="svuota">Rimuovi i risultati caricati</button>' : '') + '</div></div></details>';
+    h += '<textarea id="b-imp" class="prep" aria-label="Risultato da caricare" placeholder=\'{"formato":"galenica-bersagli-v1","bersagli":[…]}\'>' + esc(imp) + '</textarea><div><button data-bz="carica">Carica il risultato</button>' + (importati.length ? ' <button data-bz="svuota">Rimuovi i risultati caricati</button>' : '') + '</div></div></details>';
     app.innerHTML = h;
   }
   window.vistaBersagli = vistaBersagli;
@@ -96,7 +98,7 @@
       let j; try { j = JSON.parse(t.value); } catch (e) { msg = 'Il testo incollato non è un JSON valido.'; return vistaBersagli(); }
       const r = Bers.validaBersagli(j);
       if (!r.ok) { msg = 'Caricamento rifiutato: ' + r.errori.slice(0, 3).join('; '); return vistaBersagli(); }
-      r.bersagli.forEach((b) => { importati = importati.filter((x) => x.id !== b.id).concat([b]); });
+      impTxt = ''; r.bersagli.forEach((b) => { importati = importati.filter((x) => x.id !== b.id).concat([b]); });
       try { salva(); msg = 'Caricati ' + r.bersagli.length + ' bersagli' + (r.errori.length ? ' (scartati: ' + r.errori.length + ' — ' + r.errori.slice(0, 2).join('; ') + ')' : '') + '. Restano non verificati.'; } catch (e) { msg = 'Spazio esaurito: risultato non salvato.'; }
       vistaBersagli();
     },
