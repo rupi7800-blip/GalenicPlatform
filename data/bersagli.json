@@ -1,7 +1,7 @@
 {
  "formato": "galenica-bersagli-v1",
  "versione": 1,
- "banca_dati": "ChEMBL 34 (consultata in sessione il 2026-12-21)",
+ "banca_dati": "ChEMBL 34 e PubMed (consultati in sessione il 2026-12-21)",
  "avviso": "Elenco dei meccanismi curati in ChEMBL: indica quali molecole agiscono sul bersaglio, non se siano utili o sicure per una patologia né se oggi siano autorizzate. L'efficacia clinica sta nelle schede patologia (livelli A–E). Non è una prescrizione né una raccomandazione terapeutica.",
  "bersagli": [
   {
@@ -535,6 +535,198 @@
      "titolo": "Scheda proteina: PTH1R umano",
      "anno": "2026",
      "url": "https://www.uniprot.org/uniprotkb/Q03431/entry"
+    }
+   ]
+  },
+  {
+   "id": "pthlh-pthrp",
+   "nome": "PTHrP (proteina correlata all'ormone paratiroideo)",
+   "gene": "PTHLH",
+   "uniprot": "P12272",
+   "chembl": "CHEMBL3712869",
+   "sinonimi": [
+    "pthrp",
+    "pthlh",
+    "parathyroid hormone-related protein",
+    "proteina correlata al paratormone",
+    "pth-rp"
+   ],
+   "tipo": "Ormone peptidico che attiva il recettore PTH1R",
+   "via": "Segnale PTH1R/Gs/cAMP; sviluppo scheletrico, mineralizzazione ossea, differenziazione dei condrociti",
+   "ruolo": "Secondo le annotazioni di ChEMBL (Gene Ontology) agisce come ormone sul recettore PTH1R (via adenilato ciclasi) e partecipa allo sviluppo scheletrico e alla mineralizzazione ossea. Prodotto in eccesso dai tumori è un mediatore dell'ipercalcemia umorale paraneoplastica e della progressione tumorale; la revisione di PMID 35953108 ne descrive il ruolo anche nelle metastasi ossee. In cellule di carcinoma mammario MCF-7 gli effetti dipendono dalla via (autocrina/recettoriale o intracrina) e vanno in senso opposto (PMID 10803599).",
+   "lacune": "Non consultati: Embase, Cochrane, IUPHAR/BPS Guide to Pharmacology, DrugBank, Open Targets. Non trovata una sperimentazione clinica umana di un anticorpo anti-PTHrP né il nome dell'anticorpo umanizzato; la voce CAL di ChEMBL non è identificata. Non cercati: antagonisti peptidici del recettore, piccole molecole, prodotti naturali. La ricerca in PubMed su PTHrP, inibitori e metastasi ossee del carcinoma mammario ha dato 1555 risultati: ne ho letti 8, quasi tutti non pertinenti. Secondo PMID 41065553 i bisfosfonati, a differenza degli inibitori di HIF-2, non riducono PTHrP.",
+   "molecole": [
+    {
+     "nome": "Anticorpo monoclonale umanizzato anti-PTHrP (non nominato nelle fonti)",
+     "sinonimi": [
+      "anti-pthrp",
+      "anticorpo neutralizzante pthrp"
+     ],
+     "chembl": "",
+     "azione": "inibitore (neutralizza PTHrP)",
+     "stato": "preclinico: studi su modelli animali",
+     "tipo": "sperimentale",
+     "classe": "anticorpo monoclonale umanizzato diretto contro PTHrP(1-34)",
+     "note": "Deriva da un anticorpo di topo contro i primi 34 aminoacidi; l'epitopo sta tra i residui 20 e 30. Blocca in vitro la produzione di cAMP indotta da PTHrP. Nei modelli animali di ipercalcemia umorale da xenotrapianto riduce la calcemia e, nel ratto, la riduce anche quando bisfosfonato e calcitonina non funzionano più. Nessun risultato clinico umano verificato in questa ricerca.",
+     "avvisi": "Dati solo su animali e cellule: efficacia e sicurezza nell'uomo non dimostrate.",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "15517871",
+       "titolo": "Anticorpo monoclonale umanizzato contro PTHrP e sua efficacia nell'ipercalcemia umorale (Anticancer Res)",
+       "anno": "2004"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "14613038",
+       "titolo": "Anticorpo anti-PTHrP umanizzato per ipercalcemia e cachessia da neoplasia (Semin Oncol)",
+       "anno": "2003"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "15930357",
+       "titolo": "Il riassorbimento renale di calcio da PTHrP nell'ipercalcemia refrattaria agli inibitori degli osteoclasti (Clin Cancer Res)",
+       "anno": "2005"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "19346515",
+       "titolo": "Base strutturale della discriminazione tra PTHrP e PTH da parte di un anticorpo neutralizzante (J Biol Chem)",
+       "anno": "2009"
+      }
+     ]
+    },
+    {
+     "nome": "CAL (voce di ChEMBL: inibitore di PTHrP)",
+     "sinonimi": [
+      "cal",
+      "chembl2109562"
+     ],
+     "chembl": "CHEMBL2109562",
+     "azione": "inibitore (indicato da ChEMBL)",
+     "stato": "sperimentale: fase 2 secondo ChEMBL; identità e stato attuale da verificare",
+     "tipo": "sperimentale",
+     "classe": "molecola non identificata: ChEMBL non riporta il nome esteso né la struttura",
+     "note": "ChEMBL la classifica come inibitore di PTHrP con interazione diretta; il riferimento citato è una voce del dizionario dei farmaci oncologici del NCI. Non è stato possibile collegarla con certezza a un prodotto noto.",
+     "avvisi": "",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL2109562",
+       "titolo": "Scheda composto e meccanismo (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2109562/"
+      }
+     ]
+    },
+    {
+     "nome": "Belzutifan (PT2977), inibitore di HIF-2",
+     "sinonimi": [
+      "belzutifan",
+      "pt2977",
+      "inibitore hif-2"
+     ],
+     "chembl": "",
+     "azione": "inibitore indiretto: riduce l'espressione di PTHrP",
+     "stato": "stato di sviluppo e autorizzazione non verificati in questa ricerca; citato per l'effetto su PTHrP",
+     "tipo": "sperimentale",
+     "classe": "inibitore di HIF-2 (fattore inducibile dall'ipossia)",
+     "note": "Nel carcinoma renale a cellule chiare con ipercalcemia paraneoplastica la molecola ha ridotto PTHrP circolante e ha corretto rapidamente la calcemia nei pazienti descritti; a differenza dei bisfosfonati abbassa PTHrP. Meccanismo: HIF-2 attiva la trascrizione del gene PTHLH. Numero di pazienti e durata non verificati.",
+     "avvisi": "Effetto riportato in un solo studio, su un tipo di tumore: non estendibile ad altre condizioni.",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "41065553",
+       "titolo": "Regolazione di PTHrP da parte di HIF-2 e ipercalcemia paraneoplastica nel carcinoma renale a cellule chiare (Cancer Discov)",
+       "anno": "2025"
+      }
+     ]
+    },
+    {
+     "nome": "PT2399, inibitore di HIF-2",
+     "sinonimi": [
+      "pt2399"
+     ],
+     "chembl": "",
+     "azione": "inibitore indiretto: riduce l'espressione di PTHrP",
+     "stato": "preclinico: tumorgraft di carcinoma renale",
+     "tipo": "sperimentale",
+     "classe": "inibitore di HIF-2",
+     "note": "Nei modelli di tumorgraft con ipercalcemia ha spesso normalizzato la calcemia, ridotto PTHrP circolante e il legame di HIF-2 sul promotore di PTHLH.",
+     "avvisi": "Dati preclinici: efficacia nell'uomo non dimostrata.",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "41065553",
+       "titolo": "Regolazione di PTHrP da parte di HIF-2 e ipercalcemia paraneoplastica nel carcinoma renale a cellule chiare (Cancer Discov)",
+       "anno": "2025"
+      }
+     ]
+    },
+    {
+     "nome": "Abaloparatide (analogo di PTHrP 1-34)",
+     "sinonimi": [
+      "abaloparatide",
+      "abaloparatida",
+      "tymlos",
+      "eladynos"
+     ],
+     "chembl": "CHEMBL3301581",
+     "azione": "agonista di PTH1R: imita l'azione di PTHrP, non la inibisce",
+     "stato": "Fase 4 in ChEMBL (approvato in almeno un paese; autorizzazione attuale da verificare)",
+     "tipo": "farmaco",
+     "classe": "peptide analogo di PTHrP(1-34)",
+     "note": "Si lega al recettore PTH1R preferendo la conformazione RG, con segnale cAMP più breve rispetto al PTH 1-34 (dati in cellule). Una revisione riporta aumento della densità ossea più rapido di teriparatide e riduzione delle fratture; i risultati clinici sono nella scheda osteoporosi.",
+     "avvisi": "Sicurezza: vedi la scheda tecnica del prodotto.",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "31136739",
+       "titolo": "Abaloparatide, farmaco osteoanabolico di seconda generazione: meccanismi molecolari (Biochem Pharmacol)",
+       "anno": "2019"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "26562265",
+       "titolo": "Selettività di legame di abaloparatide per le conformazioni di PTH1R (Endocrinology)",
+       "anno": "2016"
+      },
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL3301581",
+       "titolo": "Scheda composto e meccanismo (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3301581/"
+      }
+     ]
+    }
+   ],
+   "fonti": [
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL3712869",
+     "titolo": "Scheda bersaglio: PTHrP umana (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL3712869/"
+    },
+    {
+     "tipo": "UniProt",
+     "rif": "P12272",
+     "titolo": "Scheda proteina: PTHrP umana",
+     "anno": "2026",
+     "url": "https://www.uniprot.org/uniprotkb/P12272/entry"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "35953108",
+     "titolo": "PTHrP e neoplasie (Vitam Horm)",
+     "anno": "2022"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "10803599",
+     "titolo": "Crescita potenziata di cellule MCF-7 che sovraesprimono PTHrP (Endocrinology)",
+     "anno": "2000"
     }
    ]
   }

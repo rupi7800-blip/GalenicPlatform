@@ -148,7 +148,7 @@ t('bersagli: catalogo con fonti per ogni bersaglio e molecola', () => {
   bdata.bersagli.forEach((b) => {
     assert.match(b.chembl, /^CHEMBL\d+$/); assert.ok(b.fonti.length >= 1 && b.molecole.length >= 1, b.nome);
     b.fonti.concat(...b.molecole.map((m) => m.fonti)).forEach((f) => { assert.ok(f.tipo && f.rif && f.titolo, b.nome); assert.ok(!f.url || Coll.urlSicuro(f.url), 'url ' + f.url); });
-    b.molecole.forEach((m) => { assert.ok(m.fonti.length >= 1 && m.azione && m.stato, m.nome); assert.ok(m.fonti.some((f) => f.rif === m.chembl), m.nome + ': ChEMBL id non citato'); assert.ok(!Coll.soloSicurezza({ nome: m.nome })); });
+    b.molecole.forEach((m) => { assert.ok(m.fonti.length >= 1 && m.azione && m.stato, m.nome); assert.ok(!m.chembl || m.fonti.some((f) => f.rif === m.chembl), m.nome + ': ChEMBL id non citato'); assert.ok(!Coll.soloSicurezza({ nome: m.nome })); });
   });
 });
 t('bersagli: nel catalogo nessuna dose e nessun nome di persona', () => {
