@@ -71,3 +71,5 @@ Campi dati aggiuntivi: `gruppo_alternative` (opzioni equivalenti: una sola per p
 - Ricerca: per nome, gene, sinonimo, molecola o parola del meccanismo (italiano e inglese); in più corrispondenza testuale nelle schede e nelle fonti collegate (mai le voci di sola sicurezza).
 - Se il bersaglio non c'è: «Prepara la ricerca per la sessione» genera il testo da incollare in sessione, con le regole e il formato di risposta, più i link di ricerca nelle banche dati.
 - Risultato elaborato in sessione: si incolla in «Carica il risultato». Si scartano molecole senza fonte, sostanze tossiche o psicoattive, indirizzi non https; le dosi nei testi sono omesse. Resta sul dispositivo, segnalato come non verificato. Per renderlo permanente per tutti, va aggiunto a `data/bersagli.json` con fonti controllate.
+
+**Elenco delle ricerche (vista «Bersagli»).** Ogni ricerca fatta viene ricordata nel dispositivo (chiave `galenica.bersagli.cercati`, al massimo 30, la più recente per prima, senza doppioni) e compare in un elenco a tendina «Cercati in precedenza»; sceglierne una voce rifà la ricerca. «Svuota l'elenco» lo cancella. I dati corrotti vengono ignorati.

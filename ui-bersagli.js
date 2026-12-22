@@ -2,7 +2,7 @@
    Dipende da app.js (esc, pill, tutte, app, scheda), collegamenti.js (Coll) e bersagli.js (Bers). */
 (function () {
   'use strict';
-  const K = 'galenica.bersagli.import';
+  const K = 'galenica.bersagli.import', KC = 'galenica.bersagli.cercati', MAXC = 30;
   let bdAvviso = '', curati = [], importati = [], q = '', ctx = '', msg = '', impTxt = '';
 
   const leggi = () => {
@@ -11,6 +11,14 @@
     if (raw === null) return [];
     try { const v = JSON.parse(raw); return Array.isArray(v) ? v.filter((b) => b && typeof b === 'object' && Array.isArray(b.molecole)).map(Bers.ripulisci).filter(Boolean) : []; }
     catch (e) { try { localStorage.setItem(K + '.corrotto', raw); } catch (x) { /* spazio esaurito */ } return []; }
+  };
+  /** Elenco delle ricerche fatte (le più recenti per prime), conservato nel dispositivo. */
+  const leggiC = () => { try { const v = JSON.parse(localStorage.getItem(KC) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.trim()).slice(0, MAXC) : []; } catch (e) { return []; } };
+  let cercati = leggiC();
+  const ricorda = (t) => {
+    t = String(t || '').trim().slice(0, 200); if (!t) return;
+    cercati = [t].concat(cercati.filter((x) => x.toLowerCase() !== t.toLowerCase())).slice(0, MAXC);
+    try { localStorage.setItem(KC, JSON.stringify(cercati)); } catch (e) { /* spazio esaurito: l'elenco vale solo per questa visita */ }
   };
   const salva = () => localStorage.setItem(K, JSON.stringify(importati));
   const arr = (x) => (Array.isArray(x) ? x : []);
@@ -62,6 +70,7 @@
     impTxt = imp;
     let h = '<h2>Ricerca per meccanismo o bersaglio</h2><div class="card"><div>Scrivi un bersaglio (per esempio «sclerostina», «RANKL», «recettore PTH1R») o un meccanismo («inibitore della farnesil pirofosfato sintasi»): la piattaforma elenca le molecole e i farmaci che agiscono su di esso. Se non lo trova, prepara la ricerca da copiare in sessione.</div>';
     h += '<div class="rb" style="margin-top:8px"><input id="b-q" type="search" aria-label="Bersaglio o meccanismo" placeholder="Bersaglio o meccanismo…" value="' + esc(q) + '"><button data-bz="cerca">Cerca</button></div>';
+    if (cercati.length) h += '<div class="rb"><select id="b-rec" aria-label="Bersagli e meccanismi cercati in precedenza"><option value="">Cercati in precedenza (' + cercati.length + ')…</option>' + cercati.map((x, i) => '<option value="' + i + '">' + esc(x) + '</option>').join('') + '</select><button data-bz="svuotaC">Svuota l\'elenco</button></div>';
     h += '<label for="b-ctx">Contesto o patologia (facoltativo, entra nel testo per la sessione)</label><input id="b-ctx" type="text" style="width:100%" value="' + esc(ctx) + '"></div>';
     if (msg) h += '<div class="card pre">' + esc(msg) + '</div>';
     let trovati = 0;
@@ -86,7 +95,8 @@
   window.vistaBersagli = vistaBersagli;
 
   const az = {
-    cerca() { const i = document.getElementById('b-q'), c = document.getElementById('b-ctx'); q = i ? i.value : q; ctx = c ? c.value : ctx; msg = ''; vistaBersagli(); },
+    cerca() { const i = document.getElementById('b-q'), c = document.getElementById('b-ctx'); q = i ? i.value : q; ctx = c ? c.value : ctx; msg = ''; ricorda(q); vistaBersagli(); },
+    svuotaC() { cercati = []; try { localStorage.removeItem(KC); } catch (e) { /* niente da fare */ } vistaBersagli(); },
     scheda(d) { mostra('patologie'); scheda(d.id); },
     copia() {
       const t = document.getElementById('b-prep'), s = document.getElementById('b-stato'); if (!t) return;
@@ -106,6 +116,11 @@
     svuota() { if (!confirm('Rimuovere i risultati caricati?')) return; importati = []; salva(); msg = 'Risultati caricati rimossi.'; vistaBersagli(); }
   };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-bz]'); if (!b) return; const f = az[b.dataset.bz]; if (f) f(b.dataset); });
+  document.addEventListener('change', (e) => {
+    if (!e.target || e.target.id !== 'b-rec' || e.target.value === '') return;
+    const t = cercati[Number(e.target.value)]; if (typeof t !== 'string') return;
+    const c = document.getElementById('b-ctx'); ctx = c ? c.value : ctx; q = t; msg = ''; ricorda(t); vistaBersagli();
+  });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && (e.target.id === 'b-q' || e.target.id === 'b-ctx')) az.cerca(); });
   // La scheda Bersagli non dipende da ui-collegamenti.js: anche se il browser conserva una copia vecchia di quel file, il pulsante apre la vista giusta.
   const vie = document.getElementById('vie');
