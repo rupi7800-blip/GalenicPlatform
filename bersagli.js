@@ -177,7 +177,60 @@ const token = (q) => norm(q).split(' ').filter((t) => t.length > 1 && STOP.index
   /** Ripassa una voce già salvata dal dispositivo dalle stesse regole del caricamento (null se non più valida). */
   const ripulisci = (b) => { const r = validaBersagli({ formato: FORMATO, bersagli: [b] }); return r.ok ? r.bersagli[0] : null; };
 
-  const Bers = { FORMATO, eApprovato, ripulisci, ESEMPIO, norm, cerca, schedePerMolecola, validaBersagli, preparaRicerca };
+
+  const urlFonte = (f) => Coll.urlSicuro(f && f.url) || (f && f.tipo === 'PMID' ? 'https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(f.rif) : f && f.tipo === 'DOI' ? 'https://doi.org/' + encodeURI(f.rif) : '');
+  const rigaFonte = (f) => [f.tipo, f.rif].filter(Boolean).join(' ') + ' - ' + (f.titolo || '') + (f.anno ? ' (' + f.anno + ')' : '') + (urlFonte(f) ? ' - ' + urlFonte(f) : '');
+
+  /** Documento (elenco di blocchi per Pdf.crea) con i risultati di una o più ricerche.
+      elenco: [{ q, ris }] dove ris è il risultato di cerca(); opz: { avviso, data }. Solo testo già ripulito: nessuna dose. */
+  function documentoRicerche(elenco, opz) {
+    opz = opz || {};
+    const B = [{ t: 'h1', testo: 'Piattaforma Galenica - Ricerca per bersaglio o meccanismo' }];
+    B.push({ t: 'p', testo: 'Data: ' + txt(opz.data, 40) + ' - Ricerche incluse: ' + arr(elenco).length });
+    B.push({ t: 'avviso', testo: 'Strumento di ricerca e studio, non una prescrizione né una raccomandazione terapeutica. Il catalogo indica quali molecole agiscono sul bersaglio, non se siano utili, sicure o oggi autorizzate. Dati sperimentali, preclinici o naturali: efficacia e sicurezza nell\'uomo non dimostrate. Controllare sempre le fonti citate.' });
+    if (opz.avviso) B.push({ t: 'p', testo: txt(opz.avviso, 800) });
+    arr(elenco).forEach((e, i) => {
+      if (!e || typeof e !== 'object') return;
+      const ris = e.ris || { bersagli: [], schede: [], voci: [] };
+      B.push({ t: 'h2', testo: (i + 1) + '. Ricerca: ' + txt(e.q, 200) });
+      if (!arr(ris.bersagli).length) B.push({ t: 'p', testo: 'Nessun bersaglio catalogato corrisponde. Usare «Prepara la ricerca per la sessione» e caricare il risultato.' });
+      arr(ris.bersagli).forEach((r) => {
+        const b = r.bersaglio || {};
+        B.push({ t: 'h3', testo: txt(b.nome, 200) + (b.gene ? ' (gene ' + txt(b.gene, 40) + ')' : '') });
+        if (b.importato) B.push({ t: 'avviso', testo: 'Risultato caricato dalla sessione: non verificato dalla piattaforma. Controllare le fonti.' });
+        const ids = [b.uniprot && 'UniProt ' + b.uniprot, b.chembl && 'ChEMBL ' + b.chembl].filter(Boolean).join(' - ');
+        if (ids) B.push({ t: 'p', testo: ids });
+        if (b.tipo) B.push({ t: 'p', testo: 'Tipo: ' + txt(b.tipo, 400) });
+        if (b.via) B.push({ t: 'p', testo: 'Via o processo: ' + txt(b.via, 400) });
+        if (b.ruolo) B.push({ t: 'p', testo: txt(b.ruolo, 1500) });
+        arr(b.fonti).forEach((f) => { if (f && typeof f === 'object') B.push({ t: 'li', testo: 'Fonte: ' + rigaFonte(f) }); });
+        B.push({ t: 'p', testo: 'Molecole e farmaci che agiscono su questo bersaglio (' + arr(b.molecole).length + '):' });
+        arr(b.molecole).filter((m) => m && typeof m === 'object').forEach((m) => {
+          const sp = m.tipo !== 'farmaco' || !eApprovato(m.stato);
+          B.push({ t: 'sp' });
+          B.push({ t: 'h3', testo: txt(m.nome, 200) });
+          B.push({ t: 'p', testo: [m.azione && 'Azione: ' + m.azione, m.stato && 'Stato: ' + m.stato, m.classe && 'Classe: ' + m.classe, m.chembl && 'ChEMBL ' + m.chembl].filter(Boolean).map((x) => txt(x, 300)).join(' - ') });
+          if (sp) B.push({ t: 'avviso', testo: (m.tipo === 'naturale' ? 'Prodotto naturale: ' : '') + 'dati sperimentali o preclinici: efficacia e sicurezza nell\'uomo non dimostrate.' });
+          if (m.note) B.push({ t: 'p', testo: txt(m.note, 1500) });
+          if (m.avvisi) B.push({ t: 'avviso', testo: txt(m.avvisi, 800) });
+          arr(m.fonti).forEach((f) => { if (f && typeof f === 'object') B.push({ t: 'li', testo: 'Fonte: ' + rigaFonte(f) }); });
+        });
+        if (b.lacune) B.push({ t: 'p', testo: 'Lacune e limiti: ' + txt(b.lacune, 1500) });
+        B.push({ t: 'sp' });
+      });
+      if (arr(ris.schede).length) {
+        B.push({ t: 'h3', testo: 'Nelle schede patologia (corrispondenza testuale, non una mappa dei bersagli)' });
+        arr(ris.schede).forEach((s) => B.push({ t: 'li', testo: txt(s.nome, 200) + ' - ' + txt(s.tipo, 40) + ' - ' + txt(s.patologiaNome, 200) }));
+      }
+      if (arr(ris.voci).length) {
+        B.push({ t: 'h3', testo: 'Nelle fonti collegate' });
+        arr(ris.voci).forEach((v) => B.push({ t: 'li', testo: txt(v.nome, 200) + ' - ' + txt(v.fonte, 200) }));
+      }
+    });
+    return B;
+  }
+
+  const Bers = { FORMATO, documentoRicerche, eApprovato, ripulisci, ESEMPIO, norm, cerca, schedePerMolecola, validaBersagli, preparaRicerca };
   if (typeof module !== 'undefined' && module.exports) module.exports = Bers;
   else root.Bers = Bers;
 })(typeof window !== 'undefined' ? window : globalThis);
