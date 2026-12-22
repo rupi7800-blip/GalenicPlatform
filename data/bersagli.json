@@ -1,7 +1,7 @@
 {
  "formato": "galenica-bersagli-v1",
  "versione": 1,
- "banca_dati": "ChEMBL 34 e PubMed (consultati in sessione il 2026-12-21)",
+ "banca_dati": "ChEMBL 34, PubMed e ClinicalTrials.gov (consultati in sessione il 2026-12-21 e il 2026-12-22)",
  "avviso": "Elenco dei meccanismi curati in ChEMBL: indica quali molecole agiscono sul bersaglio, non se siano utili o sicure per una patologia né se oggi siano autorizzate. L'efficacia clinica sta nelle schede patologia (livelli A–E). Non è una prescrizione né una raccomandazione terapeutica.",
  "bersagli": [
   {
@@ -727,6 +727,537 @@
      "rif": "10803599",
      "titolo": "Crescita potenziata di cellule MCF-7 che sovraesprimono PTHrP (Endocrinology)",
      "anno": "2000"
+    }
+   ]
+  },
+  {
+   "id": "cxcl8-il8-interleuchina-8",
+   "nome": "Interleuchina-8 (IL-8, CXCL8) e suoi recettori CXCR1/CXCR2",
+   "gene": "CXCL8",
+   "uniprot": "P10145",
+   "chembl": "CHEMBL2157",
+   "sinonimi": [
+    "il8",
+    "il-8",
+    "cxcl8",
+    "interleukin-8",
+    "interleuchina 8",
+    "c-x-c motif chemokine ligand 8",
+    "mdncf",
+    "cxcr1",
+    "cxcr2",
+    "il8ra",
+    "il8rb",
+    "recettore dell'interleuchina-8",
+    "interleukin-8 receptor",
+    "chemochina cxc"
+   ],
+   "tipo": "Chemochina (famiglia CXC), ligando dei recettori accoppiati a proteine G CXCR1 e CXCR2",
+   "via": "Chemiotassi e attivazione dei neutrofili; angiogenesi; microambiente tumorale e infiammatorio (asse CXCL8-CXCR1/CXCR2)",
+   "ruolo": "Secondo le rassegne lette (PMID 35247648, 36725964, 18980965) CXCL8 è un potente richiamo chimico dei neutrofili e agisce sui recettori CXCR1 e CXCR2; nei tumori promuove angiogenesi, proliferazione e sopravvivenza cellulare, migrazione, mobilizzazione di cellule mieloidi soppressive e transizione epitelio-mesenchimale. Le annotazioni GO riportate da ChEMBL includono chemiotassi, attivazione dei neutrofili e angiogenesi positiva.",
+   "molecole": [
+    {
+     "nome": "Adakitug (BMS-986253, HuMax-IL8)",
+     "sinonimi": [
+      "adakitug",
+      "bms-986253",
+      "bms986253",
+      "humax-il8",
+      "humax-inflam",
+      "mdx-018",
+      "a33 124i"
+     ],
+     "chembl": "CHEMBL5314551",
+     "azione": "inibitore di IL-8 (anticorpo che neutralizza il ligando)",
+     "stato": "Sperimentale (fase 2 in ChEMBL); studio di fase 1/2 NCT03400332 completato",
+     "tipo": "sperimentale",
+     "classe": "anticorpo monoclonale anti-IL-8",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL5314551",
+       "titolo": "Scheda composto e meccanismo di Adakitug (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5314551/"
+      },
+      {
+       "tipo": "ClinicalTrials.gov",
+       "rif": "NCT03400332",
+       "titolo": "A Phase 1/2 Study of BMS-986253 in Combination With Nivolumab or Nivolumab Plus Ipilimumab in Advanced Cancers",
+       "anno": "2026",
+       "url": "https://clinicaltrials.gov/study/NCT03400332"
+      }
+     ],
+     "note": "Il registro descrive lo studio in tumori avanzati, in associazione a nivolumab o a nivolumab più ipilimumab. Non sono stati letti articoli sull'efficacia."
+    },
+    {
+     "nome": "ABX-IL8",
+     "sinonimi": [
+      "abx-il8"
+     ],
+     "chembl": "CHEMBL2109616",
+     "azione": "inibitore di IL-8 (anticorpo neutralizzante)",
+     "stato": "Fase 2 in ChEMBL; la fonte letta è preclinica (provetta e topo)",
+     "tipo": "sperimentale",
+     "classe": "anticorpo monoclonale umano anti-IL-8",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL2109616",
+       "titolo": "Scheda composto e meccanismo di ABX-IL8 (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2109616/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "12107097",
+       "titolo": "Fully humanized neutralizing antibodies to interleukin-8 (ABX-IL8) inhibit angiogenesis, tumor growth, and metastasis of human melanoma (Huang, Am J Pathol)",
+       "anno": "2002",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/12107097/"
+      }
+     ],
+     "note": "Nello studio letto riduce crescita tumorale, metastasi e angiogenesi del melanoma umano in topi immunodeficienti."
+    },
+    {
+     "nome": "G31P (CXCL8(3-72) K11R/G31P)",
+     "sinonimi": [
+      "g31p",
+      "cxcl8 k11r/g31p",
+      "analogo mutato di cxcl8"
+     ],
+     "chembl": "",
+     "azione": "antagonista (analogo mutato di CXCL8 che blocca la chemiotassi dei neutrofili indotta da chemochine ELR-CXC)",
+     "stato": "Preclinico (topo e cellule)",
+     "tipo": "sperimentale",
+     "classe": "proteina ricombinante, analogo di CXCL8",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "42876256",
+       "titolo": "A novel CXCL8(3-72) K11R/G31P-BPI233 hybrid protein modulates neutrophil-driven inflammation and protects against carbapenem-resistant Acinetobacter baumannii infection (Pu, Emerg Microbes Infect)",
+       "anno": "2026",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/42876256/"
+      }
+     ],
+     "note": "Nella fonte letta è usata come parte di una proteina di fusione con un frammento di BPI, in modelli murini di sepsi e polmonite da Acinetobacter baumannii resistente ai carbapenemi."
+    },
+    {
+     "nome": "Reparixin (repertaxin, DF 1681Y)",
+     "sinonimi": [
+      "reparixin",
+      "repertaxin",
+      "df 1681y",
+      "df-1681y",
+      "df1681y"
+     ],
+     "chembl": "CHEMBL191413",
+     "azione": "inibitore allosterico non competitivo dei recettori CXCR1/CXCR2 (via IL-8)",
+     "stato": "Sperimentale (fase 3 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "piccola molecola, inibitore di CXCR1/CXCR2",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL191413",
+       "titolo": "Scheda composto e meccanismo di Reparixin (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL191413/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "15282370",
+       "titolo": "Noncompetitive allosteric inhibitors of the inflammatory chemokine receptors CXCR1 and CXCR2: prevention of reperfusion injury (Bertini, PNAS)",
+       "anno": "2004",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/15282370/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "15302676",
+       "titolo": "Repertaxin, a novel inhibitor of rat CXCR2 function, inhibits inflammatory responses that follow intestinal ischaemia and reperfusion injury (Souza, Br J Pharmacol)",
+       "anno": "2004",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/15302676/"
+      }
+     ],
+     "note": "Nelle fonti lette blocca il richiamo dei neutrofili e protegge dal danno da riperfusione in modelli animali. Il campo «prodotto naturale» di ChEMBL è attivo per questa molecola, ma nelle fonti lette è descritta come inibitore sperimentale: non è classificata come naturale; da verificare."
+    },
+    {
+     "nome": "Ladarixin (DF 2156A)",
+     "sinonimi": [
+      "ladarixin",
+      "df 2156a",
+      "df2156a"
+     ],
+     "chembl": "CHEMBL189475",
+     "azione": "modulatore allosterico non competitivo dei recettori CXCR1/CXCR2 (via IL-8)",
+     "stato": "Sperimentale (fase 3 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "piccola molecola, inibitore di CXCR1/CXCR2",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL189475",
+       "titolo": "Scheda composto e meccanismo di Ladarixin (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL189475/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "21718305",
+       "titolo": "Receptor binding mode and pharmacological characterization of a potent and selective dual CXCR1/CXCR2 non-competitive allosteric inhibitor (Bertini, Br J Pharmacol)",
+       "anno": "2012",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/21718305/"
+      }
+     ],
+     "note": "ChEMBL annota che uno studio di fase 2 è stato terminato e che la molecola è in sviluppo per una nuova indicazione. Nella fonte letta riduce infiltrazione dei leucociti e danno epatico in modelli animali."
+    },
+    {
+     "nome": "Navarixin (SCH 527123, MK-7123)",
+     "sinonimi": [
+      "navarixin",
+      "sch 527123",
+      "sch-527123",
+      "sch527123",
+      "mk-7123",
+      "mk7123"
+     ],
+     "chembl": "CHEMBL216981",
+     "azione": "antagonista allosterico di CXCR2 e CXCR1, più selettivo per CXCR2 (via IL-8)",
+     "stato": "Sperimentale (fase 2 in ChEMBL); studio di fase 2 con pembrolizumab chiuso per efficacia insufficiente",
+     "tipo": "sperimentale",
+     "classe": "piccola molecola, antagonista di CXCR2",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL216981",
+       "titolo": "Scheda composto e meccanismo di Navarixin (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL216981/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "17496166",
+       "titolo": "Pharmacological characterization of Sch527123, a potent allosteric CXCR1/CXCR2 antagonist (Gonsiorek, J Pharmacol Exp Ther)",
+       "anno": "2007",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/17496166/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "17496165",
+       "titolo": "A novel, orally active CXCR1/2 receptor antagonist, Sch527123, inhibits neutrophil recruitment, mucus production, and goblet cell hyperplasia in animal models of pulmonary inflammation (Chapman, J Pharmacol Exp Ther)",
+       "anno": "2007",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/17496165/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "17181143",
+       "titolo": "Discovery of SCH 527123: a potent, orally bioavailable CXCR2/CXCR1 receptor antagonist (Dwyer, J Med Chem)",
+       "anno": "2006",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/17181143/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "38324085",
+       "titolo": "CXCR2 antagonist navarixin in combination with pembrolizumab in select advanced solid tumors: a phase 2 randomized trial (Armstrong, Invest New Drugs)",
+       "anno": "2024",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/38324085/"
+      }
+     ],
+     "note": "Nello studio di fase 2 (carcinoma prostatico resistente alla castrazione, tumore del colon-retto stabile per microsatelliti, tumore del polmone non a piccole cellule) la risposta è stata rara e lo studio è stato chiuso per mancanza di efficacia.",
+     "avvisi": "Nello studio di fase 2 sono state riportate tossicità che hanno limitato la dose (neutropenia di grado 4, aumento delle transaminasi, epatite, polmonite) e una riduzione dei neutrofili circolanti."
+    },
+    {
+     "nome": "Elubrixin (SB-656933)",
+     "sinonimi": [
+      "elubrixin",
+      "sb-656933",
+      "sb656933"
+     ],
+     "chembl": "CHEMBL2178579",
+     "azione": "antagonista selettivo di CXCR2 (via IL-8)",
+     "stato": "Sperimentale (fase 2 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "piccola molecola, antagonista di CXCR2",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL2178579",
+       "titolo": "Scheda composto e meccanismo di Elubrixin (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2178579/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "21426372",
+       "titolo": "SB-656933, a novel CXCR2 selective antagonist, inhibits ex vivo neutrophil activation and ozone-induced airway inflammation in humans (Lazaar, Br J Clin Pharmacol)",
+       "anno": "2011",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/21426372/"
+      }
+     ],
+     "note": "Nella fonte letta, in volontari sani, riduce l'attivazione ex vivo dei neutrofili e l'infiammazione delle vie aeree indotta da ozono; non è una prova di efficacia in una malattia."
+    },
+    {
+     "nome": "Danirixin (GSK1325756)",
+     "sinonimi": [
+      "danirixin",
+      "gsk1325756",
+      "gsk-1325756"
+     ],
+     "chembl": "CHEMBL3039531",
+     "azione": "antagonista di CXCR2 (via IL-8)",
+     "stato": "Sperimentale (fase 2 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "piccola molecola, antagonista di CXCR2",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL3039531",
+       "titolo": "Scheda composto e meccanismo di Danirixin (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3039531/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "24504700",
+       "titolo": "The pharmacokinetics of conventional and bioenhanced tablet formulations of danirixin (GSK1325756) following oral administration in healthy, elderly, human volunteers (Miller, Eur J Drug Metab Pharmacokinet)",
+       "anno": "2014",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/24504700/"
+      }
+     ],
+     "note": "La fonte letta è uno studio di farmacocinetica in volontari anziani sani, non di efficacia."
+    },
+    {
+     "nome": "SX-682",
+     "sinonimi": [
+      "sx-682",
+      "sx682"
+     ],
+     "chembl": "CHEMBL4297480",
+     "azione": "inibitore dei recettori CXCR1/CXCR2 (via IL-8)",
+     "stato": "Sperimentale (fase 2 in ChEMBL)",
+     "tipo": "sperimentale",
+     "classe": "piccola molecola, inibitore di CXCR1/CXCR2",
+     "fonti": [
+      {
+       "tipo": "ChEMBL",
+       "rif": "CHEMBL4297480",
+       "titolo": "Scheda composto e meccanismo di SX-682 (ChEMBL 34)",
+       "anno": "2026",
+       "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297480/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "31848188",
+       "titolo": "Inhibition of MDSC Trafficking with SX-682, a CXCR1/2 Inhibitor, Enhances NK-Cell Immunotherapy in Head and Neck Cancer Models (Greene, Clin Cancer Res)",
+       "anno": "2020",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/31848188/"
+      }
+     ],
+     "note": "Nella fonte letta, in modelli murini di tumore della testa e del collo, riduce l'arrivo nel tumore di cellule mieloidi soppressive e potenzia l'effetto di cellule NK trasferite."
+    },
+    {
+     "nome": "AZD5069",
+     "sinonimi": [
+      "azd5069",
+      "azd-5069"
+     ],
+     "chembl": "",
+     "azione": "antagonista di CXCR2 (via IL-8)",
+     "stato": "Clinico: studio di fase 1/2 NCT03177187 terminato (interruzione della produzione del medicinale sperimentale)",
+     "tipo": "sperimentale",
+     "classe": "piccola molecola, antagonista di CXCR2 per via orale",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "37844613",
+       "titolo": "Targeting myeloid chemotaxis to reverse prostate cancer therapy resistance (Guo, Nature)",
+       "anno": "2023",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/37844613/"
+      },
+      {
+       "tipo": "ClinicalTrials.gov",
+       "rif": "NCT03177187",
+       "titolo": "ACE: Proof of Concept Phase I/II Trial of the CXCR2 Antagonist AZD5069, Administered in Combination With Enzalutamide, in Patients With Metastatic Castration Resistant Prostate Cancer",
+       "anno": "2023",
+       "url": "https://clinicaltrials.gov/study/NCT03177187"
+      }
+     ],
+     "note": "Nello studio in associazione a enzalutamide nel carcinoma prostatico metastatico resistente alla castrazione, la combinazione è stata ben tollerata, ha ridotto i neutrofili circolanti e ha dato un beneficio duraturo in un sottogruppo di pazienti; dato di fase 1/2, non confermatorio. Non risulta tra i farmaci con meccanismo curato in ChEMBL (cercato)."
+    },
+    {
+     "nome": "SB-225002",
+     "sinonimi": [
+      "sb-225002",
+      "sb 225002",
+      "sb225002"
+     ],
+     "chembl": "",
+     "azione": "antagonista non peptidico selettivo di CXCR2 (via IL-8)",
+     "stato": "Preclinico (strumento di ricerca: provetta e coniglio)",
+     "tipo": "sperimentale",
+     "classe": "diarilurea non peptidica",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "9553055",
+       "titolo": "Identification of a potent, selective non-peptide CXCR2 antagonist that inhibits interleukin-8-induced neutrophil migration (White, J Biol Chem)",
+       "anno": "1998",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/9553055/"
+      },
+      {
+       "tipo": "PMID",
+       "rif": "12628493",
+       "titolo": "Characterization of the molecular interactions of interleukin-8 (CXCL8), growth related oncogen alpha (CXCL1) and a non-peptide antagonist (SB 225002) with the human CXCR2 (Catusse, Biochem Pharmacol; esiste una correzione pubblicata)",
+       "anno": "2003",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/12628493/"
+      }
+     ],
+     "note": "Nelle fonti lette inibisce il legame di IL-8 a CXCR2 e la migrazione dei neutrofili in provetta, e blocca la marginazione dei neutrofili indotta da IL-8 nel coniglio."
+    },
+    {
+     "nome": "Curcumina",
+     "sinonimi": [
+      "curcumina",
+      "curcumin"
+     ],
+     "chembl": "",
+     "azione": "modulatore: riduce la risposta dei neutrofili a IL-8 a valle dei recettori; legame diretto con CXCR1/CXCR2 non dimostrato",
+     "stato": "Preclinico (provetta, neutrofili umani)",
+     "tipo": "naturale",
+     "classe": "polifenolo di origine vegetale (curcuminoide)",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "17710245",
+       "titolo": "Curcumin (1,7-bis(4-hydroxy-3-methoxyphenyl)-1,6-heptadiene-3,5-dione) blocks the chemotaxis of neutrophils by inhibiting signal transduction through IL-8 receptors (Takahashi, Mediators Inflamm)",
+       "anno": "2007",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/17710245/"
+      }
+     ],
+     "note": "Nella fonte letta inibisce la chemiotassi indotta da IL-8 e il flusso di calcio, e altera il riciclo dei recettori attraverso Rab11.",
+     "avvisi": "Dato preclinico in provetta: non è un antagonista dimostrato di CXCR1/CXCR2."
+    },
+    {
+     "nome": "Epigallocatechina gallato (EGCG)",
+     "sinonimi": [
+      "egcg",
+      "epigallocatechina gallato",
+      "epigallocatechin gallate",
+      "epigallocatechin-3-gallate"
+     ],
+     "chembl": "",
+     "azione": "riduce la secrezione di IL-8 (non agisce sul recettore)",
+     "stato": "Preclinico (cellule umane in coltura)",
+     "tipo": "naturale",
+     "classe": "polifenolo (catechina)",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "19777241",
+       "titolo": "Effects of (-)-epigallocatechin-3-gallate on cyclooxygenase 2, PGE(2), and IL-8 expression induced by IL-1beta in human synovial fibroblasts (Huang, Rheumatol Int)",
+       "anno": "2010",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/19777241/"
+      }
+     ],
+     "note": "Nella fonte letta riduce la secrezione di IL-8 indotta da IL-1β in fibroblasti sinoviali umani, con coinvolgimento della fosforilazione di IKKβ.",
+     "avvisi": "Prodotto naturale: dati sperimentali o preclinici: efficacia e sicurezza nell'uomo non dimostrate. Il dato riguarda la riduzione dell'espressione di IL-8, non il blocco del ligando o dei recettori."
+    },
+    {
+     "nome": "Sulforafano",
+     "sinonimi": [
+      "sulforafano",
+      "sulforaphane"
+     ],
+     "chembl": "",
+     "azione": "riduce la produzione di IL-8 (non agisce sul recettore)",
+     "stato": "Preclinico (linea cellulare epiteliale umana)",
+     "tipo": "naturale",
+     "classe": "isotiocianato",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "21401388",
+       "titolo": "Sulforaphane inhibits de novo synthesis of IL-8 and MCP-1 in human epithelial cells generated by cigarette smoke extract (Starrett, J Immunotoxicol)",
+       "anno": "2011",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/21401388/"
+      }
+     ],
+     "note": "Nella fonte letta riduce la produzione di IL-8 indotta da estratto di fumo di sigaretta, a livello di trascrizione, attivando la via NRF2; il meccanismo non è chiarito del tutto.",
+     "avvisi": "Prodotto naturale: dati sperimentali o preclinici: efficacia e sicurezza nell'uomo non dimostrate. Il dato riguarda la riduzione dell'espressione di IL-8, non il blocco del ligando o dei recettori."
+    },
+    {
+     "nome": "Quercetina",
+     "sinonimi": [
+      "quercetina",
+      "quercetin"
+     ],
+     "chembl": "",
+     "azione": "riduce l'espressione di IL-8 (non agisce sul recettore)",
+     "stato": "Preclinico (cellule intestinali e topo lattante)",
+     "tipo": "naturale",
+     "classe": "flavonoide",
+     "fonti": [
+      {
+       "tipo": "PMID",
+       "rif": "22421109",
+       "titolo": "Effect of quercetin on Vibrio cholerae induced nuclear factor-kappaB activation and interleukin-8 expression in intestinal epithelial cells (Das, Microbes Infect)",
+       "anno": "2012",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/22421109/"
+      }
+     ],
+     "note": "Nella fonte letta riduce l'IL-8 indotta da Vibrio cholerae e la traslocazione della subunità p50 di NF-κB; nel topo lattante riduce l'infiltrazione di neutrofili nell'epitelio intestinale.",
+     "avvisi": "Prodotto naturale: dati sperimentali o preclinici: efficacia e sicurezza nell'uomo non dimostrate. Il dato riguarda la riduzione dell'espressione di IL-8, non il blocco del ligando o dei recettori."
+    }
+   ],
+   "lacune": "Non consultati direttamente: IUPHAR/BPS Guide to Pharmacology, DrugBank, Open Targets, PubChem, Embase, Cochrane (non accessibili da questa sessione). Per adakitug e per AZD5069 non sono state lette pubblicazioni sull'efficacia clinica, solo le schede del registro (AZD5069: anche lo studio PMID 37844613). Non trovati né un legame diretto di un prodotto naturale con CXCR1/CXCR2 né un prodotto naturale che neutralizzi IL-8: i quattro inseriti riducono l'espressione o la secrezione di IL-8 in provetta, la curcumina anche la risposta dei neutrofili. Non cercati: resveratrolo, berberina, cucurbitacine, SB-265610, pepducine e altri antagonisti CXCR1/2 clinici oltre a quelli elencati. Escluso il partenolide: il dato riguarda NF-κB, non la via IL-8.",
+   "fonti": [
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL2157",
+     "titolo": "Scheda bersaglio: Interleukin-8 umana (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL2157/"
+    },
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL2434",
+     "titolo": "Scheda bersaglio: recettore CXCR2 umano (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL2434/"
+    },
+    {
+     "tipo": "ChEMBL",
+     "rif": "CHEMBL4029",
+     "titolo": "Scheda bersaglio: recettore CXCR1 umano (ChEMBL 34)",
+     "anno": "2026",
+     "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL4029/"
+    },
+    {
+     "tipo": "UniProt",
+     "rif": "P10145",
+     "titolo": "Scheda proteina: CXCL8 (interleuchina-8) umana",
+     "anno": "2026",
+     "url": "https://www.uniprot.org/uniprotkb/P10145/entry"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "35247648",
+     "titolo": "Interleukin-8: An evolving chemokine (Matsushima, Cytokine)",
+     "anno": "2022",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35247648/"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "36725964",
+     "titolo": "The chemokines CXCL8 and CXCL12: molecular and functional properties, role in disease and efforts towards pharmacological intervention (Cambier, Cell Mol Immunol)",
+     "anno": "2023",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36725964/"
+    },
+    {
+     "tipo": "PMID",
+     "rif": "18980965",
+     "titolo": "The interleukin-8 pathway in cancer (Waugh, Clin Cancer Res)",
+     "anno": "2008",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18980965/"
     }
    ]
   }
