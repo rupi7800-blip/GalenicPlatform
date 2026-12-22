@@ -1,7 +1,7 @@
 'use strict';
 /* Test nel browser. Uso: node tests/e2e.js <porta>  (serve la cartella del progetto su http://127.0.0.1:<porta>) */
 const { chromium } = require('playwright');
-const assert = require('assert');
+const assert = require('assert'); const fs = require('fs');
 const porta = process.argv[2] || '8765';
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ acceptDownloads: true }); const pg = await ctx.newPage();
@@ -105,6 +105,34 @@ const porta = process.argv[2] || '8765';
   await pg.evaluate(() => localStorage.setItem('galenica.bersagli.import', '{rotto')); await pg.reload(); await pg.waitForTimeout(800);
   await pg.click('#vie button[data-vista=bersagli]'); await pg.fill('#b-q', 'sclerostina'); await pg.click('button[data-bz=cerca]'); await pg.waitForTimeout(200);
   assert.ok((await pg.innerText('#app')).includes('Romosozumab') && (await pg.evaluate(() => localStorage.getItem('galenica.bersagli.import.corrotto'))) !== null); ok('dati caricati corrotti: copia di salvaguardia e nessun arresto');
+  // elenco a tendina delle ricerche fatte
+  await pg.evaluate(() => localStorage.removeItem('galenica.bersagli.cercati')); await pg.reload(); await pg.waitForTimeout(800); await pg.click('#vie button[data-vista=bersagli]');
+  assert.strictEqual(await pg.locator('#b-rec').count(), 0); ok('elenco ricerche: assente finché non si cerca');
+  await pg.fill('#b-q', 'PTHrP'); await pg.click('button[data-bz=cerca]'); await pg.fill('#b-q', 'sclerostina <b>x</b>'); await pg.press('#b-q', 'Enter'); await pg.fill('#b-q', 'pthrp'); await pg.click('button[data-bz=cerca]'); await pg.waitForTimeout(200);
+  let ops = await pg.$$eval('#b-rec option', (o) => o.map((x) => x.textContent));
+  assert.strictEqual(ops.length, 3); assert.ok(ops[1] === 'pthrp' && ops[2].startsWith('sclerostina')); ok('elenco ricerche: più recente per prima, senza doppioni (maiuscole ignorate)');
+  assert.strictEqual(await pg.locator('#app b:has-text("x")').count(), 0); ok('elenco ricerche: testo non interpretato come HTML');
+  await pg.reload(); await pg.waitForTimeout(800); await pg.click('#vie button[data-vista=bersagli]');
+  assert.strictEqual(await pg.locator('#b-rec option').count(), 3); ok('elenco ricerche: resta dopo il ricaricamento');
+  await pg.selectOption('#b-rec', { index: 2 }); await pg.waitForTimeout(200);
+  assert.ok((await pg.inputValue('#b-q')).startsWith('sclerostina') && (await pg.innerText('#app')).includes('Sclerostina')); ok('elenco ricerche: scegliere una voce rifà la ricerca');
+  await pg.selectOption('#b-rec', { index: 2 }); await pg.waitForTimeout(200);
+  assert.strictEqual(await pg.inputValue('#b-q'), 'pthrp'); await pg.selectOption('#b-rec', { index: 0 }).catch(() => {}); ok('elenco ricerche: la voce scelta sale in cima');
+  await pg.evaluate(() => localStorage.setItem('galenica.bersagli.cercati', '{rotto')); await pg.reload(); await pg.waitForTimeout(800); await pg.click('#vie button[data-vista=bersagli]');
+  assert.strictEqual(await pg.locator('#b-rec').count(), 0); ok('elenco ricerche: dati corrotti ignorati');
+  await pg.fill('#b-q', 'RANKL'); await pg.click('button[data-bz=cerca]'); await pg.click('button[data-bz=svuotaC]'); await pg.waitForTimeout(200);
+  assert.strictEqual(await pg.locator('#b-rec').count(), 0); assert.strictEqual(await pg.evaluate(() => localStorage.getItem('galenica.bersagli.cercati')), null); ok('elenco ricerche: «Svuota l\'elenco»');
+  // PDF dei risultati
+  await pg.evaluate(() => localStorage.removeItem('galenica.bersagli.cercati')); await pg.reload(); await pg.waitForTimeout(800); await pg.click('#vie button[data-vista=bersagli]');
+  assert.strictEqual(await pg.locator('button[data-bz=pdfTutte]').count(), 0); ok('PDF: «tutte le ricerche» assente senza ricerche');
+  await pg.fill('#b-q', 'sclerostina'); await pg.click('button[data-bz=cerca]'); await pg.fill('#b-q', 'PTHrP'); await pg.click('button[data-bz=cerca]'); await pg.waitForTimeout(200);
+  const dl1 = pg.waitForEvent('download'); await pg.click('button[data-bz=pdfUna]'); const d1 = await dl1;
+  assert.ok(/^galenica-ricerca-\d{4}-\d{2}-\d{2}\.pdf$/.test(d1.suggestedFilename())); const f1 = fs.readFileSync(await d1.path()); assert.ok(f1.slice(0, 5).toString() === '%PDF-' && f1.length > 2000); ok('PDF: questa ricerca si scarica ed è un PDF');
+  await pg.waitForTimeout(200); assert.ok((await pg.innerText('#app')).includes('PDF creato'));
+  const dl2 = pg.waitForEvent('download'); await pg.click('button[data-bz=pdfTutte]'); const d2 = await dl2;
+  assert.ok(/^galenica-ricerche-/.test(d2.suggestedFilename())); const f2 = fs.readFileSync(await d2.path()); assert.ok(f2.length > f1.length); ok('PDF: tutte le ricerche (più grande di quello di una sola)');
+  await pg.fill('#b-q', ''); await pg.click('button[data-bz=cerca]'); await pg.waitForTimeout(200);
+  assert.strictEqual(await pg.locator('button[data-bz=pdfUna]').count(), 0); ok('PDF: «questa ricerca» solo con una ricerca attiva');
   assert.deepStrictEqual(errs.filter((e) => !/Failed to load resource|ERR_/.test(e)), []); ok('nessun errore in console');
   await b.close(); console.log('\n' + n + ' controlli superati');
 })().catch((e) => { console.error('FALLITO:', e.message); process.exit(1); });

@@ -230,6 +230,27 @@ t('bersagli: validaBersagli scarta senza fonte, tossiche, dosi e url pericolosi'
   assert.strictEqual(Bers.validaBersagli({ formato: 'altro' }).ok, false); assert.strictEqual(Bers.validaBersagli(null).ok, false); assert.strictEqual(Bers.validaBersagli([]).ok, false);
   assert.strictEqual(Bers.validaBersagli({ formato: Bers.FORMATO, bersagli: 'x' }).ok, false);
 });
+const Pdf = require('../pdf.js');
+t('pdf: struttura valida, accenti, parentesi e pagine multiple', () => {
+  const blocchi = [{ t: 'h1', testo: 'Titolo è «prova» (a\\b)' }]; for (let i = 0; i < 200; i++) blocchi.push({ t: i % 7 ? 'p' : 'li', testo: 'Riga ' + i + ' perché ' + 'molto lungo '.repeat(12) + 'https://esempio.org/' + 'x'.repeat(150) });
+  const u = Pdf.crea(blocchi, { titolo: 'T', piede: 'P' }); const s = Buffer.from(u).toString('latin1');
+  assert.ok(s.startsWith('%PDF-1.4') && s.trimEnd().endsWith('%%EOF'));
+  const sx = Number(/startxref\n(\d+)/.exec(s)[1]); assert.ok(s.slice(sx).startsWith('xref'));
+  const voci = s.slice(sx).split('\n').filter((r) => /^\d{10} 00000 n/.test(r));
+  voci.forEach((r, i) => assert.ok(s.slice(Number(r.slice(0, 10))).startsWith((i + 1) + ' 0 obj'), 'oggetto ' + (i + 1)));
+  const np = Number(/\/Count (\d+)/.exec(s)[1]); assert.ok(np > 3); assert.strictEqual(voci.length, 4 + np * 2);
+  assert.ok(/\\350/.test(s) && /\\253/.test(s), 'è e « in cp1252');
+  assert.deepStrictEqual(Pdf.codifica('é€α'), [233, 128, 97, 108, 102, 97]);
+  assert.ok(Pdf.crea([], {}).length > 200 && Pdf.crea(null).length > 200);
+});
+t('pdf: il documento delle ricerche riporta fonti, avvisi e nessuna dose', () => {
+  const el = ['PTHrP', 'sclerostina', 'nonesiste'].map((q) => ({ q, ris: Bers.cerca(q, bdata.bersagli, schedeB, []) }));
+  const B = Bers.documentoRicerche(el, { avviso: bdata.avviso, data: '2026-12-22' }); const testo = B.map((b) => b.testo || '').join('\n');
+  assert.ok(/pubmed\.ncbi\.nlm\.nih\.gov\/15517871/.test(testo) && /Romosozumab/.test(testo) && /Nessun bersaglio catalogato/.test(testo) && /non una prescrizione/.test(testo));
+  assert.ok(!/\d\s?(mg|µg|mcg|ml)\b/i.test(testo)); assert.ok(!/Roberto/.test(testo));
+  assert.ok(B.some((b) => b.t === 'avviso' && /sperimentali o preclinici/.test(b.testo)));
+  assert.ok(Pdf.crea(B, {}).length > 1000); assert.deepStrictEqual(Bers.documentoRicerche(null, null).length >= 3, true);
+});
 (async () => {
   const mockFetch = async (u) => ({ ok: true, json: async () => (/contents\/src\/data\/species/.test(u) ? [{ name: 'a.json' }, { name: 'LEGGIMI.md' }] : /fonti\.json/.test(u) ? [{ id: 'f1', citazione: 'C', verifica: 'pubmed', pmid: '1' }] : { slug: 'a', nomeScientifico: 'A a', nomiComuni: { it: ['Aa'] }, tradizioni: [{ tradizione: 'MTC', sintesi: 's', usi: [] }], ricerca: { evidenzePerArea: [{ area: 'x', livello: 'clinica-solida', sintesi: 's', fonti: ['f1'] }] }, sicurezza: {} }) });
   const v = await Coll.caricaManualeDaRete({ id: 'm', repo_api: 'https://api.github.com/repos/u/r/contents/src/data', raw_base: 'https://raw.githubusercontent.com/u/r/main/src/data' }, mockFetch);
